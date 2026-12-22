@@ -1,0 +1,5 @@
+.env*
+node_modules/
+.vercel/
+*Equipe*.json
+Zebra_Express_*.json

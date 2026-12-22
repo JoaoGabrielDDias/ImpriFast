@@ -1,4 +1,4 @@
-<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Zebra Print • Equipe</title>
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./impri-192.png"><link rel="apple-touch-icon" href="./impri-192.png"><meta name="theme-color" content="#151445"><meta name="apple-mobile-web-app-capable" content="yes"><title>ImpriFast • Equipe</title>
 <style>
 *{box-sizing:border-box}body{background:#f1f4f7;color:#14243a;font:16px system-ui;margin:0}main{max-width:460px;margin:auto;padding:32px 20px}small{font-weight:750;letter-spacing:1.6px;color:#526579}h1{font-size:26px;margin:8px 0 24px}input,button{font:inherit;width:100%;padding:14px;border:1px solid #ccd6df;border-radius:12px;background:white;color:inherit;margin:7px 0 15px}button,label{font-weight:650}button{cursor:pointer}button:disabled{opacity:.5}#go{background:#114cce;color:white;border:0;margin-bottom:0}section{background:#dce5ef;padding:16px;border-radius:16px;margin:5px 0 13px}article{background:white;padding:18px;text-align:center;margin-top:12px;color:black;overflow-wrap:anywhere;box-shadow:0 3px 6px #1231}strong{display:block;font-size:25px}p{font-size:14px;line-height:1.5}
 article{background:#ffad32;border-radius:12px;padding:14px 5px}#bars{display:block;margin:6px auto 0;width:100%;max-width:300px;height:auto}summary{cursor:pointer;font-weight:650;padding:12px 0}output{float:right;color:#164bc2}input[type=range]{padding:0;accent-color:#114cce}#saved{color:#255846}#connect{background:#14243a;color:white}#test{font-size:14px}#pn{white-space:nowrap}#save{color:white;background:#114cce}#measure{margin-bottom:0}#pn,#pm{display:block;white-space:nowrap;line-height:1.1}article{overflow:hidden}nav{display:flex;gap:6px}nav button{padding:12px 3px;font-size:14px}nav button:first-child{flex:1.25}nav button:last-child{flex:1}nav .active{color:#114cce;background:#e5eeff;border-color:#114cce}nav .active:before{content:"✓ "}  
@@ -46,7 +46,18 @@ footer button{font-size:12px}.item .row{clear:both}.item .row button{min-width:7
 .dark #pinerr{color:#ffa2a2}.dark #go:disabled{background:#474f69}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 .item .row button{padding:7px 4px;min-width:0;white-space:nowrap}#list .row button:first-child{flex:0 0 39px}#list .row button:nth-child(2){flex:1.35}#list .row{gap:5px}@media(max-width:360px){#list .row{display:grid;grid-template-columns:1fr 1fr}}#snack{border:1px solid #636abd55}
-</style><main><header><b><i>///</i> Zebra Print</b><button id="link">● Conectar</button></header>
+ 
+:root{--red:#3835cc}
+header b{font-size:23px;letter-spacing:-1.2px;gap:0}header b img{border-radius:12px;width:40px;margin-right:9px}header b span{color:#3835cc}.dark header b span{color:#68efcc}
+#intro{position:fixed;inset:0;z-index:200;display:grid;place-content:center;text-align:center;color:white;background:radial-gradient(circle at 50% 42%,#262569,#12113f 78%);animation:leave .26s ease-in .98s forwards}
+#intro img{width:106px;border-radius:28px;box-shadow:0 18px 38px #19146e65;margin:auto;animation:appear .35s ease-out}
+#intro b{font-size:42px;letter-spacing:-2px;margin:18px 0 5px}#intro span{color:#55f5bd}#intro p{font-size:15px;margin:4px 0;color:white}
+@keyframes leave{to{opacity:0;visibility:hidden}}
+@media(prefers-reduced-motion:reduce){#intro{display:none}}
+#installBox{display:flex;align-items:center;gap:12px}#installBox img{width:44px;border-radius:12px}#installBox button{width:auto;margin:0 0 0 auto;background:#3835cc;color:white}
+#installBox small{display:block;margin-top:3px;font-size:10px}
+#home .instant:active{background:#75f2cd;color:#183666}
+</style><div id="intro" aria-hidden="true"><img src="impri-192.png" alt=""><b>Impri<span>Fast</span></b><p>Um toque. Uma etiqueta. Mais agilidade.</p></div><main><header><b><img src="impri-192.png" alt="">Impri<span>Fast</span></b><button id="link">● Conectar</button></header>
 <div id="home"><div class="spread"><h1>Minha equipe</h1><span><b id="total">0</b> enviadas hoje</span></div>
 <div class="finder"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15L21 21"/></svg><input id="find" type="search" placeholder="Buscar nome ou matrícula"></div><div id="homeTools"><button id="manual">Preencher à mão</button><button id="multi">Impressão coletiva</button></div><p class="note">Nome abre a prévia · Impressora envia 1 etiqueta</p><div id="stars"></div><div hidden><button id="preset"></button><button id="custom"></button></div></div>
 <div id="printpage" hidden><small id="model"></small><h1>Imprimir etiquetas</h1><button id="bulk">Impressão coletiva · Selecionar equipe</button><div class="grid"><div><div class="box"><div class="spread"><b>Vendedor</b><button onclick="page(0)">Ver equipe</button></div><label>Matrícula<input id="mat" inputmode="numeric" maxlength="14" placeholder="Ex. 001234" autocomplete="off"></label>
@@ -55,17 +66,33 @@ footer button{font-size:12px}.item .row{clear:both}.item .row button{min-width:7
 <div class="box"><div class="spread"><b>Quantidade</b><div class="row"><button id="minus" aria-label="Diminuir">−</button><b id="count">1</b><button id="plus" aria-label="Aumentar">+</button></div></div><div class="quick" id="quick"></div></div></div></div><button id="adjust" onclick="page(4);unlock()">Personalizar modelo</button><div id="dock"><p id="hint"></p><button id="go">Imprimir</button></div></div>
 <div id="people" hidden><h1>Vendedores</h1><button class="red" id="new">+ Cadastrar vendedor</button><div class="box" id="editor" hidden><h2>Avatar</h2><div id="icons"></div><label>Nome<input id="en" maxlength="24"></label><label>Matrícula<input id="em" inputmode="numeric" maxlength="14"></label><div class="quick"><button id="cancel">Cancelar</button><button id="commit" class="red">Salvar</button></div></div><p class="sub">Cadastros e histórico ficam neste navegador.</p><input id="search" type="search" placeholder="Pesquisar nome ou matrícula"><div id="list"></div></div>
 <div id="historypage" hidden><h1>Histórico</h1><p class="sub">Envios por Bluetooth. Confira a saída do papel na Zebra. Reimprimir abre a prévia para confirmação.</p><div id="entries"></div><button id="clear">Limpar histórico</button></div>
-<div id="prefs" hidden><h1>Ajustes</h1><button id="theme">Modo escuro</button><div class="box"><small>ZEBRA ZQ521</small><h2 id="device">Desconectada</h2><p id="battery"></p><p class="sub" id="lastDev"></p><label>Apelido da impressora<input id="nickname" maxlength="24" placeholder="Ex. Zebra 2"></label><button id="rename">Salvar apelido</button><button id="reconnect"></button><button id="connect">Conectar por Bluetooth</button><button id="disconnect" hidden>Desconectar</button><p id="msg" role="status"></p></div><button id="tune" class="red">Área administrativa</button><p class="sub" id="lockinfo">Editor e cadastros protegidos por PIN local.</p><div id="adminPanel" hidden><div class="spread"><span class="lock">Admin</span><button id="logout">Bloquear agora</button></div><div class="box"><label>Limite de etiquetas por envio (1 a 20)<input type="number" min="1" max="20" id="cap"></label><button id="setcap">Salvar limite</button><button id="pinchange">Alterar PIN</button><h2>Backup local</h2><p class="sub">Inclui nome, matrícula, avatar, favoritos, status, modelo e preferências. Guarde o arquivo em local privado. O PIN e o histórico ficam neste aparelho.</p><button id="exporter">Exportar backup</button><button id="importer">Restaurar backup</button><input hidden type="file" id="archive" accept=".json,application/json"></div><button id="manage">Gerenciar vendedores</button><details id="settings" hidden><summary>Etiqueta vendedor</summary><div class="prev"><article><canvas id="sample" width="300" height="146"></canvas></article></div>
+<div id="prefs" hidden><h1>Ajustes</h1><div class="box" id="installBox"><img src="impri-192.png" alt=""><div><b>ImpriFast</b><small>VERSÃO 10.0</small></div><button id="install">Instalar</button></div><button id="theme">Modo escuro</button><div class="box"><small>ZEBRA ZQ521</small><h2 id="device">Desconectada</h2><p id="battery"></p><p class="sub" id="lastDev"></p><label>Apelido da impressora<input id="nickname" maxlength="24" placeholder="Ex. Zebra 2"></label><button id="rename">Salvar apelido</button><button id="reconnect"></button><button id="connect">Conectar por Bluetooth</button><button id="disconnect" hidden>Desconectar</button><p id="msg" role="status"></p></div><div class="box"><small>IMPRIFAST · NUVEM</small><h2>Sincronizar equipe</h2><p class="sub">Compartilhe cadastros, limite e modelo salvo. Histórico, favoritos e PIN ficam neste aparelho.</p><input type="password" id="accessKey" autocomplete="off" placeholder="Chave da nuvem" aria-label="Chave da nuvem"><button id="pull">Baixar equipe</button><button id="push" class="red" hidden>Publicar equipe</button><p class="sub" id="cloudStatus" role="status"></p></div><button id="tune" class="red">Área administrativa</button><p class="sub" id="lockinfo">Editor e cadastros protegidos por PIN local.</p><div id="adminPanel" hidden><div class="spread"><span class="lock">Admin</span><button id="logout">Bloquear agora</button></div><div class="box"><label>Limite de etiquetas por envio (1 a 20)<input type="number" min="1" max="20" id="cap"></label><button id="setcap">Salvar limite</button><button id="pinchange">Alterar PIN</button><h2>Backup local</h2><p class="sub">Inclui nome, matrícula, avatar, favoritos, status, modelo e preferências. Guarde o arquivo em local privado. O PIN e o histórico ficam neste aparelho.</p><button id="exporter">Exportar backup</button><button id="importer">Restaurar backup</button><input hidden type="file" id="archive" accept=".json,application/json"></div><button id="manage">Gerenciar vendedores</button><details id="settings" hidden><summary>Etiqueta vendedor</summary><div class="prev"><article><canvas id="sample" width="300" height="146"></canvas></article></div>
 <label>Centro horizontal <output id="val">170</output><input type="range" min="150" max="680" step="5" value="170" id="pos" oninput="document.getElementById('val').value=this.value"></label>
 <label>Distância do topo <output id="topval">28</output><input type="range" min="0" max="120" value="28" id="vertical" oninput="document.getElementById('topval').value=this.value"></label><label>Tamanho do nome<output id="nhv">36</output><input id="nh" type="range" min="22" max="48" value="36"></label><label>Tamanho da matrícula<output id="mhv">28</output><input id="mh" type="range" min="18" max="36" value="28"></label><label>Altura das barras<output id="bhv">60</output><input id="bh" type="range" min="32" max="84" value="60"></label><label>Largura das barras<output id="bwv">3</output><input id="bw" type="range" min="2" max="3" value="3"></label><button id="save">Salvar modelo</button><button id="reset">Restaurar padrão</button><button id="test" disabled>Imprimir teste de posição</button></details><p id="saved" role="status"></p>
-</div><button id="back" onclick="page(1)">Voltar à impressão</button><p class="sub">Zebra Print · V9.0 Express</p></div>
-<footer id="tabs"></footer><div id="snack" hidden role="status"></div></main><dialog id="fast"><div class="spread"><div class="row" id="who"></div><button id="closefast" aria-label="Fechar">×</button></div><div id="slot"></div><div id="notice" role="status"></div></dialog><dialog id="ask"><small>ZEBRA PRINT</small><h2 id="question"></h2><p id="description"></p><div class="quick"><button id="no">Cancelar</button><button id="yes" class="red">Confirmar</button></div></dialog><dialog id="bt" class="sheet"><div class="handle"></div><div class="spread"><h1>Conectar impressora</h1><button class="subtle" onclick="$('bt').close()" aria-label="Fechar">✕</button></div><div class="blue"><span id="btIcon"></span><div><b>Zebra ZQ521</b><span id="btDevice"></span></div></div><div id="guide"><div class="step"><i>1</i>Ative o Bluetooth do celular e ligue a Zebra.</div><div class="step"><i>2</i>Toque em Buscar impressora e escolha a Zebra na lista do celular.</div><div class="step"><i>3</i>Confirme o pareamento se o celular solicitar.</div></div><p id="btStatus" role="status"></p><button id="scan" class="red">Buscar impressora</button><button id="drop" class="subtle">Desconectar</button><button class="subtle" onclick="$('bt').close()">Voltar</button></dialog>
+</div><button id="back" onclick="page(1)">Voltar à impressão</button><p class="sub">ImpriFast · V10.0</p></div>
+<footer id="tabs"></footer><div id="snack" hidden role="status"></div></main><dialog id="fast"><div class="spread"><div class="row" id="who"></div><button id="closefast" aria-label="Fechar">×</button></div><div id="slot"></div><div id="notice" role="status"></div></dialog><dialog id="ask"><small>IMPRIFAST</small><h2 id="question"></h2><p id="description"></p><div class="quick"><button id="no">Cancelar</button><button id="yes" class="red">Confirmar</button></div></dialog><dialog id="bt" class="sheet"><div class="handle"></div><div class="spread"><h1>Conectar impressora</h1><button class="subtle" onclick="$('bt').close()" aria-label="Fechar">✕</button></div><div class="blue"><span id="btIcon"></span><div><b>Zebra ZQ521</b><span id="btDevice"></span></div></div><div id="guide"><div class="step"><i>1</i>Ative o Bluetooth do celular e ligue a Zebra.</div><div class="step"><i>2</i>Toque em Buscar impressora e escolha a Zebra na lista do celular.</div><div class="step"><i>3</i>Confirme o pareamento se o celular solicitar.</div></div><p id="btStatus" role="status"></p><button id="scan" class="red">Buscar impressora</button><button id="drop" class="subtle">Desconectar</button><button class="subtle" onclick="$('bt').close()">Voltar</button></dialog>
 <dialog id="pin"><small>ÁREA ADMINISTRATIVA</small><h2 id="pinTitle"></h2><p class="sub">PIN local de 6 dígitos. A sessão será bloqueada após 5 minutos de inatividade.</p><form id="pinForm"><input id="secret" aria-label="PIN" type="password" maxlength="6" inputmode="numeric" autocomplete="off" required><input id="again" placeholder="Repetir" type="password" aria-label="Confirmar PIN" maxlength="6" inputmode="numeric" autocomplete="off"><p id="pinerr" role="alert"></p><button class="red" id="enter">Continuar</button><button type="button" class="subtle" onclick="$('pin').close()">Cancelar</button></form></dialog>
 <dialog id="batch"><small>IMPRESSÃO COLETIVA</small><h2>Escolha os vendedores</h2><p>Uma etiqueta por pessoa, até <span id="maxBatch">20</span> no total.</p><button id="all">Selecionar todos</button><div id="batchList"></div><p id="progress" role="status"></p><button id="batchGo" class="red"></button><button id="batchClose" class="subtle">Fechar</button></dialog>
 <dialog id="options"><h2 id="optname"></h2><button id="preview">Abrir prévia</button><button id="fav"></button><button id="optedit">Editar vendedor</button><button onclick="$('options').close()">Fechar</button></dialog>
 <dialog id="newpin"><h2>Alterar PIN</h2><form id="updatepin"><label>PIN atual<input type="password" id="old" maxlength="6" inputmode="numeric" required></label><label>Novo PIN<input type="password" id="nextpin" maxlength="6" inputmode="numeric" required></label><label>Repita o novo PIN<input type="password" id="repeatpin" maxlength="6" inputmode="numeric" required></label><p id="pinmsg"></p><button class="red">Salvar PIN</button><button type="button" onclick="$('newpin').close()">Cancelar</button></form></dialog>
 <div id="animation" hidden><div><span id="machine"></span><i></i>Enviando à Zebra…</div></div>
-<script>
+<dialog id="how"><h2>Instalar ImpriFast</h2><p>No Chrome do Android, abra o site em HTTPS, toque no menu ⋮ e escolha “Adicionar à tela inicial” ou “Instalar aplicativo”.</p><p>Se a opção estiver indisponível, confira se o navegador está atualizado e se o app já foi instalado.</p><button class="red" onclick="this.closest('dialog').close()">Entendi</button></dialog><script>
+const intro=document.getElementById('intro')
+intro.onclick=()=>intro.remove()
+setTimeout(()=>intro.remove(),1300)
+const installer=document.getElementById('install')
+let installEvent
+function installed(){installer.textContent='Instalado';installer.disabled=true}
+if(matchMedia('(display-mode: standalone)').matches||navigator.standalone)installed()
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvent=e})
+window.addEventListener('appinstalled',installed)
+installer.onclick=async()=>{
+ if(!installEvent){document.getElementById('how').showModal();return}
+ const event=installEvent;installEvent=null
+ try{await event.prompt();await event.userChoice}catch{document.getElementById('how').showModal()}
+}
+if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('./sw.js').catch(()=>console.info('Modo offline indisponível'))
+
 const $=id=>document.getElementById(id)
 const icons=['M3 10L12 3L21 10V21H15V14H9V21H3Z','M6 8V3H18V8M6 17H3V8H21V17H18M6 14H18V21H6ZM17 11H18','M15 21V18Q15 14 9 14T3 18V21M13 7A4 4 0 1 1 5 7A4 4 0 1 1 13 7M17 4Q23 7 17 11M18 14Q22 15 21 21','M3 5V10H8M3 10A9 9 0 1 1 4 17M12 7V12L16 14','M3 7H7M11 7H21M3 17H13M17 17H21M11 7A2 2 0 1 1 7 7A2 2 0 1 1 11 7M17 17A2 2 0 1 1 13 17A2 2 0 1 1 17 17','M2 4V20M5 4V20M9 4V20M11 4V20M16 4V20M20 4V20M22 4V20']
 const icon=i=>'<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+icons[i]+'"/></svg>'
@@ -105,7 +132,7 @@ $('closefast').onclick=()=>{if(!busy)$('fast').close()}
 $('fast').onclose=()=>{$('printpage').hidden=true;$('people').before($('printpage'));render()}
 function valid(n,v){return /^[0-9]{1,14}$/.test(v)&&/^\p{L}[\p{L} .’'-]{0,23}$/u.test(n)}
 function change(q){if(busy)return;qty=Math.min(limit,Math.max(1,Math.trunc(Number(q))||1));refresh()}
-function page(i){if(i===2&&!isAdmin())i=4;if(busy||batching)return;if(current===4&&i!==4)selectModel(false);current=i;pages.forEach((id,j)=>{$(id).hidden=j!==i;$('tabs').children[j].className=(i===j||i===1&&j===0||i===2&&j===4)?'active':''});window.scrollTo(0,0);render();refresh()}
+function page(i){if(i===2&&!isAdmin())i=4;if(busy||batching||syncing)return;if(current===4&&i!==4)selectModel(false);current=i;pages.forEach((id,j)=>{$(id).hidden=j!==i;$('tabs').children[j].className=(i===j||i===1&&j===0||i===2&&j===4)?'active':''});window.scrollTo(0,0);render();refresh()}
 function use(p){if(busy)return;nome.value=p.n;mat.value=p.v;qty=1;page(1)}
 function edit(p){if(!isAdmin())return;editing=p?.v||'';avatar=p?.avatar??Math.max(0,team.findIndex(t=>t[1]===editing));paintIcons();$('editor').hidden=false;$('en').value=p?.n||'';$('em').value=editing;$('en').focus()}
 function storePerson(n,v,old){if(!isAdmin())return;
@@ -122,7 +149,7 @@ const norm=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase()
 function render(){
 if(current===2&&!isAdmin())$('new').hidden=true
 
-for(const id of ['new','clear','store','adminPanel','adjust'])$(id).hidden=!isAdmin()
+for(const id of ['new','clear','store','adminPanel','adjust','push'])$(id).hidden=!isAdmin()
 $('lockinfo').textContent=isAdmin()?'Acesso liberado neste aparelho.':'Editor e cadastros protegidos por PIN local.'
 $('tune').hidden=isAdmin()
 if(!isAdmin())$('editor').hidden=true
@@ -139,8 +166,8 @@ const pick=button('',()=>{});pick.className='pick';pick.append(face(p.v),title);
 if(!isAdmin()||!norm(p.n+' '+p.v).includes(norm($('search').value.trim())))continue
 $('list').append(card(p,[button(p.fav?'★':'☆',()=>savePeople(peopleData.map(a=>a===p?{...p,fav:!p.fav}:a))),button(p.off?'Ativar':'Desativar',()=>{if(isAdmin())savePeople(peopleData.map(t=>p===t?{...t,off:!t.off}:t))}),...(isAdmin()?[button('Editar',()=>edit(p)),button('Excluir',async()=>{if(await ask('Excluir '+p.n+'?','O cadastro será removido deste navegador.')&&isAdmin()){$('editor').hidden=true;savePeople(peopleData.filter(a=>a!==p))}})]:[])]))
 }
-if(!$('stars').children.length)$('stars').textContent='Nenhum resultado. Cadastre ou importe sua equipe em Ajustes → Área administrativa.'
-if(!$('list').children.length)$('list').textContent='Nenhum resultado. Cadastre ou importe sua equipe em Ajustes → Área administrativa.'
+if(!$('stars').children.length)$('stars').textContent='Nenhum resultado. Acesse Ajustes para baixar ou cadastrar a equipe.'
+if(!$('list').children.length)$('list').textContent='Nenhum resultado. Acesse Ajustes para baixar ou cadastrar a equipe.'
 for(const p of logs)$('entries').append(card(p,[button('Reimprimir',()=>{selectModel(false);use(p);change(p.q)})],' · '+p.q+' un. · '+new Date(p.time).toLocaleString('pt-BR')))
 $('clear').hidden=!isAdmin()||!logs.length
 if(!logs.length)$('entries').textContent='Nenhum envio registrado.'
@@ -308,7 +335,7 @@ finally{anim(false);if(!group&&!test)blockUntil=Date.now()+1300;busy=false;mat.d
 }
 
 ;['Início','Imprimir','Vendedores','Histórico','Ajustes'].forEach((t,i)=>{const a=button(t,()=>page(i));a.innerHTML=icon(i)+t;$('tabs').append(a)})
-$('find').oninput=render;document.querySelector('header i').innerHTML='<svg viewBox="0 0 24 24"><path d="M3 3H15L21 9V21H3Z M15 3V9H21M7 12H17L7 18H17"/></svg>'
+$('find').oninput=render
 preset.insertAdjacentHTML('afterbegin',icon(5));custom.insertAdjacentHTML('afterbegin',icon(4))
 for(const n of [1,2,5,10,20])$('quick').append(button(n,()=>change(n)))
 $('minus').onclick=()=>change(qty-1);$('plus').onclick=()=>change(qty+1)
@@ -540,6 +567,47 @@ catch(e){for(const [k,v] of oldData)if(v===null)localStorage.removeItem(k);else 
 peopleData=d.people;aliases=d.aliases;automatic=d.automatic;dark=d.dark;limit=d.limit;qty=1;$('cap').value=limit;$('find').value=$('search').value='';$('editor').hidden=true;theme();selectModel(false);render();toast('Backup restaurado.')
 }catch{toast('Não foi possível restaurar. Verifique o arquivo e o armazenamento.')}
 }
+let syncing=false
+const remoteVersion=()=>get('revision',0)
+function updateCloud(){ $('cloudStatus').textContent=remoteVersion()?'Última versão sincronizada · '+remoteVersion():'Este aparelho ainda não foi sincronizado.' }
+async function syncCloud(write){
+ if(syncing||busy||batching||write&&!isAdmin())return
+ const token=$('accessKey').value.trim()
+ if(token.length<32)return toast('Informe a chave de acesso da nuvem.')
+ if(write&&!peopleData.length)return toast('Cadastre ou importe a equipe primeiro.')
+ if(write&&!await ask('Publicar equipe?','Enviar '+peopleData.length+' cadastros, limite e modelo salvo para o banco ImpriFast?'))return
+ if(write&&!isAdmin())return
+ syncing=true
+ $('accessKey').value=''
+ $('cloudStatus').textContent='Conectando…'
+ try{
+ const opts={method:write?'PUT':'GET',headers:{Authorization:'Bearer '+token},cache:'no-store',redirect:'error',signal:AbortSignal.timeout(13000)}
+ if(write){
+ opts.headers['Content-Type']='application/json'
+ opts.body=JSON.stringify({people:peopleData.map(({n,v,off=false,avatar=0})=>({n,v,off,avatar})),model:JSON.parse(localStorage.getItem(key))||seller,limit,version:remoteVersion()})
+ }
+ const response=await fetch('./api/equipe',opts)
+ const d=await response.json()
+ if(!response.ok){$('cloudStatus').textContent=d.error||'Falha de conexão.';return}
+ if(!d.version){$('cloudStatus').textContent='Banco vazio. O administrador pode publicar a equipe.';return}
+ if(!write){
+ checkFile({...d,version:9,dark,automatic,aliases})
+ if(!await ask('Carregar '+d.people.length+' vendedores?','Substitui os cadastros, o limite e o modelo locais. Exporte antes as alterações que deseja preservar.')){updateCloud();return}
+ const rows=d.people.map(p=>({...p,fav:peopleData.find(t=>t.v===p.v)?.fav||false}))
+ const vals={'zp6.people':rows,[key]:d.model,'zp9.limit':d.limit,'zp9.revision':d.version}
+ const before=Object.keys(vals).map(k=>[k,localStorage.getItem(k)])
+ try{for(const [k,v] of Object.entries(vals))localStorage.setItem(k,JSON.stringify(v))}
+ catch(e){for(const [k,v] of before)if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v);throw e}
+ peopleData=rows;limit=d.limit;$('cap').value=limit;qty=1;nome.value=mat.value=$('search').value=$('find').value='';$('editor').hidden=true;selectModel(false);render()
+ }else if(!put('revision',d.version)){$('cloudStatus').textContent='Publicado. Baixe a equipe para atualizar a versão local.';return}
+ updateCloud();toast(write?'Equipe publicada.':'Equipe atualizada.')
+ }catch{$('cloudStatus').textContent='Não foi possível sincronizar. Confira a conexão, o armazenamento e a API na Vercel.'}
+ finally{syncing=false}
+}
+$('pull').onclick=()=>syncCloud(false)
+$('push').onclick=()=>syncCloud(true)
+updateCloud()
+
 window.addEventListener('resize',refresh)
 recover()
 

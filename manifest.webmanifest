@@ -1,0 +1,11 @@
+{
+ "id":"./","name":"ImpriFast","short_name":"ImpriFast","lang":"pt-BR",
+ "description":"Etiquetas de vendedores por Bluetooth",
+ "start_url":"./index.html","scope":"./","display":"standalone",
+ "theme_color":"#151445","background_color":"#151445",
+ "icons":[
+ {"src":"impri-192.png","sizes":"192x192","type":"image/png"},
+ {"src":"impri-512.png","sizes":"512x512","type":"image/png"},
+ {"src":"impri-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}
+ ]
+}
