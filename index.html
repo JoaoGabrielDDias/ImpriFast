@@ -1,0 +1,548 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Zebra Print • Equipe</title>
+<style>
+*{box-sizing:border-box}body{background:#f1f4f7;color:#14243a;font:16px system-ui;margin:0}main{max-width:460px;margin:auto;padding:32px 20px}small{font-weight:750;letter-spacing:1.6px;color:#526579}h1{font-size:26px;margin:8px 0 24px}input,button{font:inherit;width:100%;padding:14px;border:1px solid #ccd6df;border-radius:12px;background:white;color:inherit;margin:7px 0 15px}button,label{font-weight:650}button{cursor:pointer}button:disabled{opacity:.5}#go{background:#114cce;color:white;border:0;margin-bottom:0}section{background:#dce5ef;padding:16px;border-radius:16px;margin:5px 0 13px}article{background:white;padding:18px;text-align:center;margin-top:12px;color:black;overflow-wrap:anywhere;box-shadow:0 3px 6px #1231}strong{display:block;font-size:25px}p{font-size:14px;line-height:1.5}
+article{background:#ffad32;border-radius:12px;padding:14px 5px}#bars{display:block;margin:6px auto 0;width:100%;max-width:300px;height:auto}summary{cursor:pointer;font-weight:650;padding:12px 0}output{float:right;color:#164bc2}input[type=range]{padding:0;accent-color:#114cce}#saved{color:#255846}#connect{background:#14243a;color:white}#test{font-size:14px}#pn{white-space:nowrap}#save{color:white;background:#114cce}#measure{margin-bottom:0}#pn,#pm{display:block;white-space:nowrap;line-height:1.1}article{overflow:hidden}nav{display:flex;gap:6px}nav button{padding:12px 3px;font-size:14px}nav button:first-child{flex:1.25}nav button:last-child{flex:1}nav .active{color:#114cce;background:#e5eeff;border-color:#114cce}nav .active:before{content:"✓ "}  
+:root{--red:#cb1831;--ink:#172134}body{background:#f6f7fa;color:var(--ink);font-size:15px}main{max-width:600px;padding:20px 16px 210px}header,.row,.spread,footer,.quick{display:flex;align-items:center;gap:8px}header,.spread{justify-content:space-between}header{margin-bottom:22px}header b{font-size:21px;letter-spacing:-1px}header b i{color:var(--red)}small{font-size:11px}button{margin:0;padding:12px 10px;font-size:14px;min-height:44px;transition:.18s}button:active{transform:scale(.97)}button:hover{border-color:var(--red)}header button,.row button,.spread button{width:auto}#link{border-radius:24px;font-size:12px;background:white}#link.online{color:#006944;background:#def7ec;border-color:transparent}h1{font-size:26px;letter-spacing:-.7px;margin:6px 0 16px}h2{font-size:17px;margin:12px 0}section,.box{border-radius:18px;background:white;padding:16px;margin:12px 0;border:1px solid #e4e7ec}#go,.red,#save{background:var(--red);color:white;border:0}#go{font-size:17px;margin:0}#go:disabled{background:#647084;opacity:1}#go.busy{animation:pulse .65s infinite alternate}@keyframes pulse{to{opacity:.58}}#dock,footer{position:fixed;left:50%;transform:translateX(-50%);width:min(100%,600px);background:white;z-index:2}footer{bottom:0;padding:5px 3px calc(5px + env(safe-area-inset-bottom));gap:0;border-top:1px solid #eee}footer button{font-size:11px;padding:5px 0;color:#647084;border:none}svg{display:block;margin:0 auto 3px;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}#dock{bottom:calc(61px + env(safe-area-inset-bottom));padding:10px 16px;box-shadow:0 -6px 22px #1825380b}#dock p{font-size:12px;text-align:center;margin:0 0 6px}.active,footer .active{color:var(--red);background:#fff0f2;border-color:#ffbaca}.hero{background:#172134;color:white;border-radius:20px;padding:22px;display:flex;justify-content:space-between;align-items:center}.hero strong{font-size:44px;line-height:1.2}.hero small{color:#c4cedc}.hero svg{width:90px;height:72px;color:#ffad32;margin:0}.tile{text-align:left;display:flex;align-items:center;gap:14px;margin-bottom:10px;padding:18px;font-size:16px}.tile svg{margin:0;width:32px;height:32px;color:var(--red)}.tile span{flex:1}.tile em,.item em{display:block;color:#667184;font:13px system-ui;margin-top:4px}.item{overflow-wrap:anywhere}.item .row{flex-wrap:wrap;margin-top:10px}.item button{padding:9px;flex:1}.row b{font-size:22px;min-width:32px;text-align:center}.quick{margin-top:12px}.quick button{padding:6px}.sub,#measure,#saved{color:#556174;font-size:13px}.row input{min-width:0}#snack{position:fixed;top:8px;left:50%;transform:translateX(-50%);padding:14px;background:#172134;color:white;z-index:5;border-radius:14px;width:min(92%,480px);text-align:center}#test,#disconnect,#back{margin-top:10px}input[type=range]{accent-color:var(--red)}#stars{margin-bottom:14px}#search{margin-top:4px}#save{background:var(--red)}#test:disabled{opacity:.55}#prefs output{color:var(--red)}#adjust{margin-top:8px}#snack{pointer-events:none}#bars{image-rendering:pixelated}#connect{margin:0}#model{margin-bottom:12px}#list,#entries{display:block}button[hidden],[hidden]{display:none!important}@media(min-width:850px){main{max-width:760px}#dock,footer{width:728px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}footer button{font-size:13px}}
+ 
+:root{--red:#4546d8;--ink:#171d38}body{background:#f3f5fb;color:var(--ink);font-family:Inter,Arial,sans-serif}main{padding-top:17px;padding-bottom:110px}header{margin-bottom:18px}header b{display:flex;align-items:center;gap:9px;letter-spacing:-.9px}header b i{background:var(--red);border-radius:12px;padding:8px;color:white}header svg,.person svg{margin:0}#link{background:#fff;border:1px solid #dee3f0;padding:9px 14px;min-height:38px}#home h1{font-size:25px;margin:0;letter-spacing:-1px}#home .spread span{font-size:12px;color:#565e78}#total{color:#3435b6}#find{padding:12px 14px 12px 42px;margin:0;border-color:#e1e5f1;font-size:15px}.finder{position:relative;margin:14px 0 12px}.finder svg{position:absolute;top:12px;left:13px;color:#727b96;width:19px;height:19px}#stars{background:white;padding:0 14px;border:1px solid #e4e7f3;border-radius:20px;box-shadow:0 5px 20px #27366805;overflow:hidden}.person{display:flex;align-items:center;gap:13px;text-align:left;padding:10px 0;border:none;border-radius:0}.person+.person{border-top:1px solid #eff0f7}.person:hover{background:#f8f9ff}.person span{flex:1;font-size:16px}.person em{display:block;font:13px Arial;color:#646d84;margin-top:4px;letter-spacing:.5px}.person i{padding:9px;background:#eeefff;border-radius:12px;color:#4546d8}.person i svg{width:19px;height:19px}.face{width:44px;height:44px;display:inline-block;vertical-align:middle;flex-shrink:0}.item .face{float:left;margin-right:10px}.item .row{clear:both;padding-top:5px}.active,footer .active{background:#eef0ff;border-color:#bdc4fc;color:#373acb}footer{box-shadow:0 -8px 24px #22255a06}footer button{font-size:clamp(10px,2.8vw,12px)}#printpage{padding-bottom:100px}#printpage section{background:#e6f2ff;border:1px dashed #b3cced}article{background:#fff;color:#101b39;box-shadow:0 4px 16px #42639e12;border-radius:12px}#bars{max-width:260px}#go,.red,#save{background:var(--red)}#go:disabled{background:#858da3}input[type=range]{accent-color:var(--red)}dialog{border:none;border-radius:24px;width:min(94%,430px);padding:20px;color:var(--ink);max-height:94dvh;box-shadow:0 20px 90px #14224935}dialog[open]{animation:appear .22s ease-out}dialog::backdrop{background:#10173580;backdrop-filter:blur(4px)}@keyframes appear{from{transform:translateY(15px);opacity:.2}}#fast #printpage{padding:0}#fast #printpage>.grid{display:block}#fast .grid>div:first-child,#fast #model,#fast h1,#fast #bulk,#fast #adjust,#fast #hint,#fast #measure{display:none}#fast #dock{position:static;transform:none;width:100%;box-shadow:none;padding:0}#fast .box{padding:10px 0;border:none}#fast .spread strong{font-size:18px}#closefast{border:0;background:#f2f4fa;min-height:34px;padding:5px 12px;font-size:20px}#notice{text-align:center;font-size:14px;margin-top:10px;color:#4b5380}#ask h2{font-size:21px}#ask p{color:#56617d}#snack{border-radius:18px}#home .tile{padding:14px}.tile em{font:13px Arial;margin-top:5px}#home .tile svg{width:25px;height:25px}#home .tile span{font-size:15px}#prefs output{color:#4546d8}#fast .quick button{font-size:15px}
+
+header{margin-bottom:20px} #link{display:flex;align-items:center;gap:6px;color:#393ac5;background:#e7e8ff;border:none}#link svg{width:17px;height:17px;margin:0}.sheet{position:fixed;bottom:0;left:0;width:100%;background:white;padding:12px 22px 28px;border-radius:28px 28px 0 0;z-index:10;box-shadow:0 0 0 200vh #11163775}.handle{width:42px;height:5px;border-radius:10px;background:#d9dce9;margin:0 auto 22px}.sheet h1{font-size:24px;margin:0}.sheet p,.desc{font-size:14px;color:#5a6380;line-height:1.5}.blue{background:#eeefff;color:#3839c6;padding:15px;border-radius:16px;display:flex;align-items:center;gap:14px;margin:20px 0}.blue svg{width:30px;height:30px;margin:0}.blue b{display:block;font-size:17px;margin-bottom:4px}.sheet .red{font-size:16px;padding:15px}.step{display:flex;gap:14px;align-items:center;margin:18px 0;font-size:15px;line-height:1.4}.step i{font-style:normal;border-radius:50%;background:#f0f2fa;color:#4142ca;font-weight:bold;min-width:30px;text-align:center;padding:5px}.subtle{border:none;color:#505777;margin-top:8px}.lock{display:inline-flex;align-items:center;gap:7px;color:#4748ca;background:#ebedff;border-radius:20px;font-weight:bold;padding:8px 12px;font-size:12px}.lock svg{margin:0;width:15px;height:15px}.field{display:flex;align-items:center;justify-content:space-between;margin:10px 0;font-weight:bold;font-size:14px}.counter{display:flex;align-items:center;justify-content:space-between;border:1px solid #e2e5f0;padding:6px 9px;border-radius:12px;width:118px}.counter i{font-size:21px;color:#4445d4;font-style:normal}.prev{background:#e6f2ff;border:1px dashed #b3cced;border-radius:18px;padding:14px;margin:14px 0}.prev article{margin:0;padding:12px}.prev strong{font-size:23px}.prev canvas{height:auto;width:100%}#stars .person{padding:11px 0}
+dialog.sheet{margin:auto auto 0;width:min(100%,490px);box-shadow:none;max-height:95dvh;padding-bottom:calc(22px + env(safe-area-inset-bottom))}
+#link.online{color:#00714d;background:#dcf6e9}.blue svg{flex-shrink:0}.blue div{overflow-wrap:anywhere}
+#prefs .tile{margin-top:12px}#settings label{display:flex;align-items:center;justify-content:space-between;margin:9px 0;font-size:14px}#settings input[type=range]{display:none}#settings output{float:none;color:var(--ink)}.counter{padding:0;width:121px}.counter button{width:37px;min-height:40px;padding:0;border:0;font-size:20px;color:var(--red)}
+#settings summary{font-size:19px}#settings{padding:12px;border-radius:18px;background:white;margin:12px 0}#sample{display:block;margin:auto;width:min(100%,300px);height:auto}
+#pin input{text-align:center;letter-spacing:7px;font-size:22px}#pinerr{color:#a32942}#logout,#reset,#manage,#batchGo{margin-top:10px}
+#batchList label{display:flex;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid #eee}#batchList input{margin:0;width:21px;height:21px;accent-color:var(--red)}#batchList span{flex:1}#batchList{max-height:47dvh;overflow:auto}
+#batchList .face{width:36px;height:36px}#bulk{margin-bottom:12px}
+#snack.done:before{content:'✓';background:#a0f2cf;color:#124737;display:inline-block;padding:4px 8px;border-radius:50%;margin-right:8px;animation:appear .3s}
+#btStatus{color:#4748ca}#btStatus.loading{animation:pulse .6s infinite alternate}
+#bt .step{font-size:14px}#bt .blue{margin:14px 0}#saved{font-size:13px}#settings .prev{padding:8px}
+ 
+header b i{background:linear-gradient(140deg,#5b53ee,#2b2dc2);box-shadow:0 5px 12px #4338ca30}
+header b{font-size:20px}#link{max-width:49%;overflow-wrap:anywhere;padding:8px 11px}#link svg{flex-shrink:0}
+#stars .person{display:flex;padding:0;background:transparent;align-items:center;gap:7px}
+.pick{background:none;border:none;text-align:left;display:flex;align-items:center;gap:12px;padding:9px 0;min-width:0;user-select:none;-webkit-touch-callout:none;touch-action:pan-y}
+.pick span{overflow-wrap:anywhere}.face{filter:drop-shadow(0 2px 2px #31356519);border-radius:50%;outline:2px solid #ffffff70}
+.person .instant{width:44px;flex-shrink:0;display:grid;place-items:center;color:#4140ce;background:#eeefff;border:none}.instant svg{width:20px;height:20px}
+#homeTools{display:flex;gap:8px;margin:8px 0 12px}#homeTools button{font-size:13px;min-height:38px;padding:8px}
+#home .finder{margin-bottom:9px}.note{font-size:12px;color:#5f6885;margin:8px 0 12px}
+#options button,#adminPanel .box button,#prefs .box button{margin-top:7px}
+#icons{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:14px}#icons button{padding:4px}
+#icons .active{border:2px solid var(--red)}.item button{font-size:13px}
+#tabs button:nth-child(2),#tabs button:nth-child(3){display:none}
+footer button{font-size:12px}.item .row{clear:both}.item .row button{min-width:70px}
+#newpin input{letter-spacing:2px}#newpin button{margin-top:8px}
+#animation{border:none;pointer-events:none;position:fixed;inset:0;z-index:100;display:grid;place-content:center;background:#15193555}
+#animation>div{padding:25px 36px;border-radius:22px;color:white;background:#242750;text-align:center}
+#animation svg{margin:0 auto;width:48px;height:48px}
+#animation i{display:block;margin:-13px auto 15px;width:25px;height:22px;background:repeating-linear-gradient(90deg,#26285b 0 2px,white 2px 4px);border:3px solid white;animation:feed .7s infinite;transform-origin:top}
+@keyframes feed{from{transform:scaleY(.15)}to{transform:scaleY(1)}}
+#snack{background:#20234d;color:white}body.dark{color-scheme:dark;background:#101425;--ink:#f1f3ff;--red:#6567ee}
+.dark :is(button,input,footer,dialog,.box,section,#stars,#settings,#dock,#find){background:#1d233a;border-color:#373e5b;color:#eef0ff}
+.dark :is(.note,.sub,small,.person em,.item em,#home .spread span,#saved,#notice,#btStatus,#measure,#total,#prefs output,#ask p){color:#b9c3e8}
+.dark :is(.active,.instant,#link,.blue,.step i,.lock){background:#303860;color:#d1d6ff}
+.dark #link.online{color:#a9f2d6;background:#133f3b}.dark #stars .person{border-color:#323852}.dark #stars .pick{background:transparent}
+.dark :is(#go,.red,#save){background:#5557dd;color:white}.dark :is(#printpage section,.prev){background:#2a3454;border-color:#535e85}.dark #closefast{background:#363f60}
+.dark #pinerr{color:#ffa2a2}.dark #go:disabled{background:#474f69}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+.item .row button{padding:7px 4px;min-width:0;white-space:nowrap}#list .row button:first-child{flex:0 0 39px}#list .row button:nth-child(2){flex:1.35}#list .row{gap:5px}@media(max-width:360px){#list .row{display:grid;grid-template-columns:1fr 1fr}}#snack{border:1px solid #636abd55}
+</style><main><header><b><i>///</i> Zebra Print</b><button id="link">● Conectar</button></header>
+<div id="home"><div class="spread"><h1>Minha equipe</h1><span><b id="total">0</b> enviadas hoje</span></div>
+<div class="finder"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15L21 21"/></svg><input id="find" type="search" placeholder="Buscar nome ou matrícula"></div><div id="homeTools"><button id="manual">Preencher à mão</button><button id="multi">Impressão coletiva</button></div><p class="note">Nome abre a prévia · Impressora envia 1 etiqueta</p><div id="stars"></div><div hidden><button id="preset"></button><button id="custom"></button></div></div>
+<div id="printpage" hidden><small id="model"></small><h1>Imprimir etiquetas</h1><button id="bulk">Impressão coletiva · Selecionar equipe</button><div class="grid"><div><div class="box"><div class="spread"><b>Vendedor</b><button onclick="page(0)">Ver equipe</button></div><label>Matrícula<input id="mat" inputmode="numeric" maxlength="14" placeholder="Ex. 001234" autocomplete="off"></label>
+<label>Nome do vendedor<input id="nome" maxlength="24" placeholder="Ex. Exemplo" autocomplete="off"></label>
+<button id="store">Salvar vendedor</button></div></div><div><section><small>PRÉVIA</small><article><strong id="pn">NOME</strong><span id="pm">Matrícula —</span><canvas id="bars" width="300" height="48" aria-label="Código de barras da matrícula"></canvas></article><p id="measure"></p></section>
+<div class="box"><div class="spread"><b>Quantidade</b><div class="row"><button id="minus" aria-label="Diminuir">−</button><b id="count">1</b><button id="plus" aria-label="Aumentar">+</button></div></div><div class="quick" id="quick"></div></div></div></div><button id="adjust" onclick="page(4);unlock()">Personalizar modelo</button><div id="dock"><p id="hint"></p><button id="go">Imprimir</button></div></div>
+<div id="people" hidden><h1>Vendedores</h1><button class="red" id="new">+ Cadastrar vendedor</button><div class="box" id="editor" hidden><h2>Avatar</h2><div id="icons"></div><label>Nome<input id="en" maxlength="24"></label><label>Matrícula<input id="em" inputmode="numeric" maxlength="14"></label><div class="quick"><button id="cancel">Cancelar</button><button id="commit" class="red">Salvar</button></div></div><p class="sub">Cadastros e histórico ficam neste navegador.</p><input id="search" type="search" placeholder="Pesquisar nome ou matrícula"><div id="list"></div></div>
+<div id="historypage" hidden><h1>Histórico</h1><p class="sub">Envios por Bluetooth. Confira a saída do papel na Zebra. Reimprimir abre a prévia para confirmação.</p><div id="entries"></div><button id="clear">Limpar histórico</button></div>
+<div id="prefs" hidden><h1>Ajustes</h1><button id="theme">Modo escuro</button><div class="box"><small>ZEBRA ZQ521</small><h2 id="device">Desconectada</h2><p id="battery"></p><p class="sub" id="lastDev"></p><label>Apelido da impressora<input id="nickname" maxlength="24" placeholder="Ex. Zebra 2"></label><button id="rename">Salvar apelido</button><button id="reconnect"></button><button id="connect">Conectar por Bluetooth</button><button id="disconnect" hidden>Desconectar</button><p id="msg" role="status"></p></div><button id="tune" class="red">Área administrativa</button><p class="sub" id="lockinfo">Editor e cadastros protegidos por PIN local.</p><div id="adminPanel" hidden><div class="spread"><span class="lock">Admin</span><button id="logout">Bloquear agora</button></div><div class="box"><label>Limite de etiquetas por envio (1 a 20)<input type="number" min="1" max="20" id="cap"></label><button id="setcap">Salvar limite</button><button id="pinchange">Alterar PIN</button><h2>Backup local</h2><p class="sub">Inclui nome, matrícula, avatar, favoritos, status, modelo e preferências. Guarde o arquivo em local privado. O PIN e o histórico ficam neste aparelho.</p><button id="exporter">Exportar backup</button><button id="importer">Restaurar backup</button><input hidden type="file" id="archive" accept=".json,application/json"></div><button id="manage">Gerenciar vendedores</button><details id="settings" hidden><summary>Etiqueta vendedor</summary><div class="prev"><article><canvas id="sample" width="300" height="146"></canvas></article></div>
+<label>Centro horizontal <output id="val">170</output><input type="range" min="150" max="680" step="5" value="170" id="pos" oninput="document.getElementById('val').value=this.value"></label>
+<label>Distância do topo <output id="topval">28</output><input type="range" min="0" max="120" value="28" id="vertical" oninput="document.getElementById('topval').value=this.value"></label><label>Tamanho do nome<output id="nhv">36</output><input id="nh" type="range" min="22" max="48" value="36"></label><label>Tamanho da matrícula<output id="mhv">28</output><input id="mh" type="range" min="18" max="36" value="28"></label><label>Altura das barras<output id="bhv">60</output><input id="bh" type="range" min="32" max="84" value="60"></label><label>Largura das barras<output id="bwv">3</output><input id="bw" type="range" min="2" max="3" value="3"></label><button id="save">Salvar modelo</button><button id="reset">Restaurar padrão</button><button id="test" disabled>Imprimir teste de posição</button></details><p id="saved" role="status"></p>
+</div><button id="back" onclick="page(1)">Voltar à impressão</button><p class="sub">Zebra Print · V9.0 Express</p></div>
+<footer id="tabs"></footer><div id="snack" hidden role="status"></div></main><dialog id="fast"><div class="spread"><div class="row" id="who"></div><button id="closefast" aria-label="Fechar">×</button></div><div id="slot"></div><div id="notice" role="status"></div></dialog><dialog id="ask"><small>ZEBRA PRINT</small><h2 id="question"></h2><p id="description"></p><div class="quick"><button id="no">Cancelar</button><button id="yes" class="red">Confirmar</button></div></dialog><dialog id="bt" class="sheet"><div class="handle"></div><div class="spread"><h1>Conectar impressora</h1><button class="subtle" onclick="$('bt').close()" aria-label="Fechar">✕</button></div><div class="blue"><span id="btIcon"></span><div><b>Zebra ZQ521</b><span id="btDevice"></span></div></div><div id="guide"><div class="step"><i>1</i>Ative o Bluetooth do celular e ligue a Zebra.</div><div class="step"><i>2</i>Toque em Buscar impressora e escolha a Zebra na lista do celular.</div><div class="step"><i>3</i>Confirme o pareamento se o celular solicitar.</div></div><p id="btStatus" role="status"></p><button id="scan" class="red">Buscar impressora</button><button id="drop" class="subtle">Desconectar</button><button class="subtle" onclick="$('bt').close()">Voltar</button></dialog>
+<dialog id="pin"><small>ÁREA ADMINISTRATIVA</small><h2 id="pinTitle"></h2><p class="sub">PIN local de 6 dígitos. A sessão será bloqueada após 5 minutos de inatividade.</p><form id="pinForm"><input id="secret" aria-label="PIN" type="password" maxlength="6" inputmode="numeric" autocomplete="off" required><input id="again" placeholder="Repetir" type="password" aria-label="Confirmar PIN" maxlength="6" inputmode="numeric" autocomplete="off"><p id="pinerr" role="alert"></p><button class="red" id="enter">Continuar</button><button type="button" class="subtle" onclick="$('pin').close()">Cancelar</button></form></dialog>
+<dialog id="batch"><small>IMPRESSÃO COLETIVA</small><h2>Escolha os vendedores</h2><p>Uma etiqueta por pessoa, até <span id="maxBatch">20</span> no total.</p><button id="all">Selecionar todos</button><div id="batchList"></div><p id="progress" role="status"></p><button id="batchGo" class="red"></button><button id="batchClose" class="subtle">Fechar</button></dialog>
+<dialog id="options"><h2 id="optname"></h2><button id="preview">Abrir prévia</button><button id="fav"></button><button id="optedit">Editar vendedor</button><button onclick="$('options').close()">Fechar</button></dialog>
+<dialog id="newpin"><h2>Alterar PIN</h2><form id="updatepin"><label>PIN atual<input type="password" id="old" maxlength="6" inputmode="numeric" required></label><label>Novo PIN<input type="password" id="nextpin" maxlength="6" inputmode="numeric" required></label><label>Repita o novo PIN<input type="password" id="repeatpin" maxlength="6" inputmode="numeric" required></label><p id="pinmsg"></p><button class="red">Salvar PIN</button><button type="button" onclick="$('newpin').close()">Cancelar</button></form></dialog>
+<div id="animation" hidden><div><span id="machine"></span><i></i>Enviando à Zebra…</div></div>
+<script>
+const $=id=>document.getElementById(id)
+const icons=['M3 10L12 3L21 10V21H15V14H9V21H3Z','M6 8V3H18V8M6 17H3V8H21V17H18M6 14H18V21H6ZM17 11H18','M15 21V18Q15 14 9 14T3 18V21M13 7A4 4 0 1 1 5 7A4 4 0 1 1 13 7M17 4Q23 7 17 11M18 14Q22 15 21 21','M3 5V10H8M3 10A9 9 0 1 1 4 17M12 7V12L16 14','M3 7H7M11 7H21M3 17H13M17 17H21M11 7A2 2 0 1 1 7 7A2 2 0 1 1 11 7M17 17A2 2 0 1 1 13 17A2 2 0 1 1 17 17','M2 4V20M5 4V20M9 4V20M11 4V20M16 4V20M20 4V20M22 4V20']
+const icon=i=>'<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+icons[i]+'"/></svg>'
+function button(t,fn){const a=document.createElement('button');a.textContent=t;if(t==='★'||t==='☆')a.ariaLabel=t==='★'?'Remover dos favoritos':'Adicionar aos favoritos';a.onclick=fn;return a}
+const pages=['home','printpage','people','historypage','prefs']
+function get(k,def){try{return JSON.parse(localStorage.getItem('zp9.'+k))??def}catch{return def}}
+function put(k,v){try{localStorage.setItem('zp9.'+k,JSON.stringify(v));return true}catch{return false}}
+let limit=get('limit',20),dark=get('dark',false),aliases=get('names',{}),remember=get('last',null),automatic=get('auto',true),level='',avatar=0,retry=0,blockUntil=0
+let qty=1,manualMode=false,printer=null,timer,editing='',current=0
+let until=0,lockTimer,batching=false
+const isAdmin=()=>Date.now()<until
+function toast(t){$('snack').className=t.includes('enviada')?'done':'';if($('fast').open){$('notice').textContent=t;return}$('snack').hidden=false;$('snack').textContent=t;clearTimeout(timer);timer=setTimeout(()=>$('snack').hidden=true,3300)}
+function read(k){try{let a=JSON.parse(localStorage.getItem('zp6.'+k));return Array.isArray(a)?a:[]}catch{return []}}
+let peopleData=read('people'),logs=read('logs')
+function persist(k,a){try{localStorage.setItem('zp6.'+k,JSON.stringify(a));return true}catch{return false}}
+function savePeople(a){peopleData=a;toast(persist('people',a)?'Cadastro atualizado':'Dados disponíveis apenas nesta sessão');render()}
+const team=[]
+try{if(!localStorage.getItem('zp8.seed')){seed();if(persist('people',peopleData))localStorage.setItem('zp8.seed','1')}}catch{seed()}
+function seed(){for(const [n,v] of team){const old=peopleData.find(p=>p.v===v);if(!old) peopleData.push({n,v,fav:false})}}
+function face(v){return portrait(peopleData.find(p=>p.v===v)?.avatar??Math.max(0,team.findIndex(t=>t[1]===v)))}
+function portrait(i){
+const colors=['#dad6ff','#c6edff','#ffdfb3','#ffd4de','#c1f0dc','#ffe3c9','#dbddff'],shirts=['#5654da','#1981b7','#cb5e26','#ca496c','#188b70','#b05687','#5045bf']
+const el=document.createElement('span');el.className='face'
+el.innerHTML='<svg class="face" viewBox="0 0 48 48" style="stroke:none"><circle cx="24" cy="24" r="24" fill="'+colors[i]+'"/><path d="M7 41Q10 31 24 31T41 41Q24 55 7 41" fill="'+shirts[i]+'"/><path fill="#fff" d="M18 32L24 40L30 32Z"/><rect x="12" y="7" width="24" height="25" rx="11" fill="#27213c"/><rect x="14" y="12" width="20" height="22" rx="10" fill="#ffbd88"/><path fill="#27213c" d="'+['M12 19Q9 3 27 6Q39 8 35 20L29 14Q24 19 12 19','M10 19Q9 6 21 7Q34 1 37 19L20 14Z','M12 17Q14 4 22 8Q33 3 36 17Z','M10 26Q6 3 27 6Q43 8 37 32L28 13L10 26Z','M11 18Q8 11 14 9Q17 3 23 6Q29 1 33 8Q41 10 35 18Z','M10 34V15Q12 3 24 7Q39 3 38 34L31 18L24 13L16 19Z','M9 29Q3 15 12 11Q16 0 25 6Q37 3 39 17L37 31L29 13Q24 20 13 20Z'][i]+'"/><path stroke="#30213a" stroke-width="2" d="M20 22v1M28 22v1M21 27q3 3 6 0"/></svg>'
+if(i===6||i===7){const f=portrait(i===6?4:5);f.querySelector('circle').setAttribute('fill',i===6?'#e0dcff':'#ffdae7');f.querySelector('path').setAttribute('fill',i===6?'#6455cd':'#d45282');return f}
+return el.firstChild}
+function ask(t,detail){return new Promise(resolve=>{const d=$('ask');$('question').textContent=t;$('description').textContent=detail;d.returnValue='';$('yes').onclick=()=>d.close('yes');$('no').onclick=()=>d.close();d.onclose=()=>resolve(d.returnValue==='yes');d.showModal()})}
+function fast(p){
+if(busy)return
+selectModel(false);nome.value=p.n;mat.value=p.v;qty=1
+const title=document.createElement('strong');title.textContent='Etiqueta vendedor'
+$('who').replaceChildren(face(p.v),title);$('notice').textContent=''
+$('slot').append($('printpage'));$('printpage').hidden=false;$('fast').showModal();refresh()
+}
+$('fast').oncancel=e=>{if(busy)e.preventDefault()}
+$('closefast').onclick=()=>{if(!busy)$('fast').close()}
+$('fast').onclose=()=>{$('printpage').hidden=true;$('people').before($('printpage'));render()}
+function valid(n,v){return /^[0-9]{1,14}$/.test(v)&&/^\p{L}[\p{L} .’'-]{0,23}$/u.test(n)}
+function change(q){if(busy)return;qty=Math.min(limit,Math.max(1,Math.trunc(Number(q))||1));refresh()}
+function page(i){if(i===2&&!isAdmin())i=4;if(busy||batching)return;if(current===4&&i!==4)selectModel(false);current=i;pages.forEach((id,j)=>{$(id).hidden=j!==i;$('tabs').children[j].className=(i===j||i===1&&j===0||i===2&&j===4)?'active':''});window.scrollTo(0,0);render();refresh()}
+function use(p){if(busy)return;nome.value=p.n;mat.value=p.v;qty=1;page(1)}
+function edit(p){if(!isAdmin())return;editing=p?.v||'';avatar=p?.avatar??Math.max(0,team.findIndex(t=>t[1]===editing));paintIcons();$('editor').hidden=false;$('en').value=p?.n||'';$('em').value=editing;$('en').focus()}
+function storePerson(n,v,old){if(!isAdmin())return;
+n=n.trim().normalize('NFC').toUpperCase();v=v.trim()
+if(!valid(n,v))return toast('Use um nome de até 24 caracteres e uma matrícula de 1 a 14 dígitos.')
+const same=peopleData.find(p=>p.v===v)
+if(same&&v!==old)return toast('Matrícula já cadastrada. Use Editar em Vendedores.')
+const fav=peopleData.find(p=>p.v===old)?.fav||false
+$('editor').hidden=true;$('search').value=''
+savePeople([...peopleData.filter(p=>p.v!==old),{n,v,fav,avatar:old||current===2?avatar:0,off:!!peopleData.find(p=>p.v===old)?.off}])
+}
+function card(p,actions,extra=''){const div=document.createElement('div');div.className='box item';const title=document.createElement('b');title.textContent=p.n;const sub=document.createElement('em');sub.textContent='Matrícula '+p.v+extra;const row=document.createElement('div');row.className='row';row.append(...actions);div.append(face(p.v),title,sub,row);return div}
+const norm=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase()
+function render(){
+if(current===2&&!isAdmin())$('new').hidden=true
+
+for(const id of ['new','clear','store','adminPanel','adjust'])$(id).hidden=!isAdmin()
+$('lockinfo').textContent=isAdmin()?'Acesso liberado neste aparelho.':'Editor e cadastros protegidos por PIN local.'
+$('tune').hidden=isAdmin()
+if(!isAdmin())$('editor').hidden=true
+
+const today=new Date().toDateString()
+$('total').textContent=logs.reduce((n,p)=>n+(new Date(p.time).toDateString()===today?p.q:0),0)
+for(const id of ['stars','list','entries'])$(id).replaceChildren()
+for(const p of [...peopleData].sort((a,b)=>Number(b.fav)-Number(a.fav)||a.n.localeCompare(b.n))){
+if(!p.off&&norm(p.n+' '+p.v).includes(norm($('find').value.trim()))){
+const a=document.createElement('div');a.className='person'
+const title=document.createElement('span'),id=document.createElement('em'),pic=button('',()=>instant(p))
+title.textContent=p.n+(p.fav?' ★':'');id.textContent=p.v;title.append(id);pic.innerHTML=icon(1);pic.className='instant';pic.ariaLabel='Imprimir uma etiqueta de '+p.n
+const pick=button('',()=>{});pick.className='pick';pick.append(face(p.v),title);attach(pick,p);a.append(pick,pic);$('stars').append(a)}
+if(!isAdmin()||!norm(p.n+' '+p.v).includes(norm($('search').value.trim())))continue
+$('list').append(card(p,[button(p.fav?'★':'☆',()=>savePeople(peopleData.map(a=>a===p?{...p,fav:!p.fav}:a))),button(p.off?'Ativar':'Desativar',()=>{if(isAdmin())savePeople(peopleData.map(t=>p===t?{...t,off:!t.off}:t))}),...(isAdmin()?[button('Editar',()=>edit(p)),button('Excluir',async()=>{if(await ask('Excluir '+p.n+'?','O cadastro será removido deste navegador.')&&isAdmin()){$('editor').hidden=true;savePeople(peopleData.filter(a=>a!==p))}})]:[])]))
+}
+if(!$('stars').children.length)$('stars').textContent='Nenhum resultado. Cadastre ou importe sua equipe em Ajustes → Área administrativa.'
+if(!$('list').children.length)$('list').textContent='Nenhum resultado. Cadastre ou importe sua equipe em Ajustes → Área administrativa.'
+for(const p of logs)$('entries').append(card(p,[button('Reimprimir',()=>{selectModel(false);use(p);change(p.q)})],' · '+p.q+' un. · '+new Date(p.time).toLocaleString('pt-BR')))
+$('clear').hidden=!isAdmin()||!logs.length
+if(!logs.length)$('entries').textContent='Nenhum envio registrado.'
+}
+
+const [mat,nome,pn,pm,btn,go,msg]=['mat','nome','pn','pm','connect','go','msg'].map(id=>document.getElementById(id))
+const uuid=n=>'38eb4a8'+n+'-c570-11e3-9507-0002a5d5c51b'
+const testBtn=document.getElementById('test'),posX=document.getElementById('pos'),posY=document.getElementById('vertical')
+let out, busy=false
+const nameText=()=>nome.value.trim().normalize('NFC').toUpperCase()
+const patterns=['212222', '222122', '222221', '121223', '121322', '131222', '122213', '122312', '132212', '221213', '221312', '231212', '112232', '122132', '122231', '113222', '123122', '123221', '223211', '221132', '221231', '213212', '223112', '312131', '311222', '321122', '321221', '312212', '322112', '322211', '212123', '212321', '232121', '111323', '131123', '131321', '112313', '132113', '132311', '211313', '231113', '231311', '112133', '112331', '132131', '113123', '113321', '133121', '313121', '211331', '231131', '213113', '213311', '213131', '311123', '311321', '331121', '312113', '312311', '332111', '314111', '221411', '431111', '111224', '111422', '121124', '121421', '141122', '141221', '112214', '112412', '122114', '122411', '142112', '142211', '241211', '221114', '413111', '241112', '134111', '111242', '121142', '121241', '114212', '124112', '124211', '411212', '421112', '421211', '212141', '214121', '412121', '111143', '111341', '131141', '114113', '114311', '411113', '411311', '113141', '114131', '311141', '411131', '211412', '211214', '211232', '2331112']
+function barcode(v){
+const codes=[]
+if(v.length<4)codes.push(104,...[...v].map(c=>+c+16))
+else{
+codes.push(105)
+for(let i=0;i+1<v.length;i+=2)codes.push(Number(v.slice(i,i+2)))
+if(v.length%2)codes.push(100,Number(v.slice(-1))+16)
+}
+codes.push(codes.reduce((sum,c,i)=>sum+c*(i||1),0)%103,106)
+const runs=codes.map(c=>patterns[c]).join('')
+return {runs,width:[...runs].reduce((a,b)=>a+2*Number(b),0)}
+}
+const ctx=document.getElementById('bars').getContext('2d')
+const saveBtn=document.getElementById('save'),saved=document.getElementById('saved'),key='zp8.model'
+const sizes=['nh','mh','bh','bw'].map(id=>document.getElementById(id))
+function dimensions(){
+const [h,m,b,r]=sizes.map(el=>+el.value)
+const u=barcode(mat.value||'000000').width/2
+return {h,m,b,r,u,d:(u+20)*r<=300?r:2}
+}
+function showSizes(){sizes.forEach((el,i)=>document.getElementById(['nhv','mhv','bhv','bwv'][i]).value=el.value)}
+sizes.forEach(el=>el.oninput=updatePosition)
+function positionText(){return 'Centro '+posX.value+' · Topo '+posY.value}
+function updatePosition(){showSizes();refresh()
+document.getElementById('val').value=posX.value
+document.getElementById('topval').value=posY.value
+saved.textContent=positionText()+' · Alteração não salva'
+}
+posX.oninput=posY.oninput=updatePosition
+const preset=document.getElementById('preset'),custom=document.getElementById('custom'),settings=document.getElementById('settings')
+const seller={x:170,y:30,sizes:[40,31,67,3]}
+function selectModel(manual,config){manualMode=manual;
+let p=seller
+try{const user=JSON.parse(localStorage.getItem(key));if(user?.sizes?.length===4)p=user}catch{}
+if(manual&&config)p=config;posX.value=p.x;posY.value=p.y
+sizes.forEach((el,i)=>el.value=p.sizes[i])
+settings.hidden=!isAdmin();settings.open=isAdmin()
+preset.className=manual?'tile':'tile active';custom.className=manual?'tile active':'tile'
+updatePosition()
+saved.textContent=positionText()+' · Modelo ativo'
+}
+preset.onclick=()=>{selectModel(false);qty=1;page(1)}
+custom.onclick=()=>{selectModel(true);qty=1;page(1)}
+selectModel(false)
+saveBtn.onclick=()=>{if(!isAdmin())return;
+try{
+const data=JSON.stringify({x:+posX.value,y:+posY.value,sizes:sizes.map(el=>+el.value)})
+localStorage.setItem(key,data)
+if(localStorage.getItem(key)!==data)throw Error()
+saved.textContent=positionText()+' · Modelo salvo';toast('Modelo salvo para toda a equipe neste navegador.')
+}catch{saved.textContent='Não foi possível salvar. Anote os valores. '+positionText()}
+}
+function drawSample(){
+const c=$('sample'),g=c.getContext('2d'),[h,m,b,r]=sizes.map(e=>+e.value),bar=barcode('000123'),d=r
+c.height=192;g.fillStyle='#172134';g.textAlign='center'
+const x=150+(+posX.value-170),y=+posY.value
+g.font='bold '+h+'px Arial';g.fillText('EXEMPLO',x,y+h*.82,286)
+g.font=m+'px Arial';g.fillText('Matrícula 000123',x,y+h+m*.84+3,286)
+let l=x-bar.width*d/4
+;[...bar.runs].forEach((w,i)=>{if(i%2===0)g.fillRect(l,y+h+m+8,d*w,b);l+=d*w})
+}
+function refresh(){
+const {h,m,b,d,u,r}=dimensions()
+document.getElementById('bars').height=b
+document.getElementById('measure').textContent='Altura do conteúdo ≈ '+((h+m+b+8)/8).toFixed(1).replace('.',',')+' mm'+(d<r?' · Barras ajustadas para caber.':'')
+const scale=Math.min(.84,(pn.parentElement?.clientWidth-12||300)/300)
+pn.style.fontSize=Math.min(h,390/(nameText().length||4))*scale+'px'
+pm.style.fontSize=Math.min(m,490/(10+mat.value.length))*scale+'px'
+if(/^[0-9]{1,14}$/.test(mat.value)){
+const bar=barcode(mat.value)
+let l=Math.round((300-u*d)/2)
+;[...bar.runs].forEach((r,i)=>{if(i%2===0)ctx.fillRect(l,0,d*r,b);l+=d*r})
+}
+pn.textContent=nameText()||'NOME'
+pm.textContent='Matrícula '+(mat.value||'—')
+$('model').textContent=manualMode?'PERSONALIZADA':'ETIQUETA VENDEDOR'
+$('count').textContent=qty
+$('minus').disabled=busy||qty<=1;$('plus').disabled=busy||qty>=limit
+for(const a of $('quick').children){a.hidden=Number(a.textContent)>limit;a.className=Number(a.textContent)===qty?'active':''}
+$('link').innerHTML='<svg viewBox="0 0 24 24"><path d="M5 6L17 17L11 22V2L17 7L5 18"/></svg>'+(out?'Conectada '+level:'Conectar');$('link').className=out?'online':''
+$('disconnect').hidden=!out
+$('device').textContent=out?(displayPrinter()):'Desconectada'
+$('battery').hidden=!out
+updateDevice();btn.textContent=out?'Trocar impressora':printer?'Reconectar':'Conectar por Bluetooth'
+$('tune').hidden=isAdmin();drawSample()
+$('hint').textContent=!valid(nameText(),mat.value)?'Preencha o nome e a matrícula.':!out?'Conecte a Zebra para continuar.':nameText()+' · '+mat.value
+go.className=busy?'busy':''
+go.textContent=busy?'Aguarde…':!out?'Conectar Zebra':'Imprimir '+qty+(qty===1?' etiqueta':' etiquetas')
+go.disabled=busy||!!out&&!valid(nameText(),mat.value)
+testBtn.disabled=busy||!out;btn.disabled=busy;preset.disabled=custom.disabled=busy
+}
+refresh()
+mat.oninput=nome.oninput=()=>{mat.value=mat.value.replace(/\D/g,'');refresh()}
+
+async function connect(switching=false){clearTimeout(retry);
+if(busy)return
+if(!navigator.bluetooth)return toast('Bluetooth indisponível. Use o Chrome no Android com permissão para Bluetooth.')
+busy=true;refresh()
+try{
+const d=(!switching&&printer)?printer:await navigator.bluetooth.requestDevice({acceptAllDevices:true,optionalServices:[uuid(0),'battery_service']})
+if(printer&&printer!==d){out=null;printer.gatt.disconnect()}
+printer=d;out=null;msg.textContent='Conectando…'
+const server=await d.gatt.connect()
+const service=await server.getPrimaryService(uuid(0))
+const ch=await service.getCharacteristic(uuid(2))
+out=ch;level='';remember={id:d.id,name:d.name||'Zebra'};put('last',remember)
+d.addEventListener('gattserverdisconnected',()=>{if(out===ch){out=null;level='';schedule(d);msg.textContent='Conexão perdida.';refresh();toast('Conexão perdida. Confira o papel antes de repetir.')}},{once:true})
+$('battery').textContent='Bateria não informada pela Zebra.'
+server.getPrimaryService('battery_service').then(s=>s.getCharacteristic('battery_level')).then(c=>c.readValue()).then(v=>{if(out===ch&&v.getUint8(0)<=100){level=v.getUint8(0)+'%';$('battery').textContent='Bateria ao conectar · '+level;refresh()}}).catch(()=>{})
+msg.textContent='Conectada por Bluetooth';toast('Conectada · '+(d.name||'Zebra'))
+}catch(e){if(!out){printer?.gatt?.disconnect();printer=null}msg.textContent=e.name==='NotFoundError'?'Seleção cancelada ou serviço indisponível.':'Falha na conexão. Confira o Bluetooth e tente novamente.';toast(msg.textContent)}
+finally{busy=false;refresh()}
+}
+btn.onclick=openBT
+$('link').onclick=openBT
+$('disconnect').onclick=()=>{if(busy)return;clearTimeout(retry);out=null;printer?.gatt.disconnect();msg.textContent='Desconectada';refresh()}
+go.onclick=()=>out?send(false):openBT()
+testBtn.onclick=()=>{if(isAdmin())send(true)}
+async function send(test,group=false){
+if(test?testBtn.disabled:go.disabled)return
+if(!test&&peopleData.some(p=>p.off&&p.v===mat.value))return toast('Vendedor desativado.')
+if(!test&&!group&&Date.now()<blockUntil)return toast('Aguarde antes de repetir o envio.')
+const q=test?1:qty
+if(!test&&(!out||!valid(nameText(),mat.value)||!Number.isInteger(q)||q<1||q>limit))return
+if(q>=10&&!(await ask('Imprimir '+q+' etiquetas?',nameText()+' · Matrícula '+mat.value)))return
+if(!out||busy)return
+const record={n:nameText(),v:mat.value,q,manual:manualMode,config:{x:+posX.value,y:+posY.value,sizes:sizes.map(el=>+el.value)}}
+if(!group&&!test)blockUntil=Date.now()+1500
+anim(true);busy=true;mat.disabled=nome.disabled=true;refresh()
+msg.textContent='Enviando…'
+const x=Number(posX.value),y=Number(posY.value)
+let z='^XA'
+if(test){
+for(let i=100;i<=700;i+=100){
+z+='^FO'+(i-24)+',30^GB48,6,6^FS^FO'+(i-24)+',46^A0N,26,24^FD'+i+'^FS^FO'+(i-24)+',88^GB48,6,6^FS'
+}
+}else{
+const {h,m,b,d,u}=dimensions()
+const n=nameText(),w=Math.min(h,Math.floor(276/n.length)),v=mat.value
+const left=Math.round(x-u*d/2)
+z+='^CI28^FO'+(x-150)+','+y+'^A0N,'+h+','+w+'^FB300,1,0,C^FD'+n+'^FS'
+z+='^FO'+(x-150)+','+(y+h+3)+'^A0N,'+m+','+Math.min(Math.round(m*.76),Math.floor(360/(10+v.length)))+'^FB300,1,0,C^FDMatrícula '+v+'^FS'
+z+='^FO'+left+','+(y+h+m+8)+'^BY'+d+'^BCN,'+b+',N,N,N,A^FD'+v+'^FS'
+}
+const data=new TextEncoder().encode(z+'^PQ'+q+'^XZ')
+try{for(let i=0;i<data.length;i+=20)await out.writeValueWithResponse(data.slice(i,i+20))
+msg.textContent='Envio concluído. Confira o papel.'
+let ok=true
+if(!test){logs.unshift({...record,time:Date.now()});ok=persist('logs',logs);qty=1}
+if(group)return true;if($('fast').open)$('fast').close();toast((test?'Teste enviado':q+(q===1?' etiqueta enviada':' etiquetas enviadas'))+(ok?' · Confira o papel.':' · Histórico só nesta sessão.'))
+try{navigator.vibrate?.(55)}catch{}}
+catch{msg.textContent='Envio interrompido. Confira o papel antes de reenviar.';toast(msg.textContent)}
+finally{anim(false);if(!group&&!test)blockUntil=Date.now()+1300;busy=false;mat.disabled=nome.disabled=false;refresh();render()}
+}
+
+;['Início','Imprimir','Vendedores','Histórico','Ajustes'].forEach((t,i)=>{const a=button(t,()=>page(i));a.innerHTML=icon(i)+t;$('tabs').append(a)})
+$('find').oninput=render;document.querySelector('header i').innerHTML='<svg viewBox="0 0 24 24"><path d="M3 3H15L21 9V21H3Z M15 3V9H21M7 12H17L7 18H17"/></svg>'
+preset.insertAdjacentHTML('afterbegin',icon(5));custom.insertAdjacentHTML('afterbegin',icon(4))
+for(const n of [1,2,5,10,20])$('quick').append(button(n,()=>change(n)))
+$('minus').onclick=()=>change(qty-1);$('plus').onclick=()=>change(qty+1)
+$('tune').onclick=unlock
+$('store').onclick=()=>storePerson(nameText(),mat.value,'')
+$('new').onclick=()=>edit(null)
+$('cancel').onclick=()=>$('editor').hidden=true
+$('commit').onclick=()=>storePerson($('en').value,$('em').value,editing)
+$('search').oninput=render
+$('clear').onclick=async()=>{if(await ask('Limpar histórico?','O total de hoje também será zerado.')&&isAdmin()){logs=[];if(!persist('logs',logs))toast('Não foi possível limpar o armazenamento.');render()}}
+const adminKey='zp8.admin'
+function lock(){if($('newpin').open)$('newpin').close();until=0;clearTimeout(lockTimer);$('editor').hidden=true;selectModel(false);render();if(current===2)page(4);toast('Área administrativa bloqueada.')}
+function renew(){until=Date.now()+300000;clearTimeout(lockTimer);lockTimer=setTimeout(lock,300000)}
+for(const event of ['keydown','pointerdown','input'])document.addEventListener(event,()=>{if(isAdmin())renew();else if(until)lock()})
+document.addEventListener('visibilitychange',()=>{if(until&&!isAdmin())lock()})
+function unlock(){
+if(isAdmin()){settings.open=true;return}
+try{
+const first=!localStorage.getItem(adminKey)
+$('pinTitle').textContent=first?'Crie o PIN do administrador':'Digite seu PIN'
+$('again').hidden=!first;$('pinForm').reset();$('pinerr').textContent='';$('pin').showModal();$('secret').focus()
+}catch{toast('Ative o armazenamento do navegador para usar o editor.')}
+}
+async function derive(secret,salt){
+const buf=new TextEncoder(),k=await crypto.subtle.importKey('raw',buf.encode(secret),'PBKDF2',false,['deriveBits'])
+return btoa(String.fromCharCode(...new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',salt:buf.encode(salt),iterations:600000,hash:'SHA-256'},k,256))))
+}
+$('pinForm').onsubmit=async e=>{
+e.preventDefault()
+const code=$('secret').value,err=$('pinerr')
+if(!/^\d{6}$/.test(code)){err.textContent='Digite seis números.';return}
+$('enter').disabled=true
+try{
+const a=JSON.parse(localStorage.getItem(adminKey))
+if(!a&&$('again').value!==code){err.textContent='Os números não coincidem.';return}
+const salt=a?.salt||Array.from(crypto.getRandomValues(new Uint8Array(16))).join('-')
+const hash=await derive(code,salt)
+if(!$('pin').open)return
+if(a&&hash!==a.hash){err.textContent='PIN incorreto.';return}
+if(!a)localStorage.setItem(adminKey,JSON.stringify({salt,hash}))
+$('pin').close();$('pinForm').reset();renew();selectModel(false);render();$("adminPanel").scrollIntoView({block:'start'})
+}catch{err.textContent='O editor requer armazenamento local e suporte a criptografia no navegador. Use Chrome via HTTPS.'}
+finally{$('enter').disabled=false}
+}
+$('logout').onclick=lock
+$('manage').onclick=()=>{if(isAdmin())page(2)}
+$('reset').onclick=async()=>{if(await ask('Restaurar modelo?','Os seis valores originais voltarão a valer para a equipe.')&&isAdmin()){selectModel(true,seller);manualMode=false;saveBtn.click();refresh()}}
+for(const input of [posX,posY,...sizes]){
+const label=input.closest('label'),output=label.querySelector('output'),wrap=document.createElement('div')
+wrap.className='counter'
+function move(direction){if(!isAdmin())return;input.value=+input.value+direction*(+input.step||1);updatePosition()}
+wrap.append(button('−',()=>move(-1)),output,button('+',()=>move(1)));label.append(wrap)
+}
+$('btIcon').innerHTML=icon(1)
+function showBT(){
+$('drop').hidden=!out;$('guide').hidden=!!out
+$('btDevice').textContent=out?'Conectada · '+(displayPrinter()):'Bluetooth · Desconectada'
+$('scan').textContent=out?'Trocar impressora':printer?'Reconectar':'Buscar impressora'
+}
+function openBT(){if(busy)return;clearTimeout(retry);showBT();$('btStatus').textContent='';$('bt').showModal()}
+$('scan').onclick=async()=>{
+const status=$('btStatus')
+if(!navigator.bluetooth){status.textContent='Bluetooth indisponível. Abra no Chrome com acesso ao Bluetooth.';return}
+status.textContent='Aguardando seleção…';status.className='loading';$('scan').disabled=true
+await connect(!!out)
+$('scan').disabled=false;status.className='';showBT()
+status.textContent=msg.textContent
+if(out&&$('bt').open)$('bt').close()
+if($('batch').open)batchCount()
+}
+$('drop').onclick=()=>{$('disconnect').click();showBT();$('btStatus').textContent='Impressora desconectada.'}
+function picks(){return [...$('batchList').querySelectorAll('input:checked')].map(el=>peopleData[+el.value])}
+function batchCount(){$('maxBatch').textContent=limit;
+const count=picks().length
+$('batchGo').textContent=out?'Imprimir '+count+(count===1?' etiqueta':' etiquetas'):'Conectar Zebra'
+$('batchGo').disabled=batching||!count||count>limit
+$('all').textContent=count===Math.min(limit,peopleData.filter(p=>!p.off).length)?'Desmarcar todos':peopleData.filter(p=>!p.off).length>limit?'Selecionar '+limit:'Selecionar todos'
+}
+$('bulk').onclick=()=>{
+if(busy)return
+$('batchList').replaceChildren();$('progress').textContent=''
+peopleData.forEach((p,i)=>{if(p.off)return
+const row=document.createElement('label'),check=document.createElement('input'),name=document.createElement('span')
+check.type='checkbox';check.value=i;name.textContent=p.n+' · '+p.v
+check.onchange=()=>{if(picks().length>limit)check.checked=false;batchCount()}
+row.append(face(p.v),name,check);$('batchList').append(row)
+})
+batchCount();$('batch').showModal()
+}
+$('all').onclick=()=>{const all=picks().length===Math.min(limit,peopleData.filter(p=>!p.off).length);$('batchList').querySelectorAll('input').forEach((input,i)=>input.checked=!all&&i<limit);batchCount()}
+$('batchClose').onclick=()=>$('batch').close()
+$('batch').oncancel=e=>{if(batching)e.preventDefault()}
+$('batchGo').onclick=async()=>{
+if(busy||batching)return
+if(!out)return openBT()
+if(Date.now()<blockUntil)return toast('Aguarde um instante.')
+const selected=picks()
+if(!selected.length||selected.length>limit||!await ask('Enviar '+selected.length+' etiqueta(s)?','Uma por vendedor. Confira a quantidade de papel.'))return
+const prev=[nome.value,mat.value,qty]
+batching=true;let done=0
+$('batch').querySelectorAll('input,button').forEach(el=>el.disabled=true)
+try{
+selectModel(false)
+for(const p of selected){
+if(!out)break
+$('progress').textContent='Enviando '+(done+1)+' de '+selected.length+' · '+p.n
+nome.value=p.n;mat.value=p.v;qty=1;refresh()
+if(!await send(false,true))break
+done++;$('batchList').querySelector('input[value="'+peopleData.indexOf(p)+'"]').checked=false
+await new Promise(r=>setTimeout(r,180))
+}
+}finally{
+blockUntil=Date.now()+1300;batching=false;[nome.value,mat.value,qty]=prev;refresh();render()
+$('batch').querySelectorAll('input,button').forEach(el=>el.disabled=false)
+batchCount()
+if(done===selected.length){$('batch').close();toast(done+' etiqueta(s) enviada(s). Confira o papel.')}
+else $('progress').textContent='Envio interrompido. '+done+' de '+selected.length+' enviados. Confira o papel antes de repetir.'
+}
+}
+function paintIcons(){
+$('icons').replaceChildren()
+for(let i=0;i<8;i++){
+const a=button('',()=>{avatar=i;paintIcons()});a.append(portrait(i));a.ariaLabel='Avatar '+(i+1);a.className=avatar===i?'active':'';$('icons').append(a)
+}}
+function instant(p){
+if(busy||batching||p.off)return
+if(!out){openBT();return}
+if(Date.now()<blockUntil){toast('Espere um instante antes de repetir.');return}
+selectModel(false);nome.value=p.n;mat.value=p.v;qty=1;refresh();send(false)
+}
+function attach(a,p){
+let timer,long=false,x,y
+function stop(){clearTimeout(timer)}
+a.onpointerdown=e=>{stop();long=false;x=e.clientX;y=e.clientY;if(e.button===0)timer=setTimeout(()=>{long=true;options(p)},520)}
+a.onpointermove=e=>{if(Math.hypot(x-e.clientX,y-e.clientY)>9)stop()}
+a.onpointerup=a.onpointercancel=a.onpointerleave=stop
+a.oncontextmenu=e=>{e.preventDefault();stop();long=true;options(p)}
+a.onclick=()=>{if(!long)fast(p);long=false}
+a.onkeydown=e=>{if(e.key==='F2'){e.preventDefault();options(p)}}
+}
+function options(p){
+if(busy||$('options').open)return
+$('optname').textContent=p.n+' · '+p.v
+$('preview').onclick=()=>{$('options').close();fast(p)}
+$('fav').textContent=p.fav?'Remover dos favoritos':'★ Adicionar aos favoritos'
+$('fav').onclick=()=>{$('options').close();savePeople(peopleData.map(t=>p===t?{...p,fav:!t.fav}:t))}
+$('optedit').hidden=!isAdmin()
+$('optedit').onclick=()=>{$('options').close();page(2);edit(p)}
+$('options').showModal()
+}
+let animationTimer
+$('machine').innerHTML=icon(1)
+function anim(active){
+clearTimeout(animationTimer)
+if(active){const host=document.querySelector('dialog[open]')||document.body;host.append($('animation'));$('animation').hidden=false}
+else animationTimer=setTimeout(()=>$('animation').hidden=true,430)
+}
+$('manual').onclick=()=>{nome.value=mat.value='';qty=1;selectModel(false);page(1)}
+$('multi').onclick=()=>$('bulk').click()
+function theme(){document.body.classList.toggle('dark',dark);$('theme').textContent=dark?'☀  Usar modo claro':'☾  Usar modo escuro'}
+$('theme').onclick=()=>{dark=!dark;put('dark',dark);theme()}
+theme()
+function displayPrinter(){return aliases[printer?.id||remember?.id]||printer?.name||remember?.name||'Zebra'}
+function updateDevice(){
+$('lastDev').textContent=remember?'Última impressora · '+displayPrinter()+' ('+remember.name+')':'Nenhuma impressora salva.'
+$('rename').disabled=$('nickname').disabled=!remember
+if(document.activeElement!==$('nickname'))$('nickname').value=aliases[remember?.id]||''
+$('reconnect').textContent='Reconexão automática · '+(automatic?'Ativa':'Desativada')
+}
+$('rename').onclick=()=>{if(!remember)return;aliases[remember.id]=$('nickname').value.trim();toast(put('names',aliases)?'Apelido salvo.':'Apelido disponível nesta sessão.');refresh()}
+$('reconnect').onclick=()=>{automatic=!automatic;put('auto',automatic);clearTimeout(retry);updateDevice();if(automatic)recover()}
+function schedule(d){clearTimeout(retry);if(automatic)retry=setTimeout(()=>{if(!busy&&!batching&&!out&&!$('bt').open&&printer===d&&automatic&&document.visibilityState==='visible')connect()},2000)}
+async function recover(){
+if(!automatic||!remember||out||!navigator.bluetooth?.getDevices)return
+try{const d=(await navigator.bluetooth.getDevices()).find(d=>d.id===remember.id)
+if(d&&!busy&&!printer&&!out&&automatic){printer=d;await connect()}}catch{}
+}
+$('cap').value=limit
+$('setcap').onclick=()=>{
+if(!isAdmin())return
+const n=+$('cap').value
+if(!Number.isInteger(n)||n<1||n>20)return toast('Escolha um número inteiro entre 1 e 20.')
+limit=n;change(qty);toast(put('limit',n)?'Limite salvo.':'Limite válido nesta sessão.')
+}
+$('pinchange').onclick=()=>{if(!isAdmin())return;$('updatepin').reset();$('pinmsg').textContent='';$('newpin').showModal()}
+$('updatepin').onsubmit=async e=>{
+e.preventDefault()
+if(!isAdmin())return
+const n=$('nextpin').value,info=$('pinmsg')
+if(!/^\d{6}$/.test(n)||n!==$('repeatpin').value){info.textContent='Repita o novo PIN de seis dígitos.';return}
+try{const a=JSON.parse(localStorage.getItem(adminKey))
+if(await derive($('old').value,a.salt)!==a.hash){info.textContent='PIN atual incorreto.';return}
+const salt=Array.from(crypto.getRandomValues(new Uint8Array(16))).join('-'),hash=await derive(n,salt)
+if(!isAdmin()||!$('newpin').open)return
+localStorage.setItem(adminKey,JSON.stringify({salt,hash}));$('newpin').close();$('updatepin').reset();toast('PIN atualizado.')
+}catch{info.textContent='Não foi possível salvar o PIN.'}
+}
+$('exporter').onclick=()=>{
+if(!isAdmin())return
+let model=seller
+try{model=JSON.parse(localStorage.getItem(key))||seller}catch{}
+const data={version:9,people:peopleData,model,limit,dark,automatic,aliases}
+const a=document.createElement('a');a.download='Zebra_Express_'+new Date().toISOString().slice(0,10)+'.json'
+a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),20000)
+}
+$('importer').onclick=()=>{if(isAdmin())$('archive').click()}
+function checkFile(d){
+const range=(x,l,h)=>Number.isInteger(x)&&x>=l&&x<=h
+if(d.version!==9||!range(d.limit,1,20)||typeof d.dark!=='boolean'||typeof d.automatic!=='boolean'||!Array.isArray(d.people)||!d.aliases||Array.isArray(d.aliases)||typeof d.aliases!=='object')throw Error()
+const ids=new Set()
+for(const p of d.people){
+if(typeof p.n!=='string'||typeof p.v!=='string'||!valid(p.n.toUpperCase(),p.v)||ids.has(p.v)||!range(p.avatar??0,0,7)||typeof (p.off??false)!=='boolean'||typeof (p.fav??false)!=='boolean')throw Error()
+ids.add(p.v)}
+for(const a of Object.values(d.aliases))if(typeof a!=='string'||a.length>24)throw Error()
+const m=d.model
+if(!range(m.x,150,680)||m.x%5||!range(m.y,0,120)||!Array.isArray(m.sizes)||m.sizes.length!==4||!m.sizes.every((v,i)=>range(v,[22,18,32,2][i],[48,36,84,3][i])))throw Error()
+}
+$('archive').onchange=async()=>{
+const file=$('archive').files[0];$('archive').value=''
+if(!isAdmin()||!file)return
+try{
+if(file.size>2000000)throw Error()
+const d=JSON.parse(await file.text());checkFile(d)
+if(!await ask('Restaurar '+d.people.length+' cadastros?','Substitui a equipe, o modelo salvo e as preferências deste navegador. Exporte o backup atual antes de confirmar.')||!isAdmin())return
+const changes={'zp6.people':d.people,[key]:d.model,'zp9.limit':d.limit,'zp9.names':d.aliases,'zp9.auto':d.automatic,'zp9.dark':d.dark}
+const oldData=Object.keys(changes).map(k=>[k,localStorage.getItem(k)])
+try{for(const [k,v] of Object.entries(changes))localStorage.setItem(k,JSON.stringify(v))}
+catch(e){for(const [k,v] of oldData)if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v);throw e}
+peopleData=d.people;aliases=d.aliases;automatic=d.automatic;dark=d.dark;limit=d.limit;qty=1;$('cap').value=limit;$('find').value=$('search').value='';$('editor').hidden=true;theme();selectModel(false);render();toast('Backup restaurado.')
+}catch{toast('Não foi possível restaurar. Verifique o arquivo e o armazenamento.')}
+}
+window.addEventListener('resize',refresh)
+recover()
+
+
+page(0)
+</script></html>
