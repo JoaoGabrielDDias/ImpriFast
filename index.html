@@ -86,9 +86,24 @@ main:has(#prefs:not([hidden])) #link{display:none}
 #adminPanel{margin-top:18px}#aliasBox{margin:10px 0}#aliasBox input{margin-bottom:6px}#aliasBox #rename{color:var(--red)}
 #about #install{margin:10px 0}#prefs .choices #openAbout{margin:0}
 .dark #bt #rename,.dark #prefs .choices button>svg{color:#c1bcff}#bt #finishBT{background:#483cd5;color:white}
-</style><div id="intro" aria-hidden="true"><img src="impri-192.png" alt=""><b>Impri<span>Fast</span></b><p>Um toque. Uma etiqueta. Mais agilidade.</p></div><main><header><b><img src="impri-192.png" alt="">Impri<span>Fast</span></b><button id="link">● Conectar</button></header>
+main:has(#home:not([hidden])){padding:10px 11px 80px}main:has(#home:not([hidden])) header{margin-bottom:5px}
+#home #system{margin:0 0 3px;font-size:11px}#home h1{font-size:23px;margin:4px 0 9px}#home .spread span{font-size:12px}
+.lookup{display:flex;gap:8px}#home .finder{margin:0;flex:1;min-width:0}#home #find,#layout{height:44px;min-height:44px;font-size:15px}#layout{width:46px;color:#5757ec;padding:0}
+#homeTools{margin:6px 0}#homeTools button{border:none;border-radius:12px}#manual{background:#e9eaff;color:#3738be}#multi,#fast #go{background:#493cdf;color:white}
+#home #stars{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;border:0;background:none;padding:0;box-shadow:none;overflow:visible}
+#home #stars.rows{grid-template-columns:1fr}
+#home #stars .person{background:white;border:1px solid #e1e5f5;border-radius:17px;padding:6px;gap:4px;flex-direction:column;box-shadow:0 3px 8px #15195506}
+.dark #home #stars .person{background:#1d233a;border-color:#373e5b}
+#home #stars.rows .person{flex-direction:row}#stars.rows .instant{width:104px}
+#stars .pick{padding:2px 0;gap:6px;min-height:42px;width:100%}#stars .pick span{font-size:14px}#stars .pick em{font-size:12px;margin-top:3px}
+#stars .pick .face{width:34px;height:34px;flex:none;margin:0}
+#stars .instant{width:100%;display:flex;align-items:center;justify-content:center;gap:7px;min-height:37px;padding:5px;font-size:13px}
+#stars .instant svg{width:16px;height:16px;margin:0}
+#fast{width:min(100%,490px);margin:auto auto 0;border-radius:26px 26px 0 0}#fast section{background:transparent;padding:0;border:0;box-shadow:none}#fast section small,#fast #notice:empty{display:none}
+#fast article{border:5px solid #d3e8fc;margin:16px 0 6px;padding:17px 4px}#fast #who strong{font-size:19px}#fast #closefast{border-radius:50%;width:42px;padding:0}#fast .quick{gap:7px}#fast .quick button{padding:6px 0}#fast #go{min-height:48px}
+</style><div id="intro"  aria-hidden="true"><img src="impri-192.png" alt=""><b>Impri<span>Fast</span></b><p>Um toque. Uma etiqueta. Mais agilidade.</p></div><main><header><b><img src="impri-192.png" alt="">Impri<span>Fast</span></b><button id="link">● Conectar</button></header>
 <div id="home"><div id="system" role="status">Verificando…</div><div class="spread"><h1>Minha equipe</h1><span><b id="total">0</b> enviadas hoje</span></div>
-<div class="finder"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15L21 21"/></svg><input id="find" type="search" placeholder="Buscar nome ou matrícula"></div><div id="homeTools"><button id="manual">Preencher à mão</button><button id="multi">Impressão coletiva</button></div><p class="note">Nome abre a prévia · Impressora envia 1 etiqueta</p><div id="stars"></div><div hidden><button id="preset"></button><button id="custom"></button></div></div>
+<div class="lookup"><div class="finder"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15L21 21"/></svg><input id="find" type="search" placeholder="Buscar nome ou matrícula"></div><button id="layout"></button></div><div id="homeTools"><button id="manual">Manual</button><button id="multi">Em lote</button></div><div id="stars"></div><div hidden><button id="preset"></button><button id="custom"></button></div></div>
 <div id="printpage" hidden><small id="model"></small><h1>Imprimir etiquetas</h1><button id="bulk">Impressão coletiva · Selecionar equipe</button><div class="grid"><div><div class="box"><div class="spread"><b>Vendedor</b><button onclick="page(0)">Ver equipe</button></div><label>Matrícula<input id="mat" inputmode="numeric" maxlength="14" placeholder="Ex. 001234" autocomplete="off"></label>
 <label>Nome do vendedor<input id="nome" maxlength="24" placeholder="Ex. Exemplo" autocomplete="off"></label>
 <button id="store">Salvar vendedor</button></div></div><div><section><small>PRÉVIA</small><article><strong id="pn">NOME</strong><span id="pm">Matrícula —</span><canvas id="bars" width="300" height="48" aria-label="Código de barras da matrícula"></canvas></article><p id="measure"></p></section>
@@ -97,17 +112,17 @@ main:has(#prefs:not([hidden])) #link{display:none}
 <div id="historypage" hidden><h1>Histórico</h1><p class="sub">Envios por Bluetooth. Confira a saída do papel na Zebra. Reimprimir abre a prévia para confirmação.</p><div id="entries"></div><button id="clear">Limpar histórico</button></div>
 <div id="prefs" hidden><h1>Ajustes</h1><div id="hero"><div class="topline"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8V3H18V8M6 17H3V8H21V17H18M6 14H18V21H6ZM17 11H18"/></svg></i><div><h2 id="device"></h2><small id="state"></small></div><b id="powerMini"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6H19V18H2ZM22 10V14M6 10V14M10 10V14M14 10V14"/></svg><span id="charge"></span></b></div><button id="connect"></button></div>
 <h3>Preferências</h3><section class="choices"><button id="theme" role="switch" aria-checked="false"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15A9 9 0 1 1 9 3A9 9 0 0 0 20 15Z"/></svg></i><span>Modo escuro</span></button><button id="reconnect" role="switch" aria-checked="false"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4V10H10M20 20V14H14M4 10A8 8 0 0 1 19 7M20 14A8 8 0 0 1 5 17"/></svg></i><span>Reconexão automática</span></button></section>
-<h3>Gerenciamento</h3><section class="choices"><button id="tune" ><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2L3 6V11Q3 18 12 22Q21 18 21 11V6ZM8 12L11 15L16 9"/></svg></i><span>Área administrativa<small>Vendedores e etiquetas</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5L16 12L9 19"/></svg></button><button id="openAbout" ><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12A9 9 0 1 1 3 12A9 9 0 1 1 21 12M12 11V16M12 7V7.3"/></svg></i><span>Sobre o ImpriFast<small>Versão 12.1</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5L16 12L9 19"/></svg></button></section>
+<h3>Gerenciamento</h3><section class="choices"><button id="tune" ><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2L3 6V11Q3 18 12 22Q21 18 21 11V6ZM8 12L11 15L16 9"/></svg></i><span>Área administrativa<small>Vendedores e etiquetas</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5L16 12L9 19"/></svg></button><button id="openAbout" ><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12A9 9 0 1 1 3 12A9 9 0 1 1 21 12M12 11V16M12 7V7.3"/></svg></i><span>Sobre o ImpriFast<small>Versão 12.2</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5L16 12L9 19"/></svg></button></section>
 <div hidden><span id="lockinfo"></span><button id="disconnect"></button><p id="msg"></p><p id="battery"></p></div><div id="adminPanel" hidden><div class="spread"><span class="lock">Admin</span><button id="logout">Bloquear agora</button></div><button class="red" id="manage">Cadastrar e gerenciar vendedores</button><button id="migrate" hidden>Compartilhar equipe deste aparelho</button><p class="sub">Os nomes e as matrículas ativos são públicos. As alterações são salvas para todos.</p><div class="box"><label>Limite de etiquetas por envio (1 a 20)<input type="number" min="1" max="20" id="cap"></label><button id="setcap">Salvar limite</button><button id="pinchange">Alterar PIN</button><h2>Backup da equipe</h2><p class="sub">Inclui nome, matrícula, avatar, favoritos, status, modelo e preferências. Guarde o arquivo em local privado. A importação substitui a equipe compartilhada. O backup não inclui PIN nem histórico.</p><button id="exporter">Exportar backup</button><button id="importer">Importar backup</button><input hidden type="file" id="archive" accept=".json,application/json"></div><details id="settings" hidden><summary>Etiqueta vendedor</summary><div class="prev"><article><canvas id="sample" width="300" height="146"></canvas></article></div>
 <label>Centro horizontal <output id="val">170</output><input type="range" min="150" max="680" step="5" value="170" id="pos" oninput="document.getElementById('val').value=this.value"></label>
 <label>Distância do topo <output id="topval">28</output><input type="range" min="0" max="120" value="28" id="vertical" oninput="document.getElementById('topval').value=this.value"></label><label>Tamanho do nome<output id="nhv">36</output><input id="nh" type="range" min="22" max="48" value="36"></label><label>Tamanho da matrícula<output id="mhv">28</output><input id="mh" type="range" min="18" max="36" value="28"></label><label>Altura das barras<output id="bhv">60</output><input id="bh" type="range" min="32" max="84" value="60"></label><label>Largura das barras<output id="bwv">3</output><input id="bw" type="range" min="2" max="3" value="3"></label><button id="save">Salvar modelo</button><button id="reset">Restaurar padrão</button><button id="test" disabled>Imprimir teste de posição</button></details><p id="saved" role="status"></p>
 </div></div>
-<footer id="tabs"></footer><div id="snack" hidden role="status"></div></main><dialog id="fast"><div class="spread"><div class="row" id="who"></div><button id="closefast" aria-label="Fechar">×</button></div><div id="slot"></div><div id="notice" role="status"></div></dialog><dialog id="ask"><small>IMPRIFAST</small><h2 id="question"></h2><p id="description"></p><div class="quick"><button id="no">Cancelar</button><button id="yes" class="red">Confirmar</button></div></dialog><dialog id="bt" class="sheet"><div class="handle"></div><div class="spread"><h1>Minha impressora</h1><button class="cross" onclick="$('bt').close()" aria-label="Fechar">×</button></div>
+<footer id="tabs"></footer><div id="snack" hidden role="status"></div></main><dialog id="fast" class="sheet"><div class="spread"><div class="row" id="who"></div><button id="closefast" aria-label="Fechar">×</button></div><div id="slot"></div><div id="notice" role="status"></div></dialog><dialog id="ask"><small>IMPRIFAST</small><h2 id="question"></h2><p id="description"></p><div class="quick"><button id="no">Cancelar</button><button id="yes" class="red">Confirmar</button></div></dialog><dialog id="bt" class="sheet"><div class="handle"></div><div class="spread"><h1>Minha impressora</h1><button class="cross" onclick="$('bt').close()" aria-label="Fechar">×</button></div>
 <div id="btCard"><div class="row"><span id="btIcon"></span><div><small id="btTag"></small><strong id="btDevice"></strong></div></div>
 <div id="power"><div class="spread"><span>Bateria da Zebra</span><b id="powerText"></b></div><div id="track"><div id="powerFill"></div></div><div id="low" hidden>Bateria baixa · Coloque a Zebra para carregar.</div><button id="reread">Atualizar bateria</button></div></div>
 <div id="aliasBox" hidden><label>Apelido da impressora<input id="nickname" maxlength="24" placeholder="Ex. Zebra 2"></label><button id="rename">Salvar apelido</button><p class="sub" id="lastDev"></p></div><div id="known"></div><p id="guide">Ligue a Zebra e ative o Bluetooth. Na primeira conexão, escolha a impressora na janela do celular.</p>
 <p id="btStatus" role="status"></p><button id="scan" class="red">Buscar Zebra</button><button id="allBT" class="subtle">Não encontrou? Mostrar todos os dispositivos</button><button id="drop" class="subtle">Desconectar</button><button id="finishBT" hidden onclick="$('bt').close()">Continuar</button></dialog>
-<dialog id="about"><div class="spread"><img width="52" style="border-radius:15px" src="impri-192.png" alt=""><button class="cross" aria-label="Fechar" onclick="$('about').close()">×</button></div><h1>Sobre o ImpriFast</h1><button id="install" class="secondary">Instalar ImpriFast</button><small>VERSÃO 12.1</small><p>O ImpriFast nasceu para facilitar a rotina de quem trabalha na loja. Com um toque, a equipe envia para a Zebra uma etiqueta com nome, matrícula e código de barras.</p><p>O cadastro compartilhado evita digitar os mesmos dados em vários aparelhos e ajuda a manter as etiquetas no mesmo padrão.</p><div class="by"><small>CRIADO POR</small><h2>João Gabriel Duarte Dias</h2><p>Para dúvidas, sugestões ou suporte</p><a href="mailto:joao.gdias@centauro.com.br?subject=ImpriFast">joao.gdias@centauro.com.br</a></div><p class="sub">Um toque. Uma etiqueta. Mais agilidade.</p></dialog>
+<dialog id="about"><div class="spread"><img width="52" style="border-radius:15px" src="impri-192.png" alt=""><button class="cross" aria-label="Fechar" onclick="$('about').close()">×</button></div><h1>Sobre o ImpriFast</h1><button id="install" class="secondary">Instalar ImpriFast</button><small>VERSÃO 12.2</small><p>O ImpriFast nasceu para facilitar a rotina de quem trabalha na loja. Com um toque, a equipe envia para a Zebra uma etiqueta com nome, matrícula e código de barras.</p><p>O cadastro compartilhado evita digitar os mesmos dados em vários aparelhos e ajuda a manter as etiquetas no mesmo padrão.</p><div class="by"><small>CRIADO POR</small><h2>João Gabriel Duarte Dias</h2><p>Para dúvidas, sugestões ou suporte</p><a href="mailto:joao.gdias@centauro.com.br?subject=ImpriFast">joao.gdias@centauro.com.br</a></div><p class="sub">Um toque. Uma etiqueta. Mais agilidade.</p></dialog>
 <dialog id="pin"><small>ÁREA ADMINISTRATIVA</small><h2 id="pinTitle"></h2><p class="sub">PIN de 6 dígitos. A sessão será bloqueada após 5 minutos de inatividade.</p><form id="pinForm"><input id="bootstrap" type="password" hidden placeholder="IMPRIFAST_ADMIN_KEY da Vercel" autocomplete="off"><input id="secret" aria-label="PIN" type="password" maxlength="6" inputmode="numeric" autocomplete="off" required><input id="again" placeholder="Repetir" type="password" aria-label="Confirmar PIN" maxlength="6" inputmode="numeric" autocomplete="off"><p id="pinerr" role="alert"></p><button class="red" id="enter">Continuar</button><button type="button" class="subtle" onclick="$('pin').close()">Cancelar</button></form></dialog>
 <dialog id="batch"><small>IMPRESSÃO COLETIVA</small><h2>Escolha os vendedores</h2><p>Uma etiqueta por pessoa, até <span id="maxBatch">20</span> no total.</p><button id="all">Selecionar todos</button><div id="batchList"></div><p id="progress" role="status"></p><button id="batchGo" class="red"></button><button id="batchClose" class="subtle">Fechar</button></dialog>
 <dialog id="options"><h2 id="optname"></h2><button id="preview">Abrir prévia</button><button id="fav"></button><button id="optedit">Editar vendedor</button><button onclick="$('options').close()">Fechar</button></dialog>
@@ -124,7 +139,7 @@ if(december){
 setTimeout(()=>intro.remove(),december?6200:1300)
 const installer=document.getElementById('install')
 let installEvent
-function installed(){document.querySelector('#openAbout small').textContent='Versão 12.1 · Instalado';installer.textContent='Instalado';installer.disabled=true}
+function installed(){document.querySelector('#openAbout small').textContent='Versão 12.2 · Instalado';installer.textContent='Instalado';installer.disabled=true}
 if(matchMedia('(display-mode: standalone)').matches||navigator.standalone)installed()
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvent=e})
 window.addEventListener('appinstalled',installed)
@@ -165,8 +180,8 @@ function ask(t,detail){return new Promise(resolve=>{const d=$('ask');$('question
 function fast(p){
 if(busy)return
 selectModel(false);nome.value=p.n;mat.value=p.v;qty=1
-const title=document.createElement('strong');title.textContent='Etiqueta vendedor'
-$('who').replaceChildren(face(p.v),title);$('notice').textContent=''
+const title=document.createElement('strong');title.textContent='Etiqueta do vendedor'
+$('who').replaceChildren(title);$('notice').textContent=''
 $('slot').append($('printpage'));$('printpage').hidden=false;$('fast').showModal();refresh()
 }
 $('fast').oncancel=e=>{if(busy)e.preventDefault()}
@@ -201,8 +216,8 @@ for(const id of ['stars','list','entries'])$(id).replaceChildren()
 for(const p of [...peopleData].sort((a,b)=>Number(b.fav)-Number(a.fav)||a.n.localeCompare(b.n))){
 if(!p.off&&norm(p.n+' '+p.v).includes(norm($('find').value.trim()))){
 const a=document.createElement('div');a.className='person'
-const title=document.createElement('span'),id=document.createElement('em'),pic=button('',()=>instant(p))
-title.textContent=p.n+(p.fav?' ★':'');id.textContent=p.v;title.append(id);pic.innerHTML=icon(1);pic.className='instant';pic.ariaLabel='Imprimir uma etiqueta de '+p.n
+const title=document.createElement('span'),id=document.createElement('em'),pic=button('',()=>fast(p))
+title.textContent=p.n+(p.fav?' ★':'');id.textContent=p.v;title.append(id);pic.innerHTML=icon(1)+'Imprimir';pic.className='instant';pic.ariaLabel='Imprimir etiquetas de '+p.n
 const pick=button('',()=>{});pick.className='pick';pick.append(face(p.v),title);attach(pick,p);a.append(pick,pic);$('stars').append(a)}
 if(!isAdmin()||!norm(p.n+' '+p.v).includes(norm($('search').value.trim())))continue
 $('list').append(card(p,[button(p.fav?'★':'☆',()=>favorite(peopleData.map(a=>a===p?{...p,fav:!p.fav}:a))),button(p.off?'Ativar':'Desativar',()=>{if(isAdmin())savePeople(peopleData.map(t=>p===t?{...t,off:!t.off}:t))}),...(isAdmin()?[button('Editar',()=>edit(p)),button('Excluir',async()=>{if(await ask('Excluir '+p.n+'?','O cadastro será removido de todos os aparelhos.')&&isAdmin()){$('editor').hidden=true;savePeople(peopleData.filter(a=>a!==p))}})]:[])]))
@@ -307,7 +322,7 @@ updateDevice();btn.innerHTML=out?icon(4)+'Gerenciar impressora':'<svg viewBox="0
 $('tune').hidden=isAdmin();drawSample()
 $('hint').textContent=!valid(nameText(),mat.value)?'Preencha o nome e a matrícula.':!out?'Conecte a Zebra para continuar.':nameText()+' · '+mat.value
 go.className=busy?'busy':''
-go.textContent=busy?'Aguarde…':!out?'Conectar Zebra':'Imprimir '+qty+(qty===1?' etiqueta':' etiquetas')
+go.textContent=busy?'Aguarde…':!out?'Conectar Zebra':'Imprimir'
 go.disabled=busy||!!out&&!valid(nameText(),mat.value)
 testBtn.disabled=busy||!out;btn.disabled=busy;preset.disabled=custom.disabled=busy
 }
@@ -555,12 +570,13 @@ $('icons').replaceChildren()
 for(let i=0;i<8;i++){
 const a=button('',()=>{avatar=i;paintIcons()});a.append(portrait(i));a.ariaLabel='Avatar '+(i+1);a.className=avatar===i?'active':'';$('icons').append(a)
 }}
-function instant(p){
-if(busy||batching||p.off)return
-if(!out){openBT();return}
-if(Date.now()<blockUntil){toast('Espere um instante antes de repetir.');return}
-selectModel(false);nome.value=p.n;mat.value=p.v;qty=1;refresh();send(false)
+function layout(list){
+ $('stars').classList.toggle('rows',list)
+ $('layout').textContent=list?'⊞':'☰'
+ $('layout').ariaLabel=list?'Mostrar grade':'Mostrar lista'
 }
+layout(get('rows',false))
+$('layout').onclick=()=>{const list=!$('stars').classList.contains('rows');layout(list);put('rows',list)}
 function attach(a,p){
 let timer,long=false,x,y
 function stop(){clearTimeout(timer)}
