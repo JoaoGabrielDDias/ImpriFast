@@ -1,5 +1,5 @@
-const version='imprifast-12-03'
-const shell=['./index.html','./manifest.webmanifest','./impri-192.png','./impri-512.png']
+const version='imprifast-12-04'
+const shell=['./index.html','./manifest.webmanifest','./impri-192.png','./impri-512.png','./natal.webp']
 self.addEventListener('install',e=>e.waitUntil(caches.open(version).then(c=>c.addAll(shell)).then(()=>self.skipWaiting())))
 self.addEventListener('activate',e=>e.waitUntil((async()=>{
  for(const k of await caches.keys())if(k.startsWith('imprifast-')&&k!==version)await caches.delete(k)
