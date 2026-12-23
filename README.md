@@ -1,29 +1,24 @@
-# ImpriFast 10
+# ImpriFast 11
 
-Aplicativo de etiquetas de vendedores para a Zebra ZQ521 com impressão Bluetooth em ZPL, uso local e sincronização manual opcional com MongoDB.
+Aplicativo de etiquetas de vendedor com Zebra ZQ521, impressão local por Bluetooth e equipe compartilhada no MongoDB.
 
-## Publicação
+## Implantação
 
-Importe o repositório na Vercel, usando a raiz, preset Other e sem comando de build. A pasta api contém uma função Node.js. Uma hospedagem apenas estática permite usar o modo local.
+Use a raiz do projeto na Vercel com preset Other e função Node em api/equipe.js. Defina MONGODB_URI com uma conta exclusiva de leitura e escrita no banco imprifast. Permita a conexão da hospedagem no Atlas. Nenhuma credencial deve ir para o Git.
 
-Defina as variáveis privadas do projeto na Vercel e faça um novo deploy.
+Para a primeira configuração, use uma das alternativas abaixo.
 
-| Variável | Valor |
-|---|---|
-| MONGODB_URI | URI do Atlas com usuário exclusivo e permissão readWrite apenas no banco imprifast |
-| IMPRIFAST_ADMIN_KEY | Chave aleatória de administração com pelo menos 32 caracteres, sem espaços |
-| IMPRIFAST_READ_KEY | Outra chave aleatória para baixar a equipe, com pelo menos 32 caracteres, sem espaços |
+- Se já existe IMPRIFAST_ADMIN_KEY com pelo menos 32 caracteres, abra Ajustes → Área administrativa. Informe essa chave uma única vez e cadastre o PIN com seis dígitos.
+- Para começar com um PIN definido pelo responsável na hospedagem, configure IMPRIFAST_ADMIN_PIN com seis dígitos antes do primeiro login e faça o deploy. Esse PIN tem prioridade na inicialização.
 
-Gere cada chave separadamente com `openssl rand -hex 32` ou um gerenciador de senhas. Autorize no Atlas o acesso de rede do servidor de implantação. Não inclua chaves, backups ou dados pessoais no repositório. As chaves da API são diferentes do PIN local.
+O PIN antigo de navegador não autentica no servidor. Depois da primeira configuração, altere o PIN dentro do admin. Alterar a variável de ambiente não substitui o PIN já gravado. A sessão é temporária e a troca de PIN invalida sessões anteriores.
 
-## Primeira carga
+## Operação
 
-1. No aparelho do administrador, abra Ajustes e Área administrativa. Crie o PIN local.
-2. Use Restaurar backup e escolha o JSON privado da equipe. Verifique os cadastros e o modelo.
-3. Em Ajustes, insira a chave de administração em Sincronizar equipe e toque em Publicar equipe. O documento equipe é criado em imprifast.configuracoes.
-4. Nos demais aparelhos, use a chave de leitura e Baixar equipe. Confirme a substituição dos cadastros e modelo locais.
-5. Após cada alteração, publique novamente e baixe nos outros aparelhos. Se o banco já tiver uma versão mais nova, exporte suas mudanças antes de baixar e reaplicá-las.
+O indicador testa a API e o banco. Em Ajustes → Área administrativa → Cadastrar e gerenciar vendedores, salve o nome e a matrícula. A confirmação depende de gravação no servidor. Se o banco estiver vazio, o administrador pode compartilhar uma equipe local existente ou importar um backup privado.
 
-## Limites
+Os nomes e as matrículas completos dos vendedores ativos são públicos na página e na API. A API de leitura é aberta. Não publique dados que devam permanecer restritos. O administrador pode desativar um vendedor. Isso não apaga históricos, backups ou cópias já baixadas.
 
-O navegador guarda dados do aparelho, inclusive histórico e uma cópia da equipe. Use dispositivos autorizados. O PIN local reduz alterações acidentais, mas a gravação no servidor exige a chave administrativa. O backup não contém as chaves. O histórico indica o envio Bluetooth, sem garantia de saída física. A instalação e a reconexão dependem do navegador e das permissões. Para uso offline, abra o site via HTTPS uma vez e aguarde o carregamento completo.
+A tela inicial consulta o servidor ao abrir, ao voltar ao aplicativo e a cada 15 segundos quando visível e disponível. Uma impressão ou janela aberta pode adiar a atualização. Sem conexão, o aparelho pode exibir os últimos dados locais. Favoritos, histórico e preferências Bluetooth ficam no navegador.
+
+O modelo e o limite são compartilhados. Edições concorrentes são recusadas para evitar sobrescrever versões mais recentes. O documento equipe fica em imprifast.configuracoes. A mesma coleção guarda a credencial administrativa em documento separado. A coleção sessoes guarda sessões e contadores temporários. O histórico de impressão registra envios, sem confirmar a saída física.

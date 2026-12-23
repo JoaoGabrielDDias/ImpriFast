@@ -1,4 +1,4 @@
-const version='imprifast-10-01'
+const version='imprifast-11-01'
 const shell=['./index.html','./manifest.webmanifest','./impri-192.png','./impri-512.png']
 self.addEventListener('install',e=>e.waitUntil(caches.open(version).then(c=>c.addAll(shell)).then(()=>self.skipWaiting())))
 self.addEventListener('activate',e=>e.waitUntil((async()=>{

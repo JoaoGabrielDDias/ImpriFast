@@ -57,21 +57,23 @@ header b{font-size:23px;letter-spacing:-1.2px;gap:0}header b img{border-radius:1
 #installBox{display:flex;align-items:center;gap:12px}#installBox img{width:44px;border-radius:12px}#installBox button{width:auto;margin:0 0 0 auto;background:#3835cc;color:white}
 #installBox small{display:block;margin-top:3px;font-size:10px}
 #home .instant:active{background:#75f2cd;color:#183666}
+#system{font-weight:600;font-size:12px;margin:-6px 0 15px;color:#64728b}#system:before{content:"";display:inline-block;border-radius:100%;width:8px;height:8px;background:currentColor;margin-right:7px}#system.online{color:#037250}.dark #system.online{color:#67ecc0}#system.offline{color:#b35413}.dark #system.offline{color:#ffbf72}
+#adminPanel>.box>button{margin-top:9px}#adminPanel #manage{margin:14px 0 4px}#people #new{margin:10px 0}#adminPanel #migrate{margin:8px 0}#pin input#bootstrap{letter-spacing:0;font-size:14px}
 </style><div id="intro" aria-hidden="true"><img src="impri-192.png" alt=""><b>Impri<span>Fast</span></b><p>Um toque. Uma etiqueta. Mais agilidade.</p></div><main><header><b><img src="impri-192.png" alt="">Impri<span>Fast</span></b><button id="link">● Conectar</button></header>
-<div id="home"><div class="spread"><h1>Minha equipe</h1><span><b id="total">0</b> enviadas hoje</span></div>
+<div id="home"><div id="system" role="status">Verificando…</div><div class="spread"><h1>Minha equipe</h1><span><b id="total">0</b> enviadas hoje</span></div>
 <div class="finder"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15L21 21"/></svg><input id="find" type="search" placeholder="Buscar nome ou matrícula"></div><div id="homeTools"><button id="manual">Preencher à mão</button><button id="multi">Impressão coletiva</button></div><p class="note">Nome abre a prévia · Impressora envia 1 etiqueta</p><div id="stars"></div><div hidden><button id="preset"></button><button id="custom"></button></div></div>
 <div id="printpage" hidden><small id="model"></small><h1>Imprimir etiquetas</h1><button id="bulk">Impressão coletiva · Selecionar equipe</button><div class="grid"><div><div class="box"><div class="spread"><b>Vendedor</b><button onclick="page(0)">Ver equipe</button></div><label>Matrícula<input id="mat" inputmode="numeric" maxlength="14" placeholder="Ex. 001234" autocomplete="off"></label>
 <label>Nome do vendedor<input id="nome" maxlength="24" placeholder="Ex. Exemplo" autocomplete="off"></label>
 <button id="store">Salvar vendedor</button></div></div><div><section><small>PRÉVIA</small><article><strong id="pn">NOME</strong><span id="pm">Matrícula —</span><canvas id="bars" width="300" height="48" aria-label="Código de barras da matrícula"></canvas></article><p id="measure"></p></section>
 <div class="box"><div class="spread"><b>Quantidade</b><div class="row"><button id="minus" aria-label="Diminuir">−</button><b id="count">1</b><button id="plus" aria-label="Aumentar">+</button></div></div><div class="quick" id="quick"></div></div></div></div><button id="adjust" onclick="page(4);unlock()">Personalizar modelo</button><div id="dock"><p id="hint"></p><button id="go">Imprimir</button></div></div>
-<div id="people" hidden><h1>Vendedores</h1><button class="red" id="new">+ Cadastrar vendedor</button><div class="box" id="editor" hidden><h2>Avatar</h2><div id="icons"></div><label>Nome<input id="en" maxlength="24"></label><label>Matrícula<input id="em" inputmode="numeric" maxlength="14"></label><div class="quick"><button id="cancel">Cancelar</button><button id="commit" class="red">Salvar</button></div></div><p class="sub">Cadastros e histórico ficam neste navegador.</p><input id="search" type="search" placeholder="Pesquisar nome ou matrícula"><div id="list"></div></div>
+<div id="people" hidden><div class="spread"><h1>Vendedores</h1><button onclick="page(4)">Voltar ao admin</button></div><button class="red" id="new">+ Cadastrar vendedor</button><div class="box" id="editor" hidden><h2>Avatar</h2><div id="icons"></div><label>Nome<input id="en" maxlength="24"></label><label>Matrícula<input id="em" inputmode="numeric" maxlength="14"></label><div class="quick"><button id="cancel">Cancelar</button><button id="commit" class="red">Salvar</button></div></div><p class="sub">Vendedores ativos aparecem na tela inicial de todos os aparelhos.</p><input id="search" type="search" placeholder="Pesquisar nome ou matrícula"><div id="list"></div></div>
 <div id="historypage" hidden><h1>Histórico</h1><p class="sub">Envios por Bluetooth. Confira a saída do papel na Zebra. Reimprimir abre a prévia para confirmação.</p><div id="entries"></div><button id="clear">Limpar histórico</button></div>
-<div id="prefs" hidden><h1>Ajustes</h1><div class="box" id="installBox"><img src="impri-192.png" alt=""><div><b>ImpriFast</b><small>VERSÃO 10.0</small></div><button id="install">Instalar</button></div><button id="theme">Modo escuro</button><div class="box"><small>ZEBRA ZQ521</small><h2 id="device">Desconectada</h2><p id="battery"></p><p class="sub" id="lastDev"></p><label>Apelido da impressora<input id="nickname" maxlength="24" placeholder="Ex. Zebra 2"></label><button id="rename">Salvar apelido</button><button id="reconnect"></button><button id="connect">Conectar por Bluetooth</button><button id="disconnect" hidden>Desconectar</button><p id="msg" role="status"></p></div><div class="box"><small>IMPRIFAST · NUVEM</small><h2>Sincronizar equipe</h2><p class="sub">Compartilhe cadastros, limite e modelo salvo. Histórico, favoritos e PIN ficam neste aparelho.</p><input type="password" id="accessKey" autocomplete="off" placeholder="Chave da nuvem" aria-label="Chave da nuvem"><button id="pull">Baixar equipe</button><button id="push" class="red" hidden>Publicar equipe</button><p class="sub" id="cloudStatus" role="status"></p></div><button id="tune" class="red">Área administrativa</button><p class="sub" id="lockinfo">Editor e cadastros protegidos por PIN local.</p><div id="adminPanel" hidden><div class="spread"><span class="lock">Admin</span><button id="logout">Bloquear agora</button></div><div class="box"><label>Limite de etiquetas por envio (1 a 20)<input type="number" min="1" max="20" id="cap"></label><button id="setcap">Salvar limite</button><button id="pinchange">Alterar PIN</button><h2>Backup local</h2><p class="sub">Inclui nome, matrícula, avatar, favoritos, status, modelo e preferências. Guarde o arquivo em local privado. O PIN e o histórico ficam neste aparelho.</p><button id="exporter">Exportar backup</button><button id="importer">Restaurar backup</button><input hidden type="file" id="archive" accept=".json,application/json"></div><button id="manage">Gerenciar vendedores</button><details id="settings" hidden><summary>Etiqueta vendedor</summary><div class="prev"><article><canvas id="sample" width="300" height="146"></canvas></article></div>
+<div id="prefs" hidden><h1>Ajustes</h1><div class="box" id="installBox"><img src="impri-192.png" alt=""><div><b>ImpriFast</b><small>VERSÃO 11.0</small></div><button id="install">Instalar</button></div><button id="theme">Modo escuro</button><div class="box"><small>ZEBRA ZQ521</small><h2 id="device">Desconectada</h2><p id="battery"></p><p class="sub" id="lastDev"></p><label>Apelido da impressora<input id="nickname" maxlength="24" placeholder="Ex. Zebra 2"></label><button id="rename">Salvar apelido</button><button id="reconnect"></button><button id="connect">Conectar por Bluetooth</button><button id="disconnect" hidden>Desconectar</button><p id="msg" role="status"></p></div><button id="tune" class="red">Área administrativa</button><p class="sub" id="lockinfo">Editor e cadastros protegidos por PIN de seis dígitos.</p><div id="adminPanel" hidden><div class="spread"><span class="lock">Admin</span><button id="logout">Bloquear agora</button></div><button class="red" id="manage">Cadastrar e gerenciar vendedores</button><button id="migrate" hidden>Compartilhar equipe deste aparelho</button><p class="sub">Os nomes e as matrículas ativos são públicos. As alterações são salvas para todos.</p><div class="box"><label>Limite de etiquetas por envio (1 a 20)<input type="number" min="1" max="20" id="cap"></label><button id="setcap">Salvar limite</button><button id="pinchange">Alterar PIN</button><h2>Backup da equipe</h2><p class="sub">Inclui nome, matrícula, avatar, favoritos, status, modelo e preferências. Guarde o arquivo em local privado. A importação substitui a equipe compartilhada. O backup não inclui PIN nem histórico.</p><button id="exporter">Exportar backup</button><button id="importer">Importar backup</button><input hidden type="file" id="archive" accept=".json,application/json"></div><details id="settings" hidden><summary>Etiqueta vendedor</summary><div class="prev"><article><canvas id="sample" width="300" height="146"></canvas></article></div>
 <label>Centro horizontal <output id="val">170</output><input type="range" min="150" max="680" step="5" value="170" id="pos" oninput="document.getElementById('val').value=this.value"></label>
 <label>Distância do topo <output id="topval">28</output><input type="range" min="0" max="120" value="28" id="vertical" oninput="document.getElementById('topval').value=this.value"></label><label>Tamanho do nome<output id="nhv">36</output><input id="nh" type="range" min="22" max="48" value="36"></label><label>Tamanho da matrícula<output id="mhv">28</output><input id="mh" type="range" min="18" max="36" value="28"></label><label>Altura das barras<output id="bhv">60</output><input id="bh" type="range" min="32" max="84" value="60"></label><label>Largura das barras<output id="bwv">3</output><input id="bw" type="range" min="2" max="3" value="3"></label><button id="save">Salvar modelo</button><button id="reset">Restaurar padrão</button><button id="test" disabled>Imprimir teste de posição</button></details><p id="saved" role="status"></p>
-</div><button id="back" onclick="page(1)">Voltar à impressão</button><p class="sub">ImpriFast · V10.0</p></div>
+</div><button id="back" onclick="page(1)">Voltar à impressão</button><p class="sub">ImpriFast · V11.0</p></div>
 <footer id="tabs"></footer><div id="snack" hidden role="status"></div></main><dialog id="fast"><div class="spread"><div class="row" id="who"></div><button id="closefast" aria-label="Fechar">×</button></div><div id="slot"></div><div id="notice" role="status"></div></dialog><dialog id="ask"><small>IMPRIFAST</small><h2 id="question"></h2><p id="description"></p><div class="quick"><button id="no">Cancelar</button><button id="yes" class="red">Confirmar</button></div></dialog><dialog id="bt" class="sheet"><div class="handle"></div><div class="spread"><h1>Conectar impressora</h1><button class="subtle" onclick="$('bt').close()" aria-label="Fechar">✕</button></div><div class="blue"><span id="btIcon"></span><div><b>Zebra ZQ521</b><span id="btDevice"></span></div></div><div id="guide"><div class="step"><i>1</i>Ative o Bluetooth do celular e ligue a Zebra.</div><div class="step"><i>2</i>Toque em Buscar impressora e escolha a Zebra na lista do celular.</div><div class="step"><i>3</i>Confirme o pareamento se o celular solicitar.</div></div><p id="btStatus" role="status"></p><button id="scan" class="red">Buscar impressora</button><button id="drop" class="subtle">Desconectar</button><button class="subtle" onclick="$('bt').close()">Voltar</button></dialog>
-<dialog id="pin"><small>ÁREA ADMINISTRATIVA</small><h2 id="pinTitle"></h2><p class="sub">PIN local de 6 dígitos. A sessão será bloqueada após 5 minutos de inatividade.</p><form id="pinForm"><input id="secret" aria-label="PIN" type="password" maxlength="6" inputmode="numeric" autocomplete="off" required><input id="again" placeholder="Repetir" type="password" aria-label="Confirmar PIN" maxlength="6" inputmode="numeric" autocomplete="off"><p id="pinerr" role="alert"></p><button class="red" id="enter">Continuar</button><button type="button" class="subtle" onclick="$('pin').close()">Cancelar</button></form></dialog>
+<dialog id="pin"><small>ÁREA ADMINISTRATIVA</small><h2 id="pinTitle"></h2><p class="sub">PIN de 6 dígitos. A sessão será bloqueada após 5 minutos de inatividade.</p><form id="pinForm"><input id="bootstrap" type="password" hidden placeholder="IMPRIFAST_ADMIN_KEY da Vercel" autocomplete="off"><input id="secret" aria-label="PIN" type="password" maxlength="6" inputmode="numeric" autocomplete="off" required><input id="again" placeholder="Repetir" type="password" aria-label="Confirmar PIN" maxlength="6" inputmode="numeric" autocomplete="off"><p id="pinerr" role="alert"></p><button class="red" id="enter">Continuar</button><button type="button" class="subtle" onclick="$('pin').close()">Cancelar</button></form></dialog>
 <dialog id="batch"><small>IMPRESSÃO COLETIVA</small><h2>Escolha os vendedores</h2><p>Uma etiqueta por pessoa, até <span id="maxBatch">20</span> no total.</p><button id="all">Selecionar todos</button><div id="batchList"></div><p id="progress" role="status"></p><button id="batchGo" class="red"></button><button id="batchClose" class="subtle">Fechar</button></dialog>
 <dialog id="options"><h2 id="optname"></h2><button id="preview">Abrir prévia</button><button id="fav"></button><button id="optedit">Editar vendedor</button><button onclick="$('options').close()">Fechar</button></dialog>
 <dialog id="newpin"><h2>Alterar PIN</h2><form id="updatepin"><label>PIN atual<input type="password" id="old" maxlength="6" inputmode="numeric" required></label><label>Novo PIN<input type="password" id="nextpin" maxlength="6" inputmode="numeric" required></label><label>Repita o novo PIN<input type="password" id="repeatpin" maxlength="6" inputmode="numeric" required></label><p id="pinmsg"></p><button class="red">Salvar PIN</button><button type="button" onclick="$('newpin').close()">Cancelar</button></form></dialog>
@@ -108,7 +110,6 @@ function toast(t){$('snack').className=t.includes('enviada')?'done':'';if($('fas
 function read(k){try{let a=JSON.parse(localStorage.getItem('zp6.'+k));return Array.isArray(a)?a:[]}catch{return []}}
 let peopleData=read('people'),logs=read('logs')
 function persist(k,a){try{localStorage.setItem('zp6.'+k,JSON.stringify(a));return true}catch{return false}}
-function savePeople(a){peopleData=a;toast(persist('people',a)?'Cadastro atualizado':'Dados disponíveis apenas nesta sessão');render()}
 const team=[]
 try{if(!localStorage.getItem('zp8.seed')){seed();if(persist('people',peopleData))localStorage.setItem('zp8.seed','1')}}catch{seed()}
 function seed(){for(const [n,v] of team){const old=peopleData.find(p=>p.v===v);if(!old) peopleData.push({n,v,fav:false})}}
@@ -135,22 +136,21 @@ function change(q){if(busy)return;qty=Math.min(limit,Math.max(1,Math.trunc(Numbe
 function page(i){if(i===2&&!isAdmin())i=4;if(busy||batching||syncing)return;if(current===4&&i!==4)selectModel(false);current=i;pages.forEach((id,j)=>{$(id).hidden=j!==i;$('tabs').children[j].className=(i===j||i===1&&j===0||i===2&&j===4)?'active':''});window.scrollTo(0,0);render();refresh()}
 function use(p){if(busy)return;nome.value=p.n;mat.value=p.v;qty=1;page(1)}
 function edit(p){if(!isAdmin())return;editing=p?.v||'';avatar=p?.avatar??Math.max(0,team.findIndex(t=>t[1]===editing));paintIcons();$('editor').hidden=false;$('en').value=p?.n||'';$('em').value=editing;$('en').focus()}
-function storePerson(n,v,old){if(!isAdmin())return;
+async function storePerson(n,v,old){if(!isAdmin())return;
 n=n.trim().normalize('NFC').toUpperCase();v=v.trim()
 if(!valid(n,v))return toast('Use um nome de até 24 caracteres e uma matrícula de 1 a 14 dígitos.')
 const same=peopleData.find(p=>p.v===v)
 if(same&&v!==old)return toast('Matrícula já cadastrada. Use Editar em Vendedores.')
 const fav=peopleData.find(p=>p.v===old)?.fav||false
-$('editor').hidden=true;$('search').value=''
-savePeople([...peopleData.filter(p=>p.v!==old),{n,v,fav,avatar:old||current===2?avatar:0,off:!!peopleData.find(p=>p.v===old)?.off}])
+if(await savePeople([...peopleData.filter(p=>p.v!==old),{n,v,fav,avatar:old||current===2?avatar:0,off:!!peopleData.find(p=>p.v===old)?.off}])){$('editor').hidden=true;$('search').value='';render()}
 }
 function card(p,actions,extra=''){const div=document.createElement('div');div.className='box item';const title=document.createElement('b');title.textContent=p.n;const sub=document.createElement('em');sub.textContent='Matrícula '+p.v+extra;const row=document.createElement('div');row.className='row';row.append(...actions);div.append(face(p.v),title,sub,row);return div}
 const norm=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase()
 function render(){
 if(current===2&&!isAdmin())$('new').hidden=true
 
-for(const id of ['new','clear','store','adminPanel','adjust','push'])$(id).hidden=!isAdmin()
-$('lockinfo').textContent=isAdmin()?'Acesso liberado neste aparelho.':'Editor e cadastros protegidos por PIN local.'
+for(const id of ['new','clear','store','adminPanel','adjust'])$(id).hidden=!isAdmin()
+$('lockinfo').textContent=isAdmin()?'Acesso liberado neste aparelho.':'Editor e cadastros protegidos por PIN de seis dígitos.'
 $('tune').hidden=isAdmin()
 if(!isAdmin())$('editor').hidden=true
 
@@ -164,10 +164,10 @@ const title=document.createElement('span'),id=document.createElement('em'),pic=b
 title.textContent=p.n+(p.fav?' ★':'');id.textContent=p.v;title.append(id);pic.innerHTML=icon(1);pic.className='instant';pic.ariaLabel='Imprimir uma etiqueta de '+p.n
 const pick=button('',()=>{});pick.className='pick';pick.append(face(p.v),title);attach(pick,p);a.append(pick,pic);$('stars').append(a)}
 if(!isAdmin()||!norm(p.n+' '+p.v).includes(norm($('search').value.trim())))continue
-$('list').append(card(p,[button(p.fav?'★':'☆',()=>savePeople(peopleData.map(a=>a===p?{...p,fav:!p.fav}:a))),button(p.off?'Ativar':'Desativar',()=>{if(isAdmin())savePeople(peopleData.map(t=>p===t?{...t,off:!t.off}:t))}),...(isAdmin()?[button('Editar',()=>edit(p)),button('Excluir',async()=>{if(await ask('Excluir '+p.n+'?','O cadastro será removido deste navegador.')&&isAdmin()){$('editor').hidden=true;savePeople(peopleData.filter(a=>a!==p))}})]:[])]))
+$('list').append(card(p,[button(p.fav?'★':'☆',()=>favorite(peopleData.map(a=>a===p?{...p,fav:!p.fav}:a))),button(p.off?'Ativar':'Desativar',()=>{if(isAdmin())savePeople(peopleData.map(t=>p===t?{...t,off:!t.off}:t))}),...(isAdmin()?[button('Editar',()=>edit(p)),button('Excluir',async()=>{if(await ask('Excluir '+p.n+'?','O cadastro será removido de todos os aparelhos.')&&isAdmin()){$('editor').hidden=true;savePeople(peopleData.filter(a=>a!==p))}})]:[])]))
 }
-if(!$('stars').children.length)$('stars').textContent='Nenhum resultado. Acesse Ajustes para baixar ou cadastrar a equipe.'
-if(!$('list').children.length)$('list').textContent='Nenhum resultado. Acesse Ajustes para baixar ou cadastrar a equipe.'
+if(!$('stars').children.length)$('stars').textContent='Nenhum vendedor encontrado.'
+if(!$('list').children.length)$('list').textContent='Nenhum vendedor encontrado.'
 for(const p of logs)$('entries').append(card(p,[button('Reimprimir',()=>{selectModel(false);use(p);change(p.q)})],' · '+p.q+' un. · '+new Date(p.time).toLocaleString('pt-BR')))
 $('clear').hidden=!isAdmin()||!logs.length
 if(!logs.length)$('entries').textContent='Nenhum envio registrado.'
@@ -223,13 +223,8 @@ saved.textContent=positionText()+' · Modelo ativo'
 preset.onclick=()=>{selectModel(false);qty=1;page(1)}
 custom.onclick=()=>{selectModel(true);qty=1;page(1)}
 selectModel(false)
-saveBtn.onclick=()=>{if(!isAdmin())return;
-try{
-const data=JSON.stringify({x:+posX.value,y:+posY.value,sizes:sizes.map(el=>+el.value)})
-localStorage.setItem(key,data)
-if(localStorage.getItem(key)!==data)throw Error()
-saved.textContent=positionText()+' · Modelo salvo';toast('Modelo salvo para toda a equipe neste navegador.')
-}catch{saved.textContent='Não foi possível salvar. Anote os valores. '+positionText()}
+saveBtn.onclick=async()=>{
+if(await savePeople(peopleData,{x:+posX.value,y:+posY.value,sizes:sizes.map(el=>+el.value)}))saved.textContent=positionText()+' · Modelo salvo'
 }
 function drawSample(){
 const c=$('sample'),g=c.getContext('2d'),[h,m,b,r]=sizes.map(e=>+e.value),bar=barcode('000123'),d=r
@@ -346,39 +341,41 @@ $('cancel').onclick=()=>$('editor').hidden=true
 $('commit').onclick=()=>storePerson($('en').value,$('em').value,editing)
 $('search').oninput=render
 $('clear').onclick=async()=>{if(await ask('Limpar histórico?','O total de hoje também será zerado.')&&isAdmin()){logs=[];if(!persist('logs',logs))toast('Não foi possível limpar o armazenamento.');render()}}
-const adminKey='zp8.admin'
-function lock(){if($('newpin').open)$('newpin').close();until=0;clearTimeout(lockTimer);$('editor').hidden=true;selectModel(false);render();if(current===2)page(4);toast('Área administrativa bloqueada.')}
-function renew(){until=Date.now()+300000;clearTimeout(lockTimer);lockTimer=setTimeout(lock,300000)}
+function lock(){
+ const token=authToken;authToken='';until=0;clearTimeout(lockTimer)
+ if(token)request('POST',{action:'logout'},token).catch(()=>{})
+ if($('newpin').open)$('newpin').close()
+ $('editor').hidden=true;peopleData=peopleData.filter(p=>!p.off);revision=-1
+ selectModel(false);render();if(current===2)page(4)
+ toast('Área administrativa bloqueada.');poll(true)
+}
+function renew(){lastActivity=Date.now();until=lastActivity+300000;clearTimeout(lockTimer);lockTimer=setTimeout(lock,300000)}
 for(const event of ['keydown','pointerdown','input'])document.addEventListener(event,()=>{if(isAdmin())renew();else if(until)lock()})
 document.addEventListener('visibilitychange',()=>{if(until&&!isAdmin())lock()})
-function unlock(){
-if(isAdmin()){settings.open=true;return}
-try{
-const first=!localStorage.getItem(adminKey)
-$('pinTitle').textContent=first?'Crie o PIN do administrador':'Digite seu PIN'
-$('again').hidden=!first;$('pinForm').reset();$('pinerr').textContent='';$('pin').showModal();$('secret').focus()
-}catch{toast('Ative o armazenamento do navegador para usar o editor.')}
-}
-async function derive(secret,salt){
-const buf=new TextEncoder(),k=await crypto.subtle.importKey('raw',buf.encode(secret),'PBKDF2',false,['deriveBits'])
-return btoa(String.fromCharCode(...new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',salt:buf.encode(salt),iterations:600000,hash:'SHA-256'},k,256))))
+async function unlock(){
+ if(isAdmin()){settings.open=true;return}
+ $('pinForm').reset();$('pinerr').textContent='';$('pinTitle').textContent='Acessar administração'
+ $('again').hidden=$('bootstrap').hidden=true;$('enter').disabled=true;$('pin').showModal()
+ try{
+ const d=await request('GET',null,'')
+ $('again').hidden=$('bootstrap').hidden=!d.setup
+ $('pinTitle').textContent=d.setup?'Criar PIN da equipe':'Digite o PIN do administrador'
+ $('enter').disabled=false
+ }catch(e){$('pinerr').textContent=e.message}
 }
 $('pinForm').onsubmit=async e=>{
-e.preventDefault()
-const code=$('secret').value,err=$('pinerr')
-if(!/^\d{6}$/.test(code)){err.textContent='Digite seis números.';return}
-$('enter').disabled=true
-try{
-const a=JSON.parse(localStorage.getItem(adminKey))
-if(!a&&$('again').value!==code){err.textContent='Os números não coincidem.';return}
-const salt=a?.salt||Array.from(crypto.getRandomValues(new Uint8Array(16))).join('-')
-const hash=await derive(code,salt)
-if(!$('pin').open)return
-if(a&&hash!==a.hash){err.textContent='PIN incorreto.';return}
-if(!a)localStorage.setItem(adminKey,JSON.stringify({salt,hash}))
-$('pin').close();$('pinForm').reset();renew();selectModel(false);render();$("adminPanel").scrollIntoView({block:'start'})
-}catch{err.textContent='O editor requer armazenamento local e suporte a criptografia no navegador. Use Chrome via HTTPS.'}
-finally{$('enter').disabled=false}
+ e.preventDefault()
+ const code=$('secret').value,err=$('pinerr')
+ if(!/^\d{6}$/.test(code)){err.textContent='Digite seis números.';return}
+ if(!$('again').hidden&&code!==$('again').value){err.textContent='Os números não coincidem.';return}
+ $('enter').disabled=true
+ try{
+ const login=await request('POST',{action:'login',pin:code,bootstrap:$('bootstrap').value.trim()},'')
+ const d=await request('GET',null,login.token)
+ if(!$('pin').open)return
+ authToken=login.token;renewed=Date.now();renew();$('pin').close();$('pinForm').reset()
+ selectModel(false);applyRows(d);$('adminPanel').scrollIntoView({block:'start'})
+ }catch(e){err.textContent=e.message}finally{$('enter').disabled=false}
 }
 $('logout').onclick=lock
 $('manage').onclick=()=>{if(isAdmin())page(2)}
@@ -518,7 +515,7 @@ $('setcap').onclick=()=>{
 if(!isAdmin())return
 const n=+$('cap').value
 if(!Number.isInteger(n)||n<1||n>20)return toast('Escolha um número inteiro entre 1 e 20.')
-limit=n;change(qty);toast(put('limit',n)?'Limite salvo.':'Limite válido nesta sessão.')
+savePeople(peopleData,null,n)
 }
 $('pinchange').onclick=()=>{if(!isAdmin())return;$('updatepin').reset();$('pinmsg').textContent='';$('newpin').showModal()}
 $('updatepin').onsubmit=async e=>{
@@ -526,12 +523,8 @@ e.preventDefault()
 if(!isAdmin())return
 const n=$('nextpin').value,info=$('pinmsg')
 if(!/^\d{6}$/.test(n)||n!==$('repeatpin').value){info.textContent='Repita o novo PIN de seis dígitos.';return}
-try{const a=JSON.parse(localStorage.getItem(adminKey))
-if(await derive($('old').value,a.salt)!==a.hash){info.textContent='PIN atual incorreto.';return}
-const salt=Array.from(crypto.getRandomValues(new Uint8Array(16))).join('-'),hash=await derive(n,salt)
-if(!isAdmin()||!$('newpin').open)return
-localStorage.setItem(adminKey,JSON.stringify({salt,hash}));$('newpin').close();$('updatepin').reset();toast('PIN atualizado.')
-}catch{info.textContent='Não foi possível salvar o PIN.'}
+try{await request('POST',{action:'change',pin:$('old').value,next:n});$('newpin').close();$('updatepin').reset();lock();toast('PIN alterado. Entre novamente.')}
+catch(e){info.textContent=e.message}
 }
 $('exporter').onclick=()=>{
 if(!isAdmin())return
@@ -559,55 +552,101 @@ if(!isAdmin()||!file)return
 try{
 if(file.size>2000000)throw Error()
 const d=JSON.parse(await file.text());checkFile(d)
-if(!await ask('Restaurar '+d.people.length+' cadastros?','Substitui a equipe, o modelo salvo e as preferências deste navegador. Exporte o backup atual antes de confirmar.')||!isAdmin())return
-const changes={'zp6.people':d.people,[key]:d.model,'zp9.limit':d.limit,'zp9.names':d.aliases,'zp9.auto':d.automatic,'zp9.dark':d.dark}
-const oldData=Object.keys(changes).map(k=>[k,localStorage.getItem(k)])
-try{for(const [k,v] of Object.entries(changes))localStorage.setItem(k,JSON.stringify(v))}
-catch(e){for(const [k,v] of oldData)if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v);throw e}
-peopleData=d.people;aliases=d.aliases;automatic=d.automatic;dark=d.dark;limit=d.limit;qty=1;$('cap').value=limit;$('find').value=$('search').value='';$('editor').hidden=true;theme();selectModel(false);render();toast('Backup restaurado.')
-}catch{toast('Não foi possível restaurar. Verifique o arquivo e o armazenamento.')}
+if(!await ask('Publicar '+d.people.length+' cadastros?','Substitui a equipe, o limite e o modelo de todos os aparelhos. Nomes e matrículas ativos ficarão públicos.')||!isAdmin())return
+if(await savePeople(d.people,d.model,d.limit)){
+ aliases=d.aliases;automatic=d.automatic;dark=d.dark
+ put('names',aliases);put('auto',automatic);put('dark',dark);theme();refresh()
 }
-let syncing=false
-const remoteVersion=()=>get('revision',0)
-function updateCloud(){ $('cloudStatus').textContent=remoteVersion()?'Última versão sincronizada · '+remoteVersion():'Este aparelho ainda não foi sincronizado.' }
-async function syncCloud(write){
- if(syncing||busy||batching||write&&!isAdmin())return
- const token=$('accessKey').value.trim()
- if(token.length<32)return toast('Informe a chave de acesso da nuvem.')
- if(write&&!peopleData.length)return toast('Cadastre ou importe a equipe primeiro.')
- if(write&&!await ask('Publicar equipe?','Enviar '+peopleData.length+' cadastros, limite e modelo salvo para o banco ImpriFast?'))return
- if(write&&!isAdmin())return
- syncing=true
- $('accessKey').value=''
- $('cloudStatus').textContent='Conectando…'
+}catch{toast('Não foi possível restaurar. Verifique o arquivo.')}
+}
+let syncing=false,revision=-1,authToken='',loading=false,lastActivity=0,renewed=0
+function status(mode){
+ const el=$('system')
+ el.className=mode
+ el.textContent=mode==='online'?'Sistema online':mode==='waiting'?'Verificando…':'Sistema offline'
+}
+async function request(method='GET',body,token=authToken){
+ const opts={method,headers:{},cache:'no-store',redirect:'error',signal:AbortSignal.timeout(11000)}
+ if(token)opts.headers.Authorization='Bearer '+token
+ if(body){opts.headers['Content-Type']='application/json';opts.body=JSON.stringify(body)}
+ let response,data
  try{
- const opts={method:write?'PUT':'GET',headers:{Authorization:'Bearer '+token},cache:'no-store',redirect:'error',signal:AbortSignal.timeout(13000)}
- if(write){
- opts.headers['Content-Type']='application/json'
- opts.body=JSON.stringify({people:peopleData.map(({n,v,off=false,avatar=0})=>({n,v,off,avatar})),model:JSON.parse(localStorage.getItem(key))||seller,limit,version:remoteVersion()})
+  response=await fetch('/api/equipe',opts)
+  data=await response.json()
+ }catch{status('offline');throw Error('Sem comunicação com o sistema. Tente novamente.')}
+ if(!response.ok){
+  if(response.status>=500)status('offline')
+  const e=Error(data.error||'Falha ao salvar.');e.code=response.status;throw e
  }
- const response=await fetch('./api/equipe',opts)
- const d=await response.json()
- if(!response.ok){$('cloudStatus').textContent=d.error||'Falha de conexão.';return}
- if(!d.version){$('cloudStatus').textContent='Banco vazio. O administrador pode publicar a equipe.';return}
- if(!write){
- checkFile({...d,version:9,dark,automatic,aliases})
- if(!await ask('Carregar '+d.people.length+' vendedores?','Substitui os cadastros, o limite e o modelo locais. Exporte antes as alterações que deseja preservar.')){updateCloud();return}
- const rows=d.people.map(p=>({...p,fav:peopleData.find(t=>t.v===p.v)?.fav||false}))
- const vals={'zp6.people':rows,[key]:d.model,'zp9.limit':d.limit,'zp9.revision':d.version}
- const before=Object.keys(vals).map(k=>[k,localStorage.getItem(k)])
- try{for(const [k,v] of Object.entries(vals))localStorage.setItem(k,JSON.stringify(v))}
- catch(e){for(const [k,v] of before)if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v);throw e}
- peopleData=rows;limit=d.limit;$('cap').value=limit;qty=1;nome.value=mat.value=$('search').value=$('find').value='';$('editor').hidden=true;selectModel(false);render()
- }else if(!put('revision',d.version)){$('cloudStatus').textContent='Publicado. Baixe a equipe para atualizar a versão local.';return}
- updateCloud();toast(write?'Equipe publicada.':'Equipe atualizada.')
- }catch{$('cloudStatus').textContent='Não foi possível sincronizar. Confira a conexão, o armazenamento e a API na Vercel.'}
- finally{syncing=false}
+ if(method==='GET'&&(!Number.isInteger(data.version)||!Array.isArray(data.people))){status('offline');throw Error('Resposta inválida.')}
+ status('online')
+ return data
 }
-$('pull').onclick=()=>syncCloud(false)
-$('push').onclick=()=>syncCloud(true)
-updateCloud()
-
+function applyRows(d){
+ revision=d.version
+ if(!d.version){
+  $('migrate').hidden=!isAdmin()||!peopleData.length
+  render();return
+ }
+ $('migrate').hidden=true
+ const starred=new Set(peopleData.filter(x=>x.fav).map(x=>x.v))
+ peopleData=d.people.map(p=>({...p,fav:starred.has(p.v)}))
+ persist('people',peopleData.filter(p=>!p.off))
+ limit=d.limit;qty=Math.min(qty,limit);$('cap').value=limit;put('limit',limit)
+ try{localStorage.setItem(key,JSON.stringify(d.model))}catch{}
+ selectModel(true,d.model);manualMode=false
+ render();refresh()
+}
+async function poll(force=false){
+ if(loading||syncing||busy||batching||document.hidden||isAdmin()||$('pin').open)return
+ loading=true
+ const was=revision
+ try{
+ const d=await request('GET',null,'')
+ if(!authToken&&!syncing&&was===revision&&!busy&&!batching&&!document.querySelector('dialog[open]')&&(force||revision!==d.version))applyRows(d)
+ }catch{}finally{loading=false}
+}
+function favorite(a){peopleData=a;persist('people',a.filter(p=>!p.off));render()}
+async function savePeople(a,model=null,max=limit){
+ if(!isAdmin()||!authToken||syncing)return false
+ syncing=true
+ const t=authToken
+ $('commit').disabled=true
+ try{
+ const savedModel=model||JSON.parse(localStorage.getItem(key))||seller
+ const d=await request('PUT',{people:a,model:savedModel,limit:max,version:revision},t)
+ if(t!==authToken)return false
+ applyRows({people:a,version:d.version,model:savedModel,limit:max})
+ toast('Alterações salvas para toda a equipe.')
+ return true
+ }catch(e){
+ if(e.code===401){lock();return false}
+ if(e.code===409){
+   try{const data=await request();if(t===authToken){applyRows(data);$('editor').hidden=true}}catch{lock()}
+   toast('A equipe mudou. Confira os dados antes de repetir.')
+ }else toast(e.message)
+ return false
+ }finally{syncing=false;$('commit').disabled=false}
+}
+$('migrate').onclick=async()=>{
+ if(isAdmin()&&revision===0&&await ask('Compartilhar os cadastros locais?','Nomes e matrículas ativos ficarão visíveis para qualquer visitante.'))await savePeople(peopleData)
+}
+window.addEventListener('online',()=>poll(true))
+window.addEventListener('offline',()=>status('offline'))
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)poll(true)})
+setInterval(async()=>{
+ if(document.hidden||syncing||busy)return
+ if(!isAdmin()){if(authToken)lock();else poll();return}
+ try{
+ if(Date.now()-renewed>60000&&lastActivity>renewed){await request('POST',{action:'renew'});renewed=Date.now()}
+ const was=revision,token=authToken,d=await request('GET',null,'')
+ if(current===0&&token===authToken&&d.version!==was&&!syncing&&!document.querySelector('dialog[open]')){
+  const all=await request()
+  if(token===authToken&&current===0&&!syncing&&!busy&&revision===was&&!document.querySelector('dialog[open]'))applyRows(all)
+ }
+ }catch(e){if(e.code===401)lock()}
+},15000)
+poll(true)
 window.addEventListener('resize',refresh)
 recover()
 
