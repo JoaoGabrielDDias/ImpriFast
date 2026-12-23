@@ -140,6 +140,12 @@ main:has(#home:not([hidden])){padding:10px 11px 80px}main:has(#home:not([hidden]
 #known .printerActions button:last-child{color:#bf2946}.dark #known .printerActions button:last-child{color:#ffa0ad}
 .printerRow form input{min-width:0}.printerRow form button{max-width:78px}
 #autoCenter{font-size:14px}#autoCenter[aria-checked=true]{background:#dff8ef;color:#006346}
+#known .unit{background:#f6f7ff;color:#191d39;padding:12px}#known .unit.live{border-color:#31bf92;background:#effff9}
+#known .unit small{overflow-wrap:anywhere}#known .unit .unitAction{margin-top:9px;background:#4840da;color:white}
+#known .unit.live .unitAction{background:white;color:#16644e}
+#known .unit .unitAction+button{background:transparent;font-size:12px;color:inherit;border:0}
+#units select{display:block;width:100%;border:1px solid #abb0ce;border-radius:12px;padding:12px;font-size:16px}
+#units input[type=checkbox]{width:auto;min-height:auto}#units label{display:block;margin:14px 0}#unitFeedback{color:#b54741}
 </style><div id="intro"  aria-hidden="true"><img src="impri-192.png" alt=""><b>Impri<span>Fast</span></b><p>Um toque. Uma etiqueta. Mais agilidade.</p></div><main><header><b><img src="impri-192.png" alt="">Impri<span>Fast</span></b><button id="link">● Conectar</button></header>
 <div id="home"><div id="system" role="status">Verificando…</div><div class="spread"><h1>Minha equipe</h1><span><b id="total">0</b> enviadas hoje</span></div>
 <button id="tips" onclick="showGuide()"><svg viewBox="0 0 24 24"><path d="M9 18c0-4-4-4-4-9a7 7 0 0 1 14 0c0 5-4 5-4 9zM10 22h4M12 18v-6l-2-2m2 2 2-2"/></svg><span><b>Dica rápida</b><span id="dots"></span><span id="line"></span></span><span>›</span></button><div class="lookup"><div class="finder"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15L21 21"/></svg><input id="find" type="search" placeholder="Buscar nome ou matrícula"></div><button id="layout"></button></div><div id="homeTools"><button id="manual">Manual</button><button id="multi">Em lote</button></div><div id="stars"></div><div hidden><button id="preset"></button><button id="custom"></button></div></div>
@@ -151,17 +157,17 @@ main:has(#home:not([hidden])){padding:10px 11px 80px}main:has(#home:not([hidden]
 <div id="historypage" hidden><h1>Histórico</h1><p class="sub">Envios por Bluetooth. Confira a saída do papel na Zebra. Reimprimir abre a prévia para confirmação.</p><div id="entries"></div><button id="clear">Limpar histórico</button></div>
 <div id="prefs" hidden><h1>Ajustes</h1><div id="hero"><div class="topline"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8V3H18V8M6 17H3V8H21V17H18M6 14H18V21H6ZM17 11H18"/></svg></i><div><h2 id="device"></h2><small id="state"></small></div><b id="powerMini"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6H19V18H2ZM22 10V14M6 10V14M10 10V14M14 10V14"/></svg><span id="charge"></span></b></div><button id="connect"></button></div>
 <h3>Preferências</h3><section class="choices"><button id="theme" role="switch" aria-checked="false"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15A9 9 0 1 1 9 3A9 9 0 0 0 20 15Z"/></svg></i><span>Modo escuro</span></button><button id="reconnect" role="switch" aria-checked="false"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4V10H10M20 20V14H14M4 10A8 8 0 0 1 19 7M20 14A8 8 0 0 1 5 17"/></svg></i><span>Reconexão automática</span></button></section>
-<h3>Gerenciamento</h3><section class="choices"><button id="tune" ><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2L3 6V11Q3 18 12 22Q21 18 21 11V6ZM8 12L11 15L16 9"/></svg></i><span>Área administrativa<small>Vendedores e etiquetas</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5L16 12L9 19"/></svg></button><button id="openAbout" ><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12A9 9 0 1 1 3 12A9 9 0 1 1 21 12M12 11V16M12 7V7.3"/></svg></i><span>Sobre o ImpriFast<small>Versão 12.6</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5L16 12L9 19"/></svg></button></section>
-<div hidden><span id="lockinfo"></span><button id="disconnect"></button><p id="msg"></p><p id="battery"></p></div><div id="adminPanel" hidden><div class="spread"><span class="lock">Admin</span><button id="logout">Bloquear agora</button></div><button class="red" id="manage">Cadastrar e gerenciar vendedores</button><button id="migrate" hidden>Compartilhar equipe deste aparelho</button><p class="sub">Os nomes e as matrículas ativos são públicos. As alterações são salvas para todos.</p><div class="box"><label>Limite de etiquetas por envio (1 a 20)<input type="number" min="1" max="20" id="cap"></label><button id="setcap">Salvar limite</button><button id="pinchange">Alterar PIN</button><h2>Backup da equipe</h2><p class="sub">Inclui nome, matrícula, avatar, favoritos, status, modelo e preferências. Guarde o arquivo em local privado. A importação substitui a equipe compartilhada. O backup não inclui PIN nem histórico.</p><button id="exporter">Exportar backup</button><button id="importer">Importar backup</button><input hidden type="file" id="archive" accept=".json,application/json"></div><details id="settings" hidden><summary>Etiqueta vendedor</summary><div class="prev"><article><canvas id="sample" width="300" height="146"></canvas></article></div>
+<h3>Gerenciamento</h3><section class="choices"><button id="tune" ><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2L3 6V11Q3 18 12 22Q21 18 21 11V6ZM8 12L11 15L16 9"/></svg></i><span>Área administrativa<small>Vendedores e etiquetas</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5L16 12L9 19"/></svg></button><button id="openAbout" ><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12A9 9 0 1 1 3 12A9 9 0 1 1 21 12M12 11V16M12 7V7.3"/></svg></i><span>Sobre o ImpriFast<small>Versão 12.7</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5L16 12L9 19"/></svg></button></section>
+<div hidden><span id="lockinfo"></span><button id="disconnect"></button><p id="msg"></p><p id="battery"></p></div><div id="adminPanel" hidden><button onclick="manageFleet()">Gerenciar impressoras da loja</button><div class="spread"><span class="lock">Admin</span><button id="logout">Bloquear agora</button></div><button class="red" id="manage">Cadastrar e gerenciar vendedores</button><button id="migrate" hidden>Compartilhar equipe deste aparelho</button><p class="sub">Os nomes e as matrículas ativos são públicos. As alterações são salvas para todos.</p><div class="box"><label>Limite de etiquetas por envio (1 a 20)<input type="number" min="1" max="20" id="cap"></label><button id="setcap">Salvar limite</button><button id="pinchange">Alterar PIN</button><h2>Backup da equipe</h2><p class="sub">Inclui nome, matrícula, avatar, favoritos, status, modelo e preferências. Guarde o arquivo em local privado. A importação substitui a equipe compartilhada. O backup não inclui PIN nem histórico.</p><button id="exporter">Exportar backup</button><button id="importer">Importar backup</button><input hidden type="file" id="archive" accept=".json,application/json"></div><details id="settings" hidden><summary>Etiqueta vendedor</summary><div class="prev"><article><canvas id="sample" width="300" height="146"></canvas></article></div>
 <label>Centro horizontal <output id="val">170</output><input type="range" min="150" max="680" step="5" value="170" id="pos" oninput="document.getElementById('val').value=this.value"></label>
 <label>Distância do topo <output id="topval">28</output><input type="range" min="0" max="120" value="28" id="vertical" oninput="document.getElementById('topval').value=this.value"></label><label>Tamanho do nome<output id="nhv">36</output><input id="nh" type="range" min="22" max="48" value="36"></label><label>Tamanho da matrícula<output id="mhv">28</output><input id="mh" type="range" min="18" max="36" value="28"></label><label>Altura das barras<output id="bhv">60</output><input id="bh" type="range" min="32" max="84" value="60"></label><label>Largura das barras<output id="bwv">3</output><input id="bw" type="range" min="2" max="3" value="3"></label><button id="save">Salvar modelo</button><button id="reset">Restaurar padrão</button><button id="test" disabled>Imprimir teste de posição</button></details><p id="saved" role="status"></p>
 </div></div>
-<footer id="tabs"></footer><div id="snack" hidden role="status"></div></main><dialog id="guide0254" aria-labelledby="title0254"><div class="ghead"><div class="spread"><h2 id="title0254">Guia da loja</h2><button class="closeGuide" aria-label="Fechar" onclick="this.closest('dialog').close()">×</button></div><div class="spread"><b>Equipe 0254</b><output id="readCount"></output></div><div id="segments"></div></div><div id="lessons"><details name="training"><summary><span>01</span>PDV móvel é prioridade</summary><div class="explain"><img alt="Priorize o atendimento pelo celular." src="lesson0.webp"><p>Sempre que possível, finalize a venda pelo checkout móvel, junto ao cliente. Assim ele evita a fila e você acompanha o atendimento até o fim.</p><button class="got">Entendi ✓</button></div></details><details name="training"><summary><span>02</span>Pagamento em dinheiro</summary><div class="explain"><img alt="Encaminhe ao caixa fixo." src="lesson1.webp"><p>Cole sua etiqueta no produto e indique o caixa fixo ao cliente. O nome, a matrícula e o código de barras identificam quem fez o atendimento.</p><button class="got">Entendi ✓</button></div></details><details name="training"><summary><span>03</span>Troca de produto</summary><div class="explain"><img alt="Identifique antes de encaminhar." src="lesson2.webp"><p>Identifique o produto com sua etiqueta. Explique ao cliente onde fica o caixa e encaminhe-o para concluir a troca.</p><button class="got">Entendi ✓</button></div></details><details name="training"><summary><span>04</span>Atendimentos simultâneos</summary><div class="explain"><img alt="Evite que o cliente espere." src="lesson3.webp"><p>Se o cliente já escolheu o produto e você consegue finalizar pelo PDV móvel, faça isso. Se a espera for longa, ofereça o caixa fixo e identifique o produto antes de encaminhá-lo.</p><button class="got">Entendi ✓</button></div></details><details name="training"><summary><span>05</span>Como conectar a Zebra</summary><div class="explain"><img alt="Bluetooth e pareamento." src="lesson4.webp"><p>Ligue a Zebra e ative o Bluetooth do celular. No ImpriFast, toque em <b>Conectar</b> e depois em <b>Adicionar impressora</b>. Escolha a Zebra da loja, confirme o pareamento e confira se aparece “Conectada”.</p><button class="got">Entendi ✓</button></div></details><details name="training"><summary><span>06</span>A etiqueta não saiu?</summary><div class="explain"><img alt="Papel, bateria e conexão." src="lesson5.webp"><p>Confira a bateria e a conexão. Verifique se há papel, se o rolo está na posição correta e se a tampa está fechada. Antes de reenviar, confirme se a etiqueta já saiu para evitar duplicatas.</p><button class="got">Entendi ✓</button></div></details></div><button id="backGuide" onclick="this.closest('dialog').close()">Voltar à equipe</button></dialog><dialog id="fast" class="sheet"><div class="spread"><div class="row" id="who"></div><button id="closefast" aria-label="Fechar">×</button></div><div id="slot"></div><div id="notice" role="status"></div></dialog><dialog id="ask"><small>IMPRIFAST</small><h2 id="question"></h2><p id="description"></p><div class="quick"><button id="no">Cancelar</button><button id="yes" class="red">Confirmar</button></div></dialog><dialog id="bt" class="sheet"><div class="handle"></div><div class="spread"><h1>Central de impressoras</h1><button class="cross" onclick="$('bt').close()" aria-label="Fechar">×</button></div>
+<footer id="tabs"></footer><div id="snack" hidden role="status"></div></main><dialog id="guide0254" aria-labelledby="title0254"><div class="ghead"><div class="spread"><h2 id="title0254">Guia da loja</h2><button class="closeGuide" aria-label="Fechar" onclick="this.closest('dialog').close()">×</button></div><div class="spread"><b>Equipe 0254</b><output id="readCount"></output></div><div id="segments"></div></div><div id="lessons"><details name="training"><summary><span>01</span>PDV móvel é prioridade</summary><div class="explain"><img alt="Priorize o atendimento pelo celular." src="lesson0.webp"><p>Sempre que possível, finalize a venda pelo checkout móvel, junto ao cliente. Assim ele evita a fila e você acompanha o atendimento até o fim.</p><button class="got">Entendi ✓</button></div></details><details name="training"><summary><span>02</span>Pagamento em dinheiro</summary><div class="explain"><img alt="Encaminhe ao caixa fixo." src="lesson1.webp"><p>Cole sua etiqueta no produto e indique o caixa fixo ao cliente. O nome, a matrícula e o código de barras identificam quem fez o atendimento.</p><button class="got">Entendi ✓</button></div></details><details name="training"><summary><span>03</span>Troca de produto</summary><div class="explain"><img alt="Identifique antes de encaminhar." src="lesson2.webp"><p>Identifique o produto com sua etiqueta. Explique ao cliente onde fica o caixa e encaminhe-o para concluir a troca.</p><button class="got">Entendi ✓</button></div></details><details name="training"><summary><span>04</span>Atendimentos simultâneos</summary><div class="explain"><img alt="Evite que o cliente espere." src="lesson3.webp"><p>Se o cliente já escolheu o produto e você consegue finalizar pelo PDV móvel, faça isso. Se a espera for longa, ofereça o caixa fixo e identifique o produto antes de encaminhá-lo.</p><button class="got">Entendi ✓</button></div></details><details name="training"><summary><span>05</span>Como conectar a Zebra</summary><div class="explain"><img alt="Bluetooth e pareamento." src="lesson4.webp"><p>Ligue a Zebra e ative o Bluetooth do celular. No ImpriFast, toque em <b>Conectar</b> e depois em <b>Adicionar impressora</b>. Escolha a Zebra da loja, confirme o pareamento e confira se aparece “Conectada”.</p><button class="got">Entendi ✓</button></div></details><details name="training"><summary><span>06</span>A etiqueta não saiu?</summary><div class="explain"><img alt="Papel, bateria e conexão." src="lesson5.webp"><p>Confira a bateria e a conexão. Verifique se há papel, se o rolo está na posição correta e se a tampa está fechada. Antes de reenviar, confirme se a etiqueta já saiu para evitar duplicatas.</p><button class="got">Entendi ✓</button></div></details></div><button id="backGuide" onclick="this.closest('dialog').close()">Voltar à equipe</button></dialog><dialog id="fast" class="sheet"><div class="spread"><div class="row" id="who"></div><button id="closefast" aria-label="Fechar">×</button></div><div id="slot"></div><div id="notice" role="status"></div></dialog><dialog id="ask"><small>IMPRIFAST</small><h2 id="question"></h2><p id="description"></p><div class="quick"><button id="no">Cancelar</button><button id="yes" class="red">Confirmar</button></div></dialog><dialog id="units" class="sheet"><form id="unitForm"><div class="spread"><h2>Impressoras da loja</h2><button type="button" class="cross" onclick="$('units').close()">×</button></div><select id="unitChoice" aria-label="Escolher impressora"></select><label>Nome<input required id="unitName" maxlength="24"></label><label>Serial anunciado no Bluetooth<input required id="unitSN" maxlength="32" autocapitalize="characters" autocomplete="off"></label><label><input id="unitOff" type="checkbox"> Em manutenção</label><p class="sub">Nome, serial e situação ficam visíveis para todos que acessam o ImpriFast.</p><p id="unitFeedback" role="status"></p><button class="red" id="unitSave">Salvar para a loja</button></form></dialog><dialog id="bt" class="sheet"><div class="handle"></div><div class="spread"><h1>Central de impressoras</h1><button class="cross" onclick="$('bt').close()" aria-label="Fechar">×</button></div>
 <div id="btCard"><div class="row"><span id="btIcon"></span><div><small id="btTag"></small><strong id="btDevice"></strong></div></div>
 <div id="power"><div class="spread"><span>Bateria da Zebra</span><b id="powerText"></b></div><div id="track"><div id="powerFill"></div></div><div id="low" hidden>Bateria baixa · Coloque a Zebra para carregar.</div><button id="reread">Atualizar bateria</button></div></div>
-<div id="aliasBox" hidden><label>Apelido da impressora<input id="nickname" maxlength="24" placeholder="Ex. Zebra 2"></label><button id="rename">Salvar apelido</button><p class="sub" id="lastDev"></p></div><div class="spread"><b>Minhas impressoras</b><button id="refreshBT">↻ Atualizar</button></div><div id="known"></div><button role="switch" id="autoCenter"></button><p id="guide">Use Conectar para uma Zebra autorizada. Para autorizar ou adicionar, escolha a impressora na janela do celular.</p>
-<p id="btStatus" role="status"></p><button id="scan" class="red">＋ Adicionar impressora</button><button id="allBT" class="subtle">Não encontrou? Mostrar todos os dispositivos</button><button id="drop" class="subtle">Desconectar</button><button id="finishBT" hidden onclick="$('bt').close()">Continuar</button></dialog>
-<dialog id="about"><div class="spread"><img width="52" style="border-radius:15px" src="impri-192.png" alt=""><button class="cross" aria-label="Fechar" onclick="$('about').close()">×</button></div><h1>Sobre o ImpriFast</h1><button id="install" class="secondary">Instalar ImpriFast</button><small>VERSÃO 12.6</small><p>O ImpriFast nasceu para facilitar a rotina de quem trabalha na loja. Com um toque, a equipe envia para a Zebra uma etiqueta com nome, matrícula e código de barras.</p><p>O cadastro compartilhado evita digitar os mesmos dados em vários aparelhos e ajuda a manter as etiquetas no mesmo padrão.</p><div class="by"><small>CRIADO POR</small><h2>João Gabriel Duarte Dias</h2><p>Para dúvidas, sugestões ou suporte</p><a href="mailto:joao.gdias@centauro.com.br?subject=ImpriFast">joao.gdias@centauro.com.br</a></div><p class="sub">Um toque. Uma etiqueta. Mais agilidade.</p></dialog>
+<div id="aliasBox" hidden><label>Apelido da impressora<input id="nickname" maxlength="24" placeholder="Ex. Zebra 2"></label><button id="rename">Salvar apelido</button><p class="sub" id="lastDev"></p></div><div class="spread"><b>Loja 0254 · Impressoras</b><button id="refreshBT">↻ Atualizar</button></div><div id="known"></div><button role="switch" id="autoCenter"></button><p id="guide">Use Conectar para uma Zebra autorizada. Para autorizar ou adicionar, escolha a impressora na janela do celular.</p>
+<p id="btStatus" role="status"></p><button id="scan" class="red">Buscar outra Zebra</button><button id="allBT" class="subtle">Não encontrou? Mostrar todos os dispositivos</button><button id="drop" class="subtle">Desconectar</button><button id="finishBT" hidden onclick="$('bt').close()">Continuar</button></dialog>
+<dialog id="about"><div class="spread"><img width="52" style="border-radius:15px" src="impri-192.png" alt=""><button class="cross" aria-label="Fechar" onclick="$('about').close()">×</button></div><h1>Sobre o ImpriFast</h1><button id="install" class="secondary">Instalar ImpriFast</button><small>VERSÃO 12.7</small><p>O ImpriFast nasceu para facilitar a rotina de quem trabalha na loja. Com um toque, a equipe envia para a Zebra uma etiqueta com nome, matrícula e código de barras.</p><p>O cadastro compartilhado evita digitar os mesmos dados em vários aparelhos e ajuda a manter as etiquetas no mesmo padrão.</p><div class="by"><small>CRIADO POR</small><h2>João Gabriel Duarte Dias</h2><p>Para dúvidas, sugestões ou suporte</p><a href="mailto:joao.gdias@centauro.com.br?subject=ImpriFast">joao.gdias@centauro.com.br</a></div><p class="sub">Um toque. Uma etiqueta. Mais agilidade.</p></dialog>
 <dialog id="pin"><small>ÁREA ADMINISTRATIVA</small><h2 id="pinTitle"></h2><p class="sub">PIN de 6 dígitos. A sessão será bloqueada após 5 minutos de inatividade.</p><form id="pinForm"><input id="bootstrap" type="password" hidden placeholder="IMPRIFAST_ADMIN_KEY da Vercel" autocomplete="off"><input id="secret" aria-label="PIN" type="password" maxlength="6" inputmode="numeric" autocomplete="off" required><input id="again" placeholder="Repetir" type="password" aria-label="Confirmar PIN" maxlength="6" inputmode="numeric" autocomplete="off"><p id="pinerr" role="alert"></p><button class="red" id="enter">Continuar</button><button type="button" class="subtle" onclick="$('pin').close()">Cancelar</button></form></dialog>
 <dialog id="batch"><small>IMPRESSÃO COLETIVA</small><h2>Escolha os vendedores</h2><p>Uma etiqueta por pessoa, até <span id="maxBatch">20</span> no total.</p><button id="all">Selecionar todos</button><div id="batchList"></div><p id="progress" role="status"></p><button id="batchGo" class="red"></button><button id="batchClose" class="subtle">Fechar</button></dialog>
 <dialog id="options"><h2 id="optname"></h2><button id="preview">Abrir prévia</button><button id="fav"></button><button id="optedit">Editar vendedor</button><button onclick="$('options').close()">Fechar</button></dialog>
@@ -192,7 +198,7 @@ if(december){
 }else{intro.onclick=()=>intro.remove();setTimeout(()=>intro.remove(),1300)}
 const installer=document.getElementById('install')
 let installEvent
-function installed(){document.querySelector('#openAbout small').textContent='Versão 12.6 · Instalado';installer.textContent='Instalado';installer.disabled=true}
+function installed(){document.querySelector('#openAbout small').textContent='Versão 12.7 · Instalado';installer.textContent='Instalado';installer.disabled=true}
 if(matchMedia('(display-mode: standalone)').matches||navigator.standalone)installed()
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvent=e})
 window.addEventListener('appinstalled',installed)
@@ -208,6 +214,7 @@ const icons=['M3 10L12 3L21 10V21H15V14H9V21H3Z','M6 8V3H18V8M6 17H3V8H21V17H18M
 const icon=i=>'<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+icons[i]+'"/></svg>'
 function button(t,fn){const a=document.createElement('button');a.textContent=t;if(t==='★'||t==='☆')a.ariaLabel=t==='★'?'Remover dos favoritos':'Adicionar aos favoritos';a.onclick=fn;return a}
 const pages=['home','printpage','people','historypage','prefs']
+let fleet=get('fleet127',{rev:0,devices:[{name:'Zebra 1',sn:'',off:false},{name:'Zebra 2',sn:'XXRBN244200044',off:false}]})
 function get(k,def){try{return JSON.parse(localStorage.getItem('zp9.'+k))??def}catch{return def}}
 function put(k,v){try{localStorage.setItem('zp9.'+k,JSON.stringify(v));return true}catch{return false}}
 let limit=get('limit',20),dark=get('dark',false),aliases=get('names',{}),remember=get('last',null),automatic=get('auto',true),level='',avatar=0,retry=0,blockUntil=0
@@ -386,13 +393,15 @@ testBtn.disabled=busy||!out;btn.disabled=busy;preset.disabled=custom.disabled=bu
 refresh()
 mat.oninput=nome.oninput=()=>{mat.value=mat.value.replace(/\D/g,'');refresh()}
 
-async function connect(switching=false,chosen=null,all=false){cancelAuto();
+async function connect(switching=false,chosen=null,all=false,expected=null){cancelAuto();
 if(busy)return
 if(!navigator.bluetooth)return toast('Bluetooth indisponível. Use o Chrome no Android com permissão para Bluetooth.')
 busy=true;refresh()
 try{
 const filters=[{services:[uuid(0)]},...['Zebra','ZEBRA','ZQ','XX','zebra'].map(namePrefix=>({namePrefix}))]
-const d=chosen||((!switching&&printer)?printer:await navigator.bluetooth.requestDevice({...(all?{acceptAllDevices:true}:{filters}),optionalServices:[uuid(0),'battery_service']}))
+const d=chosen||((!switching&&printer)?printer:await navigator.bluetooth.requestDevice({...(all?{acceptAllDevices:true}:{filters:expected?[{name:expected}]:filters}),optionalServices:[uuid(0),'battery_service']}))
+if(expected&&findUnit(d)?.sn!==expected){msg.textContent='O serial não corresponde à impressora escolhida.';return}
+if(blocked(d)){msg.textContent='Impressora em manutenção.';return}
 if(printer&&printer!==d){out=null;resetBattery();printer.gatt.disconnect()}
 printer=d;out=null;msg.textContent='Conectando…'
 const server=await d.gatt.connect()
@@ -416,6 +425,7 @@ const q=test?1:qty
 if(!test&&(!out||!valid(nameText(),mat.value)||!Number.isInteger(q)||q<1||q>limit))return
 if(q>=10&&!(await ask('Imprimir '+q+' etiquetas?',nameText()+' · Matrícula '+mat.value)))return
 if(!out||busy||channel!==out)return
+if(blocked(printer))return toast('Impressora em manutenção.')
 const record={n:nameText(),v:mat.value,q,manual:manualMode,config:{x:+posX.value,y:+posY.value,sizes:sizes.map(el=>+el.value)}}
 if(!group&&!test)blockUntil=Date.now()+1500
 anim(true);busy=true;mat.disabled=nome.disabled=true;refresh()
@@ -463,6 +473,7 @@ $('clear').onclick=async()=>{if(await ask('Limpar histórico?','O total de hoje 
 function lock(){
  const token=authToken;authToken='';until=0;clearTimeout(lockTimer)
  if(token)request('POST',{action:'logout'},token).catch(()=>{})
+ if($('units').open)$('units').close()
  if($('newpin').open)$('newpin').close()
  $('editor').hidden=true;peopleData=peopleData.filter(p=>!p.off);revision=-1
  selectModel(false);render();if(current===2)page(4)
@@ -595,11 +606,89 @@ async function forgetLocal(id){
  if(busy)return
  if(printer?.id===id){$('disconnect').click();printer=null}
  pool.delete(id);signals.delete(id);delete aliases[id]
+ if(favoriteId==='sn:'+catalog[id]?.name)favoriteId=''
  catalog[id]={forgotten:true}
  const i=recent.indexOf(id);if(i>=0)recent.splice(i,1)
- if(id===favoriteId)favoriteId=''
+ if(id===favoriteId||favoriteId==='sn:'+catalog[id]?.name)favoriteId=''
  if(remember?.id===id)remember=recent.length?{id:recent[0],name:catalog[recent[0]]?.name||'Zebra'}:null
  storeBook();refresh();showBT()
+}
+function findUnit(d){
+ const id=(d?.name||'').trim().toUpperCase()
+ return fleet.devices.find(u=>u.sn&&u.sn===id)
+}
+function blocked(d){return !!findUnit(d)?.off}
+function syncUnits(data){
+ if(!data?.devices||data.rev<=fleet.rev)return
+ fleet=data;put('fleet127',fleet)
+ if(out&&blocked(printer)&&!busy&&!batching)$('disconnect').click()
+ if($('bt').open&&!busy)showBT()
+ refresh()
+}
+function manageFleet(index=0){
+ if(!isAdmin())return
+ const picker=$('unitChoice')
+ picker.replaceChildren()
+ fleet.devices.forEach((u,i)=>picker.add(new Option(u.name,i)))
+ if(fleet.devices.length<30)picker.add(new Option('＋ Cadastrar impressora',-1))
+ picker.value=index;picker.onchange()
+ $('units').showModal()
+}
+$('unitChoice').onchange=()=>{
+ const u=fleet.devices[+$('unitChoice').value]
+ $('unitName').value=u?.name||'';$('unitSN').value=u?.sn||'';$('unitOff').checked=!!u?.off
+ $('unitFeedback').textContent=''
+}
+$('unitForm').onsubmit=async e=>{
+ e.preventDefault()
+ if(!isAdmin()||syncing)return
+ const t=authToken,i=+$('unitChoice').value,devices=fleet.devices.slice()
+ devices[i<0?devices.length:i]={name:$('unitName').value.trim(),sn:$('unitSN').value.trim().toUpperCase(),off:$('unitOff').checked}
+ syncing=true;$('unitSave').disabled=true;$('unitFeedback').textContent='Salvando…'
+ try{
+  const r=await request('POST',{action:'printers',rev:fleet.rev,devices},t)
+  if(t!==authToken)return
+  syncUnits(r.fleet);$('units').close();toast('Impressoras atualizadas para a loja.')
+ }catch(err){
+  if(err.code===401)lock()
+  else if(err.code===409){$('units').close();try{syncUnits((await request()).fleet)}catch{}toast('Cadastro alterado. Abra novamente.')}
+  else $('unitFeedback').textContent=err.message
+ }finally{syncing=false;$('unitSave').disabled=false}
+}
+function drawUnits(devices,ids,readings){
+ const matched=new Set()
+ fleet.devices.forEach((u,i)=>{
+  const found=ids.filter(id=>findUnit(devices.get(id))===u||findUnit({name:catalog[id]?.name|| (id===remember?.id?remember.name:'')})===u)
+  found.forEach(id=>matched.add(id))
+  const id=found.find(x=>x===printer?.id)||found.find(x=>devices.has(x))||found[0],d=devices.get(id)
+  const live=!!out&&id===printer?.id
+  const card=document.createElement('section')
+  card.className='printerRow unit'+(live?' live':'')
+  card.innerHTML='<div class="row"><svg viewBox="0 0 80 88" aria-hidden="true" style="width:62px;height:68px;flex:none;stroke:none"><rect x="4" y="6" width="72" height="68" rx="15" fill="#182039"/><rect x="9" y="11" width="62" height="34" rx="9" fill="#323e58"/><text x="40" y="36" text-anchor="middle" font-weight="800" font-size="21" fill="white">'+String(i+1).padStart(2,'0')+'</text><path stroke="#ffc44b" stroke-width="4" d="M9 47H71"/><path fill="white" stroke="#ced2df" d="M18 57H64L59 82H13Z"/><path stroke="#131832" stroke-width="12" stroke-dasharray="2 2 3 1 1 2 4 3 2 1" d="M22 69H54"/></svg><div style="flex:1;min-width:0"><strong></strong><small></small><small></small><small></small></div></div>'
+  const [sn,state,meta]=card.querySelectorAll('small')
+  card.querySelector('strong').textContent=u.name
+  sn.textContent=u.sn?'Serial '+u.sn:'Serial a cadastrar'
+  state.textContent=u.off?'Em manutenção':live?'● Conectada':!u.sn?'Configuração pendente':d?'Acesso autorizado':'Seleção pelo celular'
+  meta.textContent=catalog[id]?.at?'Última conexão · '+new Date(catalog[id].at).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'}):''
+  if(u.sn){
+   const signal=document.createElement('span');meta.append(signal);if(id)readings.set(id,signal)
+   const key='sn:'+u.sn,selected=favoriteId===key||!!id&&id===favoriteId
+   const star=button(selected?'★':'☆',()=>{favoriteId=selected?'':key;storeBook();showBT()})
+   star.ariaLabel='Favorita · '+u.name;star.className='starBT';star.disabled=u.off
+   card.firstChild.append(star)
+  }
+  const a=button(u.off?'Em manutenção':!u.sn?(isAdmin()?'Cadastrar serial':'Aguardando cadastro'):live?'Desconectar':'Conectar',async()=>{
+   if(!u.sn)return manageFleet(i)
+   if(live)return $('drop').click()
+   if(out&&d&&!await ask('Trocar de impressora?',displayPrinter()+' → '+u.name))return
+   choose(d||null,false,u.sn)
+  })
+  a.className='unitAction';a.disabled=u.off||(!u.sn&&!isAdmin())
+  card.append(a)
+  if(id&&!live)card.append(button('Esquecer neste aparelho',()=>forgetLocal(id)))
+  $('known').append(card)
+ })
+ return matched
 }
 async function showBT(){
  const seq=++knownSeq
@@ -617,15 +706,16 @@ async function showBT(){
  if(navigator.bluetooth?.getDevices){
   const permitted=await bounded(navigator.bluetooth.getDevices(),3500,ctrl.signal)
   devices.clear()
-  for(const d of permitted)if(d.gatt&&!catalog[d.id]?.forgotten&&(recent.includes(d.id)||aliases[d.id]||/^(zebra|zq|xx)/i.test(d.name||'')))devices.set(d.id,d)
+  for(const d of permitted)if(d.gatt&&!catalog[d.id]?.forgotten&&(findUnit(d)||recent.includes(d.id)||aliases[d.id]||/^(zebra|zq|xx)/i.test(d.name||'')))devices.set(d.id,d)
  }
  }catch{}
  if(seq!==knownSeq||ctrl.signal.aborted)return
  if(printer)devices.set(printer.id,printer)
  const ids=[...new Set([...recent,...devices.keys()])].sort((a,b)=>Number(b===favoriteId)-Number(a===favoriteId))
  $('known').replaceChildren()
- const readings=new Map()
+ const readings=new Map(),matched=drawUnits(devices,ids,readings)
  for(const id of ids){
+  if(matched.has(id))continue
   const d=devices.get(id),record=catalog[id]||{},active=out&&printer.id===id
   const name=aliases[id]||d?.name||record.name||(remember?.id===id&&remember.name)||('Zebra · '+id.slice(-4))
   const row=document.createElement('section')
@@ -648,7 +738,7 @@ async function showBT(){
   actions.append(button('Apelido',()=>{edit.hidden=!edit.hidden;if(!edit.hidden)edit.firstChild.focus()}),button('Esquecer',()=>forgetLocal(id)))
   row.append(edit);$('known').append(row)
  }
- if(!ids.length)$('known').textContent='Nenhuma Zebra salva neste aparelho.'
+ 
  if(!busy&&$('bt').open)await rankKnown([...devices.values()].filter(d=>!out||d!==printer),ctrl.signal,true)
  if(seq!==knownSeq||ctrl.signal.aborted)return
  for(const [id,el] of readings){
@@ -660,10 +750,10 @@ $('autoCenter').onclick=()=>{$('reconnect').click();showBT()}
 $('refreshBT').onclick=()=>{if(!busy){$('btStatus').textContent='';showBT()}}
 function openBT(){
  if(busy)return
- cancelAuto();$('btStatus').textContent=!out&&remember&&!navigator.bluetooth?.getDevices&&!pool.size?'O navegador exige selecionar a Zebra novamente. Toque em Autorizar.':'';$('bt').showModal();showBT()
+ cancelAuto();$('btStatus').textContent=!out&&remember&&!navigator.bluetooth?.getDevices&&!pool.size?'Selecione a Zebra na janela do celular quando solicitado.':'';$('bt').showModal();showBT()
  if(out)readBattery()
 }
-async function choose(device=null,all=false){
+async function choose(device=null,all=false,expected=null){
  if(busy)return
  scanController?.abort();++knownSeq;const status=$('btStatus')
  if(!navigator.bluetooth){status.textContent='Bluetooth indisponível. Abra no Chrome do Android.';return}
@@ -671,7 +761,7 @@ async function choose(device=null,all=false){
  status.className='loading'
  const controls=[...$('bt').querySelectorAll('button')]
  controls.forEach(a=>a.disabled=true)
- await connect(true,device,all)
+ await connect(true,device,all,expected)
  controls.forEach(a=>a.disabled=false)
  status.className='';status.textContent=msg.textContent;showBT()
  if($('batch').open)batchCount()
@@ -772,7 +862,7 @@ $('multi').onclick=()=>$('bulk').click()
 function theme(){document.body.classList.toggle('dark',dark);$('theme').setAttribute('aria-checked',String(dark))}
 $('theme').onclick=()=>{dark=!dark;put('dark',dark);theme()}
 theme()
-function displayPrinter(){return aliases[printer?.id||remember?.id]||printer?.name||remember?.name||'Zebra'}
+function displayPrinter(){return findUnit(printer||remember)?.name||aliases[printer?.id||remember?.id]||printer?.name||remember?.name||'Zebra'}
 function updateDevice(){
 $('lastDev').textContent=remember?'Última impressora · '+displayPrinter()+' ('+remember.name+')':'Nenhuma impressora salva.'
 $('rename').disabled=$('nickname').disabled=!remember
@@ -808,7 +898,7 @@ function lost(d,ch){
  schedule()
 }
 function ready(d,ch){
- if(d.gatt.connected===false||typeof ch.writeValueWithResponse!=='function'||ch.properties?.write===false)throw Error('Canal indisponível')
+ if(blocked(d)||d.gatt.connected===false||typeof ch.writeValueWithResponse!=='function'||ch.properties?.write===false)throw Error('Canal indisponível')
  printer=d;out=ch;delay=2000;paused=false
  pool.set(d.id,d)
  catalog[d.id]={name:d.name||'Zebra',at:Date.now()};put('printerBook',catalog)
@@ -845,7 +935,8 @@ async function rankKnown(list,signal,manual=false){
  if(wait.length){
   try{await bounded(Promise.allSettled(wait),2200,signal)}catch{}finally{watch.abort()}
  }
- return list.sort((a,b)=>Number(b.id===favoriteId)-Number(a.id===favoriteId)||(scores.get(b)??-200)-(scores.get(a)??-200))
+ const preferred=d=>d.id===favoriteId||favoriteId==='sn:'+findUnit(d)?.sn
+ return list.sort((a,b)=>Number(preferred(b))-Number(preferred(a))||(scores.get(b)??-200)-(scores.get(a)??-200))
 }
 async function recover(){
  if(!eligible()||run)return
@@ -863,7 +954,7 @@ async function recover(){
     for(const d of known)if(recent.includes(d.id)&&d.gatt)pool.set(d.id,d)
    }catch{if(!allowed())return}
   }
-  const devices=recent.map(id=>pool.get(id)).filter(Boolean)
+  const devices=recent.map(id=>pool.get(id)).filter(d=>d&&!blocked(d))
   if(!devices.length){again=!!bt.getDevices;return}
   $('state').textContent='Buscando Zebra salva…'
   for(const d of await rankKnown(devices,signal)){
@@ -962,6 +1053,7 @@ async function request(method='GET',body,token=authToken){
   const e=Error(data.error||'Falha ao salvar.');e.code=response.status;throw e
  }
  if(method==='GET'&&(!Number.isInteger(data.version)||!Array.isArray(data.people))){status('offline');throw Error('Resposta inválida.')}
+ if(data.fleet)syncUnits(data.fleet)
  status('online')
  return data
 }
@@ -1029,9 +1121,8 @@ setInterval(async()=>{
  }
  }catch(e){if(e.code===401)lock()}
 },15000)
-poll(true)
+poll(true).finally(wake)
 window.addEventListener('resize',refresh)
-recover()
 
 
 page(0)

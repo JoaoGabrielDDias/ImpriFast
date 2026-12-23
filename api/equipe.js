@@ -69,6 +69,20 @@ module.exports=async(req,res)=>{
    const valid=await sessions.updateOne({_id:sessionId,epoch:auth.epoch,expires:{$gt:new Date(now)}},{$set:{expires:new Date(now+300000)}})
    if(!valid.matchedCount)return fail(401,'Sessão encerrada. Entre novamente.')
   }
+  if(req.method==='POST'&&body.action==='printers'){
+   const {devices,rev}=body
+   if(!int(rev,0,2147483646)||!Array.isArray(devices)||devices.length<2||devices.length>30)return fail(400,'Revise a lista.')
+   const names=new Set(),serials=new Set(),rows=[]
+   for(const item of devices){
+    const {name,sn,off}=item||{}
+    if(typeof name!=='string'||!/^\p{L}[\p{L}\d ._-]{0,23}$/u.test(name)||name!==name.trim()||names.has(name.toUpperCase())||typeof sn!=='string'||(!sn?rows.length!==0:!/^[-A-Z0-9]{4,32}$/.test(sn))||serials.has(sn)||typeof off!=='boolean')return fail(400,'Confira nomes e seriais. Não use duplicados.')
+    names.add(name.toUpperCase());serials.add(sn);rows.push({name,sn,off})
+   }
+   const fleet={rev:rev+1,devices:rows}
+   const result=await col.updateOne({_id:'impressoras',rev},{$set:fleet},{upsert:rev===0})
+   if(!result.matchedCount&&!result.upsertedCount)return fail(409,'Cadastro alterado. Abra novamente.')
+   return res.status(200).json({fleet})
+  }
   if(req.method==='POST'){
    if(body.action==='renew')return res.status(200).json({ok:true})
    if(body.action!=='change'||!pin(body.next)||!pin(body.pin))return fail(400,'Confira os seis dígitos.')
@@ -79,10 +93,11 @@ module.exports=async(req,res)=>{
   }
   const _id='equipe'
   if(req.method==='GET'){
+   const fleet=await col.findOne({_id:'impressoras'},{projection:{_id:0,devices:1,rev:1}})||{rev:0,devices:[{name:'Zebra 1',sn:'',off:false},{name:'Zebra 2',sn:'XXRBN244200044',off:false}]}
    const d=await col.findOne({_id},{projection:{version:1,people:1,model:1,limit:1}})
-   if(!d)return res.status(200).json({version:0,people:[],setup})
+   if(!d)return res.status(200).json({version:0,people:[],fleet,setup})
    const people=d.people.filter(p=>sessionId||!p.off).map(({n,v,avatar=0,off=false})=>({n,v,avatar,off}))
-   return res.status(200).json({version:d.version,people,model:d.model,limit:d.limit,setup})
+   return res.status(200).json({version:d.version,people,model:d.model,limit:d.limit,fleet,setup})
   }
   let next
   try{next=clean(body)}catch{return fail(400,'Revise os cadastros e o modelo.')}
