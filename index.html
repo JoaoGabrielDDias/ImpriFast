@@ -183,9 +183,59 @@ a.ifWa,button.ifWa,#about .ifWa,#appInfo .ifWa{background:#00674e;color:white;te
 #appInfo small{letter-spacing:0;font-size:12px}
 #appInfo{max-height:88dvh;overflow:auto}
 .ifIco{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round;flex:none}
-</style><div id="intro"  aria-hidden="true"><img src="impri-192.png" alt=""><b>Impri<span>Fast</span></b><p>Um toque. Uma etiqueta. Mais agilidade.</p></div><main><header><b><img src="impri-192.png" alt="">Impri<span>Fast</span></b><button id="link">● Conectar</button></header>
-<div id="home"><div id="appStrip"><div id="system" role="status">Verificando…</div><button onclick="document.getElementById('appInfo').showModal()"><svg class="ifIco" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3V15M7 10L12 15L17 10M4 16V21H20V16"/></svg>Baixar aplicativo</button></div><div class="spread"><h1>Minha equipe</h1><span><b id="total">0</b> enviadas hoje</span></div>
-<button id="tips" onclick="showGuide()"><svg viewBox="0 0 24 24"><path d="M9 18c0-4-4-4-4-9a7 7 0 0 1 14 0c0 5-4 5-4 9zM10 22h4M12 18v-6l-2-2m2 2 2-2"/></svg><span><b>Dica rápida</b><span id="dots"></span><span id="line"></span></span><span>›</span></button><div class="lookup"><div class="finder"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15L21 21"/></svg><input id="find" type="search" placeholder="Buscar nome ou matrícula"></div><button id="layout"></button></div><div id="homeTools"><button id="manual">Manual</button><button id="multi">Em lote</button></div><div id="stars"></div><div hidden><button id="preset"></button><button id="custom"></button></div></div>
+#intro p{max-width:285px;text-wrap:balance;line-height:1.5;margin:6px auto}
+#intro{animation-delay:1.7s}
+header:has(+ #home:not([hidden])) #link,header:has(+ #home[hidden]) #system{display:none}
+header #system{margin:0;font-size:12px;white-space:nowrap}
+header:has(+ #home:not([hidden])){margin-bottom:12px}
+#appStrip{justify-content:flex-end;margin:0}
+#appStrip button{font-size:12px;min-height:38px;padding:6px 11px}
+#deck{position:relative;isolation:isolate;overflow:hidden;text-align:left;border-radius:20px;display:flex;flex-direction:column;align-items:start;justify-content:center;gap:5px;min-height:clamp(108px,27vw,130px);background:linear-gradient(110deg,#1c1487,#5039ec);border:0;color:white;margin:0 0 12px;padding:13px 4%;box-shadow:0 6px 12px #25209a18}
+#deck:after{content:"";position:absolute;z-index:-1;inset:0;background:url('zebra20.webp') right center/auto 100% no-repeat;mask-image:linear-gradient(90deg,transparent 0,transparent calc(100% - 1.55 * var(--dh)),black calc(100% - 1.2 * var(--dh)));--dh:clamp(108px,27vw,130px)}
+#deck:before{content:"";position:absolute;inset:0;z-index:-2;background:repeating-radial-gradient(ellipse at 100% 160%,transparent 0 32px,#ffffff18 33px 34px,transparent 35px 51px)}
+#unit20{font-size:clamp(20px,6vw,26px);max-width:53%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;letter-spacing:-.6px}
+#state20,#cell20{display:flex;align-items:center;gap:7px;font-size:14px;font-weight:600}
+#state20:before{content:'';width:9px;height:9px;border-radius:100%;background:#ffd28a}
+#deck.live #state20:before{background:#34f3ad}
+#cell20{font-size:13px;color:#f7faff}
+#deck:not(.live) #cell20{background:white;color:#3524bc;padding:6px 12px;border-radius:10px}
+#deck.live #cell20 i{width:25px;height:13px;border-radius:4px;border:2px solid white;background:linear-gradient(to right,var(--tint) var(--fill),transparent var(--fill));position:relative}
+#cell20 i:after{content:'';position:absolute;background:white;right:-5px;width:2px;height:5px;top:2px}
+#home #tips{display:none}
+#homeTools button{display:flex;align-items:center;justify-content:center;gap:8px;font-size:14px}
+#homeTools svg{margin:0;width:18px;height:18px}
+#homeTools{margin:8px 0 10px}
+#home #stars{gap:8px}
+#home #stars .person{border-radius:19px;gap:5px;padding:6px}
+#stars .pick .face{width:clamp(36px,11vw,49px);height:clamp(36px,11vw,49px)}
+.face.v20{display:inline-block;background:url('team20.webp') 0 50%/800% 100%;width:42px;height:42px;border-radius:50%;flex:none}
+#stars .pick span:not(.face){font-size:clamp(13px,3.8vw,16px);letter-spacing:-.3px}
+#stars .pick em{font-size:13px;font-weight:400;letter-spacing:.2px}
+#stars .instant{border-radius:12px;font-size:14px}
+#animation>div{background:linear-gradient(145deg,#271887,#5238ea)}
+#animation i{animation:labelOut .8s ease-out infinite}
+@keyframes labelOut{from{clip-path:inset(0 0 100%);transform:translateY(-6px)}to{clip-path:inset(0);transform:translateY(4px)}}
+@media(max-width:350px){#deck:after{background-size:49% auto}header #system{font-size:10px}#stars .pick .face{width:30px;height:30px}#stars .pick span:not(.face){font-size:12px}}
+@media(prefers-reduced-motion:reduce){#animation i{animation:none}}
+#deck{margin-top:6px}
+#appStrip{justify-content:center;margin:12px 0}
+@media(max-height:790px) and (max-width:520px){
+#deck{min-height:92px;margin-bottom:7px;padding:9px 14px;gap:4px}
+#deck:after{--dh:92px}
+#unit20{font-size:20px}
+#deck:not(.live) #cell20{padding:4px 11px}
+#home #stars{gap:5px}
+#home #stars .person{gap:2px;padding:4px 6px}
+#stars .instant{min-height:35px}
+#stars .pick{min-height:39px;padding:0}
+#stars .pick .face{max-height:36px;max-width:36px}
+#home h1{margin:3px 0 6px}
+#homeTools{margin:6px 0}
+}
+@media(max-height:790px){#appStrip{margin:1px auto 12px}#appStrip button{min-height:32px;padding:4px 10px}}
+</style><div id="intro"  aria-hidden="true"><img src="impri-192.png" alt=""><b>Impri<span>Fast</span></b><p>Cada atendimento conta. Vamos fazer a diferença!</p></div><main><header><b><img src="impri-192.png" alt="">Impri<span>Fast</span></b><button id="link">● Conectar</button><div id="system" role="status">Verificando…</div></header>
+<div id="home"><button id="deck" onclick="openBT()"><b id="unit20">Zebra ZQ521</b><span id="state20">Desconectada</span><span id="cell20">Conectar ›</span></button><div class="spread"><h1>Minha equipe</h1><span><b id="total">0</b> enviadas hoje</span></div>
+<button id="tips" onclick="showGuide()"><svg viewBox="0 0 24 24"><path d="M9 18c0-4-4-4-4-9a7 7 0 0 1 14 0c0 5-4 5-4 9zM10 22h4M12 18v-6l-2-2m2 2 2-2"/></svg><span><b>Dica rápida</b><span id="dots"></span><span id="line"></span></span><span>›</span></button><div class="lookup"><div class="finder"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15L21 21"/></svg><input id="find" type="search" placeholder="Buscar nome ou matrícula"></div><button id="layout"></button></div><div id="homeTools"><button id="manual"><svg class="ifIco" viewBox="0 0 24 24"><path d="M4 16L17 3L21 7L8 20L3 21ZM14 6L18 10"/></svg>Manual</button><button id="multi"><svg class="ifIco" viewBox="0 0 24 24"><path d="M2 7L12 2L22 7L12 12ZM2 12L12 17L22 12M2 17L12 22L22 17"/></svg>Em lote</button></div><div id="stars"></div><div id="appStrip"><button onclick="document.getElementById('appInfo').showModal()"><svg class="ifIco" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3V15M7 10L12 15L17 10M4 16V21H20V16"/></svg>Baixar aplicativo</button></div><div hidden><button id="preset"></button><button id="custom"></button></div></div>
 <div id="printpage" hidden><small id="model"></small><h1>Imprimir etiquetas</h1><button id="bulk">Impressão coletiva · Selecionar equipe</button><div class="grid"><div><div class="box"><div class="spread"><b>Vendedor</b><button onclick="page(0)">Ver equipe</button></div><label>Matrícula<input id="mat" inputmode="numeric" maxlength="14" placeholder="Ex. 001234" autocomplete="off"></label>
 <label>Nome do vendedor<input id="nome" maxlength="24" placeholder="Ex. Exemplo" autocomplete="off"></label>
 <button id="store">Salvar vendedor</button></div></div><div><section><small>PRÉVIA</small><article><strong id="pn">NOME</strong><span id="pm">Matrícula —</span><canvas id="bars" width="300" height="48" aria-label="Código de barras da matrícula"></canvas></article><p id="measure"></p></section>
@@ -194,7 +244,7 @@ a.ifWa,button.ifWa,#about .ifWa,#appInfo .ifWa{background:#00674e;color:white;te
 <div id="historypage" hidden><h1>Histórico</h1><p class="sub">Envios por Bluetooth. Confira a saída do papel na Zebra. Reimprimir abre a prévia para confirmação.</p><div id="entries"></div><button id="clear">Limpar histórico</button></div>
 <div id="prefs" hidden><h1>Ajustes</h1><div id="hero"><div class="topline"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8V3H18V8M6 17H3V8H21V17H18M6 14H18V21H6ZM17 11H18"/></svg></i><div><h2 id="device"></h2><small id="state"></small></div><b id="powerMini"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6H19V18H2ZM22 10V14M6 10V14M10 10V14M14 10V14"/></svg><span id="charge"></span></b></div><button id="connect"></button></div>
 <h3>Preferências</h3><section class="choices"><button id="theme" role="switch" aria-checked="false"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15A9 9 0 1 1 9 3A9 9 0 0 0 20 15Z"/></svg></i><span>Modo escuro</span></button><button id="reconnect" role="switch" aria-checked="false"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4V10H10M20 20V14H14M4 10A8 8 0 0 1 19 7M20 14A8 8 0 0 1 5 17"/></svg></i><span>Reconexão automática</span></button></section>
-<h3>Aplicativo e suporte</h3><button class="ifTrust" onclick="document.getElementById('appInfo').showModal()"><svg class="ifIco" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2L3 6V11Q3 18 12 22Q21 18 21 11V6ZM8 11L11 14L16 9"/></svg>Baixar aplicativo ›</button><a class="ifWa" href="https://wa.me/5514996493404?text=Preciso%20de%20suporte%20no%20ImpriFast" target="_blank" rel="noopener noreferrer"><svg class="ifIco" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 17A9.5 9.5 0 1 1 8 21L2 22ZM8 7Q7 13 16 17L18 14L14 12L13 13Q10 12 10 10L11 9L9 7Z"/></svg>Suporte pelo WhatsApp</a><h3>Gerenciamento</h3><section class="choices"><button id="tune" ><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2L3 6V11Q3 18 12 22Q21 18 21 11V6ZM8 12L11 15L16 9"/></svg></i><span>Área administrativa<small>Vendedores e etiquetas</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5L16 12L9 19"/></svg></button><button id="openAbout" ><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12A9 9 0 1 1 3 12A9 9 0 1 1 21 12M12 11V16M12 7V7.3"/></svg></i><span>Sobre o ImpriFast<small>Versão 12.8</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5L16 12L9 19"/></svg></button></section>
+<h3>Aplicativo e suporte</h3><button class="ifTrust" onclick="document.getElementById('appInfo').showModal()"><svg class="ifIco" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2L3 6V11Q3 18 12 22Q21 18 21 11V6ZM8 11L11 14L16 9"/></svg>Baixar aplicativo ›</button><a class="ifWa" href="https://wa.me/5514996493404?text=Preciso%20de%20suporte%20no%20ImpriFast" target="_blank" rel="noopener noreferrer"><svg class="ifIco" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 17A9.5 9.5 0 1 1 8 21L2 22ZM8 7Q7 13 16 17L18 14L14 12L13 13Q10 12 10 10L11 9L9 7Z"/></svg>Suporte pelo WhatsApp</a><h3>Gerenciamento</h3><section class="choices"><button id="tune" ><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2L3 6V11Q3 18 12 22Q21 18 21 11V6ZM8 12L11 15L16 9"/></svg></i><span>Área administrativa<small>Vendedores e etiquetas</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5L16 12L9 19"/></svg></button><button id="openAbout" ><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12A9 9 0 1 1 3 12A9 9 0 1 1 21 12M12 11V16M12 7V7.3"/></svg></i><span>Sobre o ImpriFast<small>Versão 13.0</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5L16 12L9 19"/></svg></button></section>
 <div hidden><span id="lockinfo"></span><button id="disconnect"></button><p id="msg"></p><p id="battery"></p></div><div id="adminPanel" hidden><button onclick="manageFleet()">Gerenciar impressoras da loja</button><div class="spread"><span class="lock">Admin</span><button id="logout">Bloquear agora</button></div><button class="red" id="manage">Cadastrar e gerenciar vendedores</button><button id="migrate" hidden>Compartilhar equipe deste aparelho</button><p class="sub">Os nomes e as matrículas ativos são públicos. As alterações são salvas para todos.</p><div class="box"><label>Limite de etiquetas por envio (1 a 20)<input type="number" min="1" max="20" id="cap"></label><button id="setcap">Salvar limite</button><button id="pinchange">Alterar PIN</button><h2>Backup da equipe</h2><p class="sub">Inclui nome, matrícula, avatar, favoritos, status, modelo e preferências. Guarde o arquivo em local privado. A importação substitui a equipe compartilhada. O backup não inclui PIN nem histórico.</p><button id="exporter">Exportar backup</button><button id="importer">Importar backup</button><input hidden type="file" id="archive" accept=".json,application/json"></div><details id="settings" hidden><summary>Etiqueta vendedor</summary><div class="prev"><article><canvas id="sample" width="300" height="146"></canvas></article></div>
 <label>Centro horizontal <output id="val">170</output><input type="range" min="150" max="680" step="5" value="170" id="pos" oninput="document.getElementById('val').value=this.value"></label>
 <label>Distância do topo <output id="topval">28</output><input type="range" min="0" max="120" value="28" id="vertical" oninput="document.getElementById('topval').value=this.value"></label><label>Tamanho do nome<output id="nhv">36</output><input id="nh" type="range" min="22" max="48" value="36"></label><label>Tamanho da matrícula<output id="mhv">28</output><input id="mh" type="range" min="18" max="36" value="28"></label><label>Altura das barras<output id="bhv">60</output><input id="bh" type="range" min="32" max="84" value="60"></label><label>Largura das barras<output id="bwv">3</output><input id="bw" type="range" min="2" max="3" value="3"></label><button id="save">Salvar modelo</button><button id="reset">Restaurar padrão</button><button id="test" disabled>Imprimir teste de posição</button></details><p id="saved" role="status"></p>
@@ -204,7 +254,7 @@ a.ifWa,button.ifWa,#about .ifWa,#appInfo .ifWa{background:#00674e;color:white;te
 <div id="power"><div class="spread"><span>Bateria da Zebra</span><b id="powerText"></b></div><div id="track"><div id="powerFill"></div></div><div id="low" hidden>Bateria baixa · Coloque a Zebra para carregar.</div><button id="reread">Atualizar bateria</button></div></div>
 <div id="aliasBox" hidden><label>Apelido da impressora<input id="nickname" maxlength="24" placeholder="Ex. Zebra 2"></label><button id="rename">Salvar apelido</button><p class="sub" id="lastDev"></p></div><div class="spread"><b>Loja 0254 · Impressoras</b><button id="refreshBT">↻ Atualizar</button></div><div id="known"></div><button role="switch" id="autoCenter"></button><p id="guide">Use Conectar para uma Zebra autorizada. Para autorizar ou adicionar, escolha a impressora na janela do celular.</p>
 <p id="btStatus" role="status"></p><button id="scan" class="red">Buscar outra Zebra</button><button id="allBT" class="subtle">Não encontrou? Mostrar todos os dispositivos</button><button id="drop" class="subtle">Desconectar</button><button id="finishBT" hidden onclick="$('bt').close()">Continuar</button></dialog>
-<dialog id="appInfo"><div class="spread"><img src="impri-192.png" alt="" width="44" style="border-radius:12px"><button class="cross" aria-label="Fechar" onclick="this.closest('dialog').close()">×</button></div><h2>ImpriFast para Android</h2><small>Versão 1.4 · Android 8 ou superior</small><p><b>Conecte a Zebra em menos passos.</b> Depois de parear no Android, escolha a impressora no app. Ele tenta reconectar quando você voltar e mostra a bateria quando a Zebra informar o nível.</p><p>O cadastro é o mesmo do site. As preferências e o histórico ficam separados em cada instalação.</p><div class="ifTrust"><svg class="ifIco" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2L3 6V11Q3 18 12 22Q21 18 21 11V6ZM8 11L11 14L16 9"/></svg>Proteções do ImpriFast</div><p>O APK tem assinatura digital e a conexão com o servidor usa HTTPS. O PIN protege os ajustes administrativos. Nomes e matrículas ficam visíveis para quem acessa o site.</p><p>Permita dispositivos próximos para usar o Bluetooth. Nunca compartilhe o PIN pelo WhatsApp.</p><a id="getAPK" href="/ImpriFast-1.4.apk" download="ImpriFast-1.4.apk"><svg class="ifIco" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3V15M7 10L12 15L17 10M4 16V21H20V16"/></svg>Baixar APK · Android</a><p>Abra o arquivo e toque em Instalar ou Atualizar. Se aparecer um alerta de segurança, fale com o suporte antes de continuar.</p><a class="ifWa" href="https://wa.me/5514996493404?text=Preciso%20de%20suporte%20no%20ImpriFast" target="_blank" rel="noopener noreferrer"><svg class="ifIco" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 17A9.5 9.5 0 1 1 8 21L2 22ZM8 7Q7 13 16 17L18 14L14 12L13 13Q10 12 10 10L11 9L9 7Z"/></svg>Suporte pelo WhatsApp</a><small>João Gabriel · (14) 99649-3404</small></dialog><dialog id="about"><div class="spread"><img width="52" style="border-radius:15px" src="impri-192.png" alt=""><button class="cross" aria-label="Fechar" onclick="$('about').close()">×</button></div><h1>Sobre o ImpriFast</h1><small>VERSÃO 12.8</small><p>Imprima nome, matrícula e código de barras na Zebra. O cadastro compartilhado mantém as etiquetas da equipe no mesmo padrão.</p><button id="install" class="secondary">Adicionar site à tela inicial</button><div class="by"><small>CRIADO POR</small><h2>João Gabriel Duarte Dias</h2><a class="ifWa" href="https://wa.me/5514996493404?text=Preciso%20de%20suporte%20no%20ImpriFast" target="_blank" rel="noopener noreferrer"><svg class="ifIco" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 17A9.5 9.5 0 1 1 8 21L2 22ZM8 7Q7 13 16 17L18 14L14 12L13 13Q10 12 10 10L11 9L9 7Z"/></svg>Suporte pelo WhatsApp</a><p>Ou envie um e-mail</p><a href="mailto:joao.gdias@centauro.com.br?subject=ImpriFast">joao.gdias@centauro.com.br</a></div><p class="sub">Um toque. Uma etiqueta. Mais agilidade.</p></dialog>
+<dialog id="appInfo"><div class="spread"><img src="impri-192.png" alt="" width="44" style="border-radius:12px"><button class="cross" aria-label="Fechar" onclick="this.closest('dialog').close()">×</button></div><h2>ImpriFast para Android</h2><small>Versão 2.0 · Android 8 ou superior</small><p><b>Conecte a Zebra em menos passos.</b> Depois de parear no Android, escolha a impressora no app. Ele tenta reconectar quando você voltar e mostra a bateria quando a Zebra informar o nível.</p><p>O cadastro é o mesmo do site. As preferências e o histórico ficam separados em cada instalação.</p><div class="ifTrust"><svg class="ifIco" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2L3 6V11Q3 18 12 22Q21 18 21 11V6ZM8 11L11 14L16 9"/></svg>Proteções do ImpriFast</div><p>O APK tem assinatura digital e a conexão com o servidor usa HTTPS. O PIN protege os ajustes administrativos. Nomes e matrículas ficam visíveis para quem acessa o site.</p><p>Permita dispositivos próximos para usar o Bluetooth. Nunca compartilhe o PIN pelo WhatsApp.</p><a id="getAPK" href="/ImpriFast-2.0.apk" download="ImpriFast-2.0.apk"><svg class="ifIco" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3V15M7 10L12 15L17 10M4 16V21H20V16"/></svg>Baixar APK · Android</a><p>Abra o arquivo e toque em Instalar ou Atualizar. Se aparecer um alerta de segurança, fale com o suporte antes de continuar.</p><a class="ifWa" href="https://wa.me/5514996493404?text=Preciso%20de%20suporte%20no%20ImpriFast" target="_blank" rel="noopener noreferrer"><svg class="ifIco" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 17A9.5 9.5 0 1 1 8 21L2 22ZM8 7Q7 13 16 17L18 14L14 12L13 13Q10 12 10 10L11 9L9 7Z"/></svg>Suporte pelo WhatsApp</a><small>João Gabriel · (14) 99649-3404</small></dialog><dialog id="about"><div class="spread"><img width="52" style="border-radius:15px" src="impri-192.png" alt=""><button class="cross" aria-label="Fechar" onclick="$('about').close()">×</button></div><h1>Sobre o ImpriFast</h1><small>VERSÃO 13.0</small><p>Imprima nome, matrícula e código de barras na Zebra. O cadastro compartilhado mantém as etiquetas da equipe no mesmo padrão.</p><button id="install" class="secondary">Adicionar site à tela inicial</button><div class="by"><small>CRIADO POR</small><h2>João Gabriel Duarte Dias</h2><a class="ifWa" href="https://wa.me/5514996493404?text=Preciso%20de%20suporte%20no%20ImpriFast" target="_blank" rel="noopener noreferrer"><svg class="ifIco" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 17A9.5 9.5 0 1 1 8 21L2 22ZM8 7Q7 13 16 17L18 14L14 12L13 13Q10 12 10 10L11 9L9 7Z"/></svg>Suporte pelo WhatsApp</a><p>Ou envie um e-mail</p><a href="mailto:joao.gdias@centauro.com.br?subject=ImpriFast">joao.gdias@centauro.com.br</a></div><p class="sub">Um toque. Uma etiqueta. Mais agilidade.</p></dialog>
 <dialog id="pin"><small>ÁREA ADMINISTRATIVA</small><h2 id="pinTitle"></h2><p class="sub">PIN de 6 dígitos. A sessão será bloqueada após 5 minutos de inatividade.</p><form id="pinForm"><input id="bootstrap" type="password" hidden placeholder="IMPRIFAST_ADMIN_KEY da Vercel" autocomplete="off"><input id="secret" aria-label="PIN" type="password" maxlength="6" inputmode="numeric" autocomplete="off" required><input id="again" placeholder="Repetir" type="password" aria-label="Confirmar PIN" maxlength="6" inputmode="numeric" autocomplete="off"><p id="pinerr" role="alert"></p><button class="red" id="enter">Continuar</button><button type="button" class="subtle" onclick="$('pin').close()">Cancelar</button></form></dialog>
 <dialog id="batch"><small>IMPRESSÃO COLETIVA</small><h2>Escolha os vendedores</h2><p>Uma etiqueta por pessoa, até <span id="maxBatch">20</span> no total.</p><button id="all">Selecionar todos</button><div id="batchList"></div><p id="progress" role="status"></p><button id="batchGo" class="red"></button><button id="batchClose" class="subtle">Fechar</button></dialog>
 <dialog id="options"><h2 id="optname"></h2><button id="preview">Abrir prévia</button><button id="fav"></button><button id="optedit">Editar vendedor</button><button onclick="$('options').close()">Fechar</button></dialog>
@@ -212,30 +262,11 @@ a.ifWa,button.ifWa,#about .ifWa,#appInfo .ifWa{background:#00674e;color:white;te
 <div id="animation" hidden><div><span id="machine"></span><i></i>Enviando à Zebra…</div></div>
 <dialog id="how"><h2>Instalar ImpriFast</h2><p>No Chrome do Android, abra o site em HTTPS, toque no menu ⋮ e escolha “Adicionar à tela inicial” ou “Instalar aplicativo”.</p><p>Se a opção estiver indisponível, confira se o navegador está atualizado e se o app já foi instalado.</p><button class="red" onclick="this.closest('dialog').close()">Entendi</button></dialog><script>
 const intro=document.getElementById('intro')
-const december=new Date().getMonth()===11
-if(december){
- intro.classList.add('noel');intro.removeAttribute('aria-hidden')
- intro.innerHTML='<div class="fest"><b><img src="impri-192.png" alt="">Impri<span>Fast</span></b><h1>Feliz Natal!</h1><p>Do estoque ao salão, do primeiro atendimento à última venda, somos um só time. Que a magia do Natal fortaleça aquilo que nos une. Jogamos entrosados!</p><button>Entrar no ImpriFast　→</button><small>Entrada automática em 10 s</small><progress aria-label="Tempo restante" max="10000" value="10000"></progress></div>'
- const fest=intro.firstChild,main=document.querySelector('main')
- main.inert=true
- for(let j=0;j<12;j++){
- const star=document.createElement('i');star.textContent='✦';star.setAttribute('aria-hidden','true')
- star.style.cssText='left:'+(j%2?96:2)+'%;top:'+(33+j*4)+'%;font-size:'+(6+j%3*3)+'px;animation-delay:-'+j*.23+'s'
- fest.append(star)
- }
- const end=performance.now()+10000
- function enter(){clearInterval(clock);main.inert=false;intro.inert=true;intro.style.opacity=0;setTimeout(()=>intro.remove(),360)}
- const clock=setInterval(()=>{
- const t=Math.max(0,end-performance.now())
- fest.querySelector('progress').value=t
- fest.querySelector('small').textContent='Entrada automática em '+Math.ceil(t/1000)+' s'
- if(!t)enter()
- },50)
- fest.querySelector('button').onclick=enter
-}else{intro.onclick=()=>intro.remove();setTimeout(()=>intro.remove(),1300)}
+intro.onclick=()=>intro.remove();setTimeout(()=>intro.remove(),2000)
+
 const installer=document.getElementById('install')
 let installEvent
-function installed(){document.querySelector('#openAbout small').textContent='Versão 12.8 · Instalado';installer.textContent='Instalado';installer.disabled=true}
+function installed(){document.querySelector('#openAbout small').textContent='Versão 13.0 · Instalado';installer.textContent='Instalado';installer.disabled=true}
 if(matchMedia('(display-mode: standalone)').matches||navigator.standalone)installed()
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvent=e})
 window.addEventListener('appinstalled',installed)
@@ -265,14 +296,12 @@ function persist(k,a){try{localStorage.setItem('zp6.'+k,JSON.stringify(a));retur
 const team=[]
 try{if(!localStorage.getItem('zp8.seed')){seed();if(persist('people',peopleData))localStorage.setItem('zp8.seed','1')}}catch{seed()}
 function seed(){for(const [n,v] of team){const old=peopleData.find(p=>p.v===v);if(!old) peopleData.push({n,v,fav:false})}}
-function face(v){return portrait(peopleData.find(p=>p.v===v)?.avatar??Math.max(0,team.findIndex(t=>t[1]===v)))}
+function face(v){const a=peopleData.find(p=>p.v===v)?.avatar??0;return portrait(a===2 && Number(v)%2===1?8:a)}
 function portrait(i){
-const colors=['#dad6ff','#c6edff','#ffdfb3','#ffd4de','#c1f0dc','#ffe3c9','#dbddff'],shirts=['#5654da','#1981b7','#cb5e26','#ca496c','#188b70','#b05687','#5045bf']
-const el=document.createElement('span');el.className='face'
-el.innerHTML='<svg class="face" viewBox="0 0 48 48" style="stroke:none"><circle cx="24" cy="24" r="24" fill="'+colors[i]+'"/><path d="M7 41Q10 31 24 31T41 41Q24 55 7 41" fill="'+shirts[i]+'"/><path fill="#fff" d="M18 32L24 40L30 32Z"/><rect x="12" y="7" width="24" height="25" rx="11" fill="#27213c"/><rect x="14" y="12" width="20" height="22" rx="10" fill="#ffbd88"/><path fill="#27213c" d="'+['M12 19Q9 3 27 6Q39 8 35 20L29 14Q24 19 12 19','M10 19Q9 6 21 7Q34 1 37 19L20 14Z','M12 17Q14 4 22 8Q33 3 36 17Z','M10 26Q6 3 27 6Q43 8 37 32L28 13L10 26Z','M11 18Q8 11 14 9Q17 3 23 6Q29 1 33 8Q41 10 35 18Z','M10 34V15Q12 3 24 7Q39 3 38 34L31 18L24 13L16 19Z','M9 29Q3 15 12 11Q16 0 25 6Q37 3 39 17L37 31L29 13Q24 20 13 20Z'][i]+'"/><path stroke="#30213a" stroke-width="2" d="M20 22v1M28 22v1M21 27q3 3 6 0"/></svg>'
-if(i===6||i===7){const f=portrait(i===6?4:5);f.querySelector('circle').setAttribute('fill',i===6?'#e0dcff':'#ffdae7');f.querySelector('path').setAttribute('fill',i===6?'#6455cd':'#d45282');return f}
-if(december)el.firstChild.insertAdjacentHTML('beforeend','<g transform="rotate(-10 24 9)" style="stroke:none"><path fill="#b51e3d" d="M9 12Q12 -4 24 -5Q35 -6 42 6L33 4L36 11Z"/><path fill="#ee3047" d="M10 11Q16 -7 29 -4L33 10Z"/><path fill="#fff" stroke="#e2deed" stroke-width=".7" d="M9 10Q23 5 36 9Q40 12 36 15Q24 12 10 16Q6 14 9 10Z"/><circle cx="41" cy="6" r="4.3" fill="#fff" stroke="#e2deed" stroke-width=".7"/></g>')
-return el.firstChild}
+ const el=document.createElement('span');el.className='face v20';el.ariaHidden='true'
+ el.style.backgroundPosition=(100*([0,4,2,1,3,5,6,7,3][i]??0)/7)+'% center'
+ return el
+}
 function ask(t,detail){return new Promise(resolve=>{const d=$('ask');$('question').textContent=t;$('description').textContent=detail;d.returnValue='';$('yes').onclick=()=>d.close('yes');$('no').onclick=()=>d.close();d.onclose=()=>resolve(d.returnValue==='yes');d.showModal()})}
 function fast(p){
 if(busy)return
@@ -314,7 +343,7 @@ for(const p of [...peopleData].sort((a,b)=>Number(b.fav)-Number(a.fav)||a.n.loca
 if(!p.off&&norm(p.n+' '+p.v).includes(norm($('find').value.trim()))){
 const a=document.createElement('div');a.className='person'
 const title=document.createElement('span'),id=document.createElement('em'),pic=button('',()=>fast(p))
-title.textContent=p.n+(p.fav?' ★':'');id.textContent=p.v;title.append(id);pic.innerHTML=icon(1)+'Imprimir';pic.className='instant';pic.ariaLabel='Imprimir etiquetas de '+p.n
+title.textContent=p.n.toLocaleLowerCase('pt-BR').replace(/(^|[ -])\p{L}/gu,x=>x.toUpperCase())+(p.fav?' ★':'');id.textContent=p.v;title.append(id);pic.innerHTML=icon(1)+'Imprimir';pic.className='instant';pic.ariaLabel='Imprimir etiquetas de '+p.n
 const pick=button('',()=>{});pick.className='pick';pick.append(face(p.v),title);attach(pick,p);a.append(pick,pic);$('stars').append(a)}
 if(!isAdmin()||!norm(p.n+' '+p.v).includes(norm($('search').value.trim())))continue
 $('list').append(card(p,[button(p.fav?'★':'☆',()=>favorite(peopleData.map(a=>a===p?{...p,fav:!p.fav}:a))),button(p.off?'Ativar':'Desativar',()=>{if(isAdmin())savePeople(peopleData.map(t=>p===t?{...t,off:!t.off}:t))}),...(isAdmin()?[button('Editar',()=>edit(p)),button('Excluir',async()=>{if(await ask('Excluir '+p.n+'?','O cadastro será removido de todos os aparelhos.')&&isAdmin()){$('editor').hidden=true;savePeople(peopleData.filter(a=>a!==p))}})]:[])]))
@@ -388,7 +417,21 @@ g.font=m+'px Arial';g.fillText('Matrícula 000123',x,y+h+m*.84+3,286)
 let l=x-bar.width*d/4
 ;[...bar.runs].forEach((w,i)=>{if(i%2===0)g.fillRect(l,y+h+m+8,d*w,b);l+=d*w})
 }
-function refresh(){
+function panel20(){
+ const live=!!out,n=parseInt(level,10)
+ $('deck').classList.toggle('live',live)
+ $('unit20').textContent=live||remember?displayPrinter():'Zebra ZQ521'
+ $('state20').textContent=live?'Conectada':'Desconectada'
+ const cell=$('cell20')
+ cell.textContent=!live?'Conectar ›':level?(stale?'Última · ':'')+level:reading?'Lendo bateria…':'Sem leitura'
+ if(live&&level){
+  cell.prepend(document.createElement('i'))
+  cell.style.setProperty('--fill',level)
+  cell.style.setProperty('--tint',n<=10?'#ff536f':n<=20?'#ffac47':'#32eda6')
+ }
+}
+function refresh(){panel20()
+
 const {h,m,b,d,u,r}=dimensions()
 document.getElementById('bars').height=b
 document.getElementById('measure').textContent='Altura do conteúdo ≈ '+((h+m+b+8)/8).toFixed(1).replace('.',',')+' mm'+(d<r?' · Barras ajustadas para caber.':'')
@@ -559,7 +602,7 @@ function resetBattery(){
  clearTimeout(chargeTimer);reading?.abort();reading=null
  level='';warned=false;misses=0;stale=false;meter()
 }
-function meter(){
+function meter(){panel20()
  const low=parseInt(level,10)<=20
  $('power').hidden=!out
  $('powerText').textContent=level?(stale?'Última · ':'')+level:reading?'Consultando…':'Indisponível'
