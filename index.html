@@ -291,7 +291,9 @@ header:has(+ #home:not([hidden])){margin-bottom:12px}
  #appStrip{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px auto 24px}
 #appStrip button{font-size:clamp(11px,3.4vw,14px);padding:8px 3px;min-height:46px;gap:5px;color:#fff;background:#172037}
 #appStrip button:first-child{background:#096445}
-#appStrip svg,#appInfo .platform svg{width:23px;height:23px;flex:none}
+#appStrip button{display:flex;justify-content:center;align-items:center;gap:7px;text-align:center;padding-inline:6px}
+#appStrip svg,#appInfo .platform svg{width:21px;height:21px;flex:none;margin:0;fill:currentColor;stroke:none}
+@media(max-width:340px){#appStrip button{gap:4px;font-size:11px}}
 #appInfo :is(#getAPK,#useIOS){align-items:flex-start;position:relative;padding-left:54px}
 #appInfo .platform svg{position:absolute;left:16px;top:calc(50% - 12px)}
 #appInfo #getAPK.chosen{background:#096445}
@@ -370,6 +372,14 @@ function platformInfo(id){
  box.showModal()
  box.scrollTop=0
 }
+function openAppleGuide(){
+ if(location.hash==='#iphone'){
+  history.replaceState(null,'',location.pathname+location.search)
+  platformInfo('useIOS')
+ }
+}
+window.addEventListener('load',openAppleGuide)
+window.addEventListener('hashchange',openAppleGuide)
 function iosSteps(open){el40('iosHelp').hidden=!open;el40('useIOS').setAttribute('aria-expanded',String(open))}
 el40('useIOS').onclick=()=>iosSteps(el40('iosHelp').hidden)
 if(appleMobile){iosSteps(true);el40('iosHelp').after(el40('getAPK'))}
