@@ -41,11 +41,8 @@ module.exports=async(req,res)=>{
   if(typeof shop!=='string'||!/^\d{4}$/.test(shop)||shop==='0000')return fail(400,'Loja inválida.')
   const root=shop==='0254',scope=id=>root?id:id+':'+shop
   const unit=root?{name:'Boulevard Shopping Bauru'}:await stores.findOne({_id:shop})
-  const access=req.headers['x-vinculo']
   const entering=req.method==='POST'&&body.action==='managerLogin'
-  if(!root&&!entering&&(!unit||typeof access!=='string'||!match(digest(access).toString('hex'),unit.key))){
-   if(!unit||typeof access!=='string'||access.length!==64||!await sessions.findOne({_id:'device:'+digest(access).toString('hex'),shop,key:unit.key,expires:{$gt:new Date()}}))return fail(403,'Código de loja ou de vínculo inválido.')
-  }
+  if(!unit)return fail(404,'Loja não cadastrada.')
   const local254=root&&(entering||!!(sessionId&&await sessions.findOne({_id:sessionId,shop,local254:true})))
   const master=root&&!local254
   const teamId=scope('equipe'),fleetId=scope('impressoras')
@@ -70,7 +67,7 @@ module.exports=async(req,res)=>{
    if(sessionId)await sessions.deleteOne({_id:sessionId})
    return res.status(200).json({ok:true})
   }
-  if(entering||(req.method==='POST'&&body.action==='login')){
+  if(entering||(root&&req.method==='POST'&&body.action==='login')){
    if(!pin(body.pin))return fail(400,'Informe os seis dígitos.')
    if(!entering&&setup&&!(IMPRIFAST_ADMIN_KEY?.length>=32))return fail(503,'Configure IMPRIFAST_ADMIN_PIN na Vercel.')
    const bucket=Math.floor(now/600000)

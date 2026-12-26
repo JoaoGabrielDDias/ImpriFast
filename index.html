@@ -321,7 +321,7 @@ header:has(+ #home:not([hidden])){margin-bottom:12px}
 <div id="historypage" hidden><h1>Histórico</h1><p class="sub">Envios por Bluetooth. Confira a saída do papel na Zebra. Reimprimir abre a prévia para confirmação.</p><div id="entries"></div><button id="clear">Limpar histórico</button></div>
 <div id="prefs" hidden><h1>Ajustes</h1><button class="red" id="adminShortcut" onclick="isAdmin()?adminHome():showShop('manager')">Administração e lojas</button><button id="shopSettings" onclick="showShop()"></button><div id="hero"><div class="topline"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8V3H18V8M6 17H3V8H21V17H18M6 14H18V21H6ZM17 11H18"/></svg></i><div><h2 id="device"></h2><small id="state"></small></div><b id="powerMini"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6H19V18H2ZM22 10V14M6 10V14M10 10V14M14 10V14"/></svg><span id="charge"></span></b></div><button id="connect"></button></div>
 <h3>Preferências</h3><section class="choices"><button id="theme" role="switch" aria-checked="false"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15A9 9 0 1 1 9 3A9 9 0 0 0 20 15Z"/></svg></i><span>Modo escuro</span></button><button id="reconnect" role="switch" aria-checked="false"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4V10H10M20 20V14H14M4 10A8 8 0 0 1 19 7M20 14A8 8 0 0 1 5 17"/></svg></i><span>Reconexão automática</span></button></section>
-<h3>Aplicativo e suporte</h3><button class="ifTrust" onclick="document.getElementById('appInfo').showModal()"><svg class="ifIco" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2L3 6V11Q3 18 12 22Q21 18 21 11V6ZM8 11L11 14L16 9"/></svg>Baixar aplicativo ›</button><a class="ifWa" href="https://wa.me/5514996493404?text=Preciso%20de%20suporte%20no%20ImpriFast" target="_blank" rel="noopener noreferrer"><svg class="ifIco" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 17A9.5 9.5 0 1 1 8 21L2 22ZM8 7Q7 13 16 17L18 14L14 12L13 13Q10 12 10 10L11 9L9 7Z"/></svg>Suporte pelo WhatsApp</a><h3>Gerenciamento</h3><section class="choices"><button id="tune" ><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2L3 6V11Q3 18 12 22Q21 18 21 11V6ZM8 12L11 15L16 9"/></svg></i><span>Administração<small>Entrar como gerente ou Master</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5L16 12L9 19"/></svg></button><button id="openAbout" ><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12A9 9 0 1 1 3 12A9 9 0 1 1 21 12M12 11V16M12 7V7.3"/></svg></i><span>Sobre o ImpriFast<small>Versão 4.1</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5L16 12L9 19"/></svg></button></section>
+<h3>Aplicativo e suporte</h3><button class="ifTrust" onclick="document.getElementById('appInfo').showModal()"><svg class="ifIco" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2L3 6V11Q3 18 12 22Q21 18 21 11V6ZM8 11L11 14L16 9"/></svg>Baixar aplicativo ›</button><a class="ifWa" href="https://wa.me/5514996493404?text=Preciso%20de%20suporte%20no%20ImpriFast" target="_blank" rel="noopener noreferrer"><svg class="ifIco" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 17A9.5 9.5 0 1 1 8 21L2 22ZM8 7Q7 13 16 17L18 14L14 12L13 13Q10 12 10 10L11 9L9 7Z"/></svg>Suporte pelo WhatsApp</a><h3>Gerenciamento</h3><section class="choices"><button id="tune" ><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2L3 6V11Q3 18 12 22Q21 18 21 11V6ZM8 12L11 15L16 9"/></svg></i><span>Administração<small>Entrar como gerente ou Master</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5L16 12L9 19"/></svg></button><button id="openAbout" ><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12A9 9 0 1 1 3 12A9 9 0 1 1 21 12M12 11V16M12 7V7.3"/></svg></i><span>Sobre o ImpriFast<small>Versão 5.0</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5L16 12L9 19"/></svg></button></section>
 <div hidden><span id="lockinfo"></span><button id="disconnect"></button><p id="msg"></p><p id="battery"></p></div><div id="adminPanel" hidden><div id="adminLead"><b id="scopeTitle"></b><div id="scopeName"></div></div><button id="regionLink" hidden>▥ Painel regional · Gerenciar lojas</button><div class="spread"><span class="lock">Sessão ativa</span><button id="logout">Bloquear agora</button></div><button class="red" onclick="page(2);edit(null)">＋ Novo vendedor</button><button onclick="openRoster()">Colar lista de vendedores</button><button id="manage">Editar equipe</button><button onclick="manageFleet()">Impressoras da loja</button><button id="migrate" hidden>Compartilhar equipe deste aparelho</button><details><summary>Limites, PIN e backup</summary><div class="box"><label>Limite de etiquetas por envio (1 a 20)<input type="number" min="1" max="20" id="cap"></label><button id="setcap">Salvar limite</button><button id="pinchange">Alterar PIN</button><h2>Backup da equipe</h2><p class="sub">Inclui nome, matrícula, avatar, favoritos, status, modelo e preferências. Guarde o arquivo em local privado. A importação substitui a equipe compartilhada. O backup não inclui PIN nem histórico.</p><button id="exporter">Exportar backup</button><button id="importer">Importar backup</button><input hidden type="file" id="archive" accept=".json,application/json"></div></details><details id="settings" hidden><summary>Etiqueta vendedor</summary><div class="prev"><article><canvas id="sample" width="300" height="146"></canvas></article></div>
 <label>Centro horizontal <output id="val">170</output><input type="range" min="150" max="680" step="5" value="170" id="pos" oninput="document.getElementById('val').value=this.value"></label>
 <label>Distância do topo <output id="topval">28</output><input type="range" min="0" max="120" value="28" id="vertical" oninput="document.getElementById('topval').value=this.value"></label><label>Tamanho do nome<output id="nhv">36</output><input id="nh" type="range" min="22" max="48" value="36"></label><label>Tamanho da matrícula<output id="mhv">28</output><input id="mh" type="range" min="18" max="36" value="28"></label><label>Altura das barras<output id="bhv">60</output><input id="bh" type="range" min="32" max="84" value="60"></label><label>Largura das barras<output id="bwv">3</output><input id="bw" type="range" min="2" max="3" value="3"></label><button id="save">Salvar modelo</button><button id="reset">Restaurar padrão</button><button id="test" disabled>Imprimir teste de posição</button></details><p id="saved" role="status"></p>
@@ -332,14 +332,14 @@ header:has(+ #home:not([hidden])){margin-bottom:12px}
 <div id="aliasBox" hidden><label>Apelido da impressora<input id="nickname" maxlength="24" placeholder="Ex. Zebra 2"></label><button id="rename">Salvar apelido</button><p class="sub" id="lastDev"></p></div><div class="spread"><b>Loja 0254 · Impressoras</b><button id="refreshBT">↻ Atualizar</button></div><div id="known"></div><button role="switch" id="autoCenter"></button><p id="guide">Use Conectar para uma Zebra autorizada. Para autorizar ou adicionar, escolha a impressora na janela do celular.</p>
 <p id="btStatus" role="status"></p><button id="scan" class="red">Buscar outra Zebra</button><button id="allBT" class="subtle">Não encontrou? Mostrar todos os dispositivos</button><button id="drop" class="subtle">Desconectar</button><button id="finishBT" hidden onclick="$('bt').close()">Continuar</button></dialog>
 <dialog id="appInfo"><div class="spread"><img src="impri-192.png" alt="" width="44" style="border-radius:12px"><button class="cross" aria-label="Fechar" onclick="this.closest('dialog').close()">×</button></div><h2>ImpriFast Regional</h2><small>4.0 · Escolha como acessar</small>
-<a class="platform" id="getAPK" href="/ImpriFast-Regional-4.1.apk" download="ImpriFast-Regional-4.1.apk"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M3 18a9 9 0 0 1 18 0Z"/><path stroke="currentColor" stroke-width="1.5" stroke-linecap="round" d="M8 11 5 6m11 5 3-5"/><g fill="white"><circle cx="8" cy="14" r="1"/><circle cx="16" cy="14" r="1"/></g></svg>Baixar para Android<span>APK assinado · Android 8 ou superior · Bluetooth</span></a>
+<a class="platform" id="getAPK" href="/ImpriFast-Regional-5.0.apk" download="ImpriFast-Regional-5.0.apk"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M3 18a9 9 0 0 1 18 0Z"/><path stroke="currentColor" stroke-width="1.5" stroke-linecap="round" d="M8 11 5 6m11 5 3-5"/><g fill="white"><circle cx="8" cy="14" r="1"/><circle cx="16" cy="14" r="1"/></g></svg>Baixar para Android<span>APK assinado · Android 8 ou superior · Bluetooth</span></a>
 <button class="platform" id="useIOS" aria-expanded="false" aria-controls="iosHelp"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M16.8 1c.1 2.8-2.1 5.2-4.8 5.3C11.8 4 14 1.3 16.8 1ZM20.9 8.3c-4 2.5-3.3 7.1.6 8.7-1.2 3.1-3.3 6.2-5.2 6-1.5 0-2.1-1-4.1-1s-2.8 1-4.1 1C5.6 23 2 16.7 2 12.4 2 8.8 4.5 6 7.7 6c1.9 0 3.1 1.1 4.4 1.1 1.2 0 2.8-1.2 4.7-1.2 1.8 0 3.2.9 4.1 2.4Z"/></svg>Usar no iPhone<span>Adicionar à Tela de Início pelo Safari</span></button>
 <div id="iosHelp" hidden>Abra este site no Safari. Toque em Compartilhar, depois em Adicionar à Tela de Início e confirme. Se aparecer “Abrir como App da Web”, ative essa opção.<p>Use a equipe, a gestão e o código na tela. O Safari não imprime diretamente na Zebra via Bluetooth. O aplicativo nativo para iPhone ainda está em preparação.</p></div>
 <button class="platform" id="stayWeb" onclick="this.closest('dialog').close()">Continuar no navegador<span>Mesmo cadastro · Impressão em navegadores compatíveis</span></button>
 <p>Em Ajustes, selecione Administração e lojas. Não compartilhe o PIN pelo WhatsApp.</p><a class="ifWa" href="https://wa.me/5514996493404?text=Preciso%20de%20suporte%20no%20ImpriFast" target="_blank" rel="noopener noreferrer"><svg class="ifIco" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 17A9.5 9.5 0 1 1 8 21L2 22ZM8 7Q7 13 16 17L18 14L14 12L13 13Q10 12 10 10L11 9L9 7Z"/></svg>Suporte pelo WhatsApp</a><small>João Gabriel · (14) 99649-3404</small></dialog><dialog id="roster" class="rg"><div class="spread"><h2>Adicionar vendedores</h2><button class="cross" onclick="$('roster').close()">×</button></div><b id="rosterName"></b><p>Um vendedor por linha. Digite o nome seguido da matrícula ou cole duas colunas da planilha.</p><form id="rosterForm"><textarea id="rosterText" aria-label="Nomes e matrículas" placeholder="Ana 00123&#10;Lucas 00456" required rows="6" maxlength="6000"></textarea><p id="rosterMsg" role="status"></p><button class="red" id="rosterSubmit">Salvar na equipe</button></form></dialog><dialog id="shopBox" class="rg">
 <div class="spread"><h2>Entrar na loja</h2><button class="cross" onclick="$('shopBox').close()" aria-label="Fechar">×</button></div>
-<p id="currentShop"></p><p class="sub">O gerente usa loja e PIN. Para abrir só a equipe, escolha o vínculo. Confira a Zebra ao trocar de loja.</p>
-<form id="bindForm"><label>Tipo de acesso<select id="loginType"><option value="manager">Gerente de loja</option><option value="master">Regional / Master</option><option value="staff">Equipe · trocar loja</option></select></label><label>Código da loja<input id="storeNumber" required maxlength="4" inputmode="numeric" pattern="[0-9]{4}" placeholder="0254"></label>
+<p id="currentShop"></p><p class="sub">Para abrir a equipe, informe só o número da loja. A administração exige PIN.</p>
+<form id="bindForm"><label>Tipo de acesso<select id="loginType"><option value="manager">Gerente de loja</option><option value="master">Regional / Master</option><option value="staff">Equipe · trocar loja</option></select></label><label>Código da loja<input id="storeNumber" required maxlength="4" inputmode="numeric" pattern="[0-9]{1,4}" placeholder="0254"></label>
 <label id="bindLabel"><span id="keyText">PIN</span><input id="bindKey" maxlength="24" autocomplete="off" autocapitalize="off" placeholder="Fornecido pelo administrador"></label>
 <p id="bindError" role="alert"></p><button id="loginAction" class="red">Entrar</button></form>
 <button id="back254">Voltar à loja 0254</button></dialog>
@@ -352,15 +352,15 @@ header:has(+ #home:not([hidden])){margin-bottom:12px}
 <button id="rgAdd" class="red">＋ Cadastrar loja</button>
 <form id="rgForm" hidden>
 <h3 id="rgTitle"></h3>
-<label>Loja<input id="rgCode" required inputmode="numeric" pattern="[0-9]{4}" maxlength="4" placeholder="Quatro dígitos"></label>
+<label>Loja<input id="rgCode" required inputmode="numeric" pattern="[0-9]{1,4}" maxlength="4" placeholder="Quatro dígitos"></label>
 <label id="rgNameLabel">Nome da unidade<input id="rgName" maxlength="54" minlength="2" required placeholder="Shopping ou cidade"></label>
 <p>O gerente receberá um PIN de seis dígitos. Anote o PIN ao salvar. Se já existir um, ele será substituído.</p><input id="rgPin" hidden>
 <button class="red">Salvar</button><button type="button" onclick="$('rgForm').hidden=true">Cancelar</button>
 </form>
 <p id="rgFeedback" role="status"></p>
-<div id="rgInvite" hidden><b id="rgIssued"></b><p id="issuedPin"></p><button id="copyManager" type="button" onclick="copyPin31()">Copiar PIN do gerente</button><p id="issuedHelp"></p><input readonly id="rgSecret" aria-label="Código de vínculo" onclick="this.select()"><button onclick="$('rgSecret').select();document.execCommand('copy')">Copiar código</button><button onclick="hideInvite()">Concluir</button></div>
+<div id="rgInvite" hidden><b id="rgIssued"></b><p id="issuedPin"></p><button id="copyManager" type="button" onclick="copyPin31()">Copiar PIN do gerente</button><p id="issuedHelp"></p><input readonly id="rgSecret" aria-label="Acesso da loja" onclick="this.select()"><button onclick="$('rgSecret').select();document.execCommand('copy')">Copiar código</button><button onclick="hideInvite()">Concluir</button></div>
 <h3>Ranking de lojas</h3><input type="search" id="rgSearch" placeholder="Buscar loja ou cidade" oninput="filterRank()"><select id="rankOrder" aria-label="Ordenação" onchange="dashboard()"><option value="labels">Mais etiquetas</option><option value="jobs">Mais envios</option><option value="growth">Maior crescimento em etiquetas</option></select><div id="rgRows"></div></dialog>
-<dialog id="code40"><small>IDENTIFICAÇÃO DO VENDEDOR</small><h2 id="codeName"></h2><canvas id="bigCode"></canvas><strong id="codeID"></strong><p>Confira a matrícula no caixa após a leitura.</p><button onclick="this.closest('dialog').close()">Fechar</button></dialog><dialog id="about"><div class="spread"><img width="52" style="border-radius:15px" src="impri-192.png" alt=""><button class="cross" aria-label="Fechar" onclick="$('about').close()">×</button></div><h1>Sobre o ImpriFast</h1><small>VERSÃO 4.1</small><section class="story41" aria-label="O ImpriFast na loja">
+<dialog id="code40"><small>IDENTIFICAÇÃO DO VENDEDOR</small><h2 id="codeName"></h2><canvas id="bigCode"></canvas><strong id="codeID"></strong><p>Confira a matrícula no caixa após a leitura.</p><button onclick="this.closest('dialog').close()">Fechar</button></dialog><dialog id="about"><div class="spread"><img width="52" style="border-radius:15px" src="impri-192.png" alt=""><button class="cross" aria-label="Fechar" onclick="$('about').close()">×</button></div><h1>Sobre o ImpriFast</h1><small>VERSÃO 5.0</small><section class="story41" aria-label="O ImpriFast na loja">
 <h2>Por que criamos o ImpriFast?</h2>
 <p>Quando o SAP fica lento ou instável, imprimir uma etiqueta de vendedor pode atrasar o atendimento. Criamos o ImpriFast para que a equipe possa gerar a etiqueta sem precisar abrir o SAP.</p>
 <p>Escolha a loja e o vendedor, confira a matrícula e envie a etiqueta para a Zebra em um dispositivo compatível. No caixa, a leitura do código de barras identifica quem atendeu o cliente.</p>
@@ -409,7 +409,7 @@ el40('useIOS').onclick=()=>iosSteps(el40('iosHelp').hidden)
 if(appleMobile){iosSteps(true);el40('iosHelp').after(el40('getAPK'))}
 const installer=document.getElementById('install')
 let installEvent
-function installed(){document.querySelector('#openAbout small').textContent='Versão 4.1 · Instalado';installer.textContent='Instalado';installer.disabled=true}
+function installed(){document.querySelector('#openAbout small').textContent='Versão 5.0 · Instalado';installer.textContent='Instalado';installer.disabled=true}
 if(matchMedia('(display-mode: standalone)').matches||navigator.standalone)installed()
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvent=e})
 window.addEventListener('appinstalled',installed)
@@ -425,9 +425,46 @@ const icons=['M3 10L12 3L21 10V21H15V14H9V21H3Z','M6 8V3H18V8M6 17H3V8H21V17H18M
 const icon=i=>'<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+icons[i]+'"/></svg>'
 function button(t,fn){const a=document.createElement('button');a.textContent=t;if(t==='★'||t==='☆')a.ariaLabel=t==='★'?'Remover dos favoritos':'Adicionar aos favoritos';a.onclick=fn;return a}
 const pages=['home','printpage','people','historypage','prefs']
+</script>
+<style>
+#start5{width:min(100%,455px);margin:auto;padding:36px 22px 54px;text-align:center}
+#start5[hidden],#start5 [hidden]{display:none!important}
+body.select5{background:radial-gradient(ellipse at 50% 0%,#e1e2ff,transparent 58%),#f6f7fc;min-height:100dvh}
+.select5 main,.select5 #intro,.select5 #tabs{display:none!important}
+#start5 img{width:68px;border-radius:21px;box-shadow:0 10px 24px #3b31cd26}
+#start5 h1{font-size:28px;letter-spacing:-1px;margin:24px 0 9px}
+#start5 p{line-height:1.5;color:#515a74;font-size:15px;margin:8px 0 19px}
+#start5 form{background:#fff;border-radius:24px;padding:24px 20px 16px;border:1px solid #e2e4ef;box-shadow:0 12px 42px #211a6010}
+#start5 label{display:block;font-size:15px;font-weight:700;text-align:left}
+#start5 input{display:block;height:68px;font-size:30px;font-weight:750;letter-spacing:9px;text-align:center;background:#f7f8ff;color:#1c2240;margin:10px 0 14px;padding:6px 0 6px 9px;width:100%;border:1px solid #c9cbe6;border-radius:15px}
+#start5 input:focus{outline:3px solid #c6c5ff;border-color:#4940c5}
+#start5 button{margin:5px 0;min-height:48px;border:none;color:#4037bc;background:transparent;font-size:15px}
+#start5 #enter5{background:#4338ca;color:white;border-radius:14px}
+#start5 #err5{color:#a32735;font-size:14px;margin:8px 0}
+#start5 #err5:empty{display:none}
+#start5 .links5{display:flex;gap:8px;justify-content:center;margin-top:15px}
+#start5 .links5 button{background:#e9eaff;border-radius:12px}
+</style>
+<div id="start5" hidden>
+<img src="impri-192.png" alt="ImpriFast">
+<h1>Qual é a sua loja?</h1>
+<p>Informe o número para abrir a equipe e as etiquetas da sua unidade.</p>
+<form id="entry5">
+<label id="unit5">Número da loja<input id="number5" required inputmode="numeric" autocomplete="off" maxlength="4" placeholder="0000" pattern="[0-9]{1,4}"></label>
+<label id="role5" hidden>Perfil<select id="kind5"><option value="manager">Gerente de loja</option><option value="master">Regional / Master</option></select></label>
+<label id="pinbox5" hidden>PIN administrativo<input id="pin5" type="password" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" autocomplete="off"></label>
+<div id="err5" role="alert"></div>
+<button id="enter5" type="submit">Acessar minha loja</button>
+<button id="keep5" type="button" hidden></button>
+<button id="admin5" type="button">Acesso administrativo</button>
+</form>
+<p>O ImpriFast vai lembrar a loja neste aparelho. Para trocar, toque no número ao lado de Equipe.</p>
+<div class="links5"><button onclick="platformInfo('getAPK')">Baixar Android</button><button onclick="platformInfo('useIOS')">Usar no iPhone</button></div></div>
+<script type="text/plain" id="runtime5">
+window.ready5=true;
 const activeStore=(()=>{try{return JSON.parse(localStorage.getItem('if.store3'))||{}}catch{return {}}})()
-const shopCode=activeStore.code||'0254',baseShop=shopCode==='0254'
-const storagePrefix=baseShop?'':'unit.'+shopCode+'.'+(activeStore.space||String(activeStore.access).slice(-8))+'.'
+const shopCode=activeStore.code,baseShop=shopCode==='0254'
+const storagePrefix=baseShop?'':'unit.'+shopCode+'.'+(activeStore.space||String(activeStore.access||'team').slice(-8))+'.'
 const storeHeaders={'X-Loja':shopCode,'X-Vinculo':activeStore.access||''}
 let shopName=baseShop?'Boulevard Shopping Bauru':'Vinculada',storeValid=baseShop
 for(const el of document.querySelectorAll('#guide0254 b,#bt b'))if(!el.children.length)el.textContent=el.textContent.replace('0254',shopCode)
@@ -1294,8 +1331,8 @@ async function request(method='GET',body,token=authToken){
   data=await response.json()
  }catch{status('offline');throw Error('Sem comunicação com o sistema. Tente novamente.')}
  if(!response.ok){
-  if(response.status===403&&!baseShop&&method==='GET'){
-   localStorage.removeItem('if.store3');location.reload();throw Error('Vínculo encerrado.')
+  if([403,404].includes(response.status)&&!baseShop&&method==='GET'){
+   localStorage.setItem('if.pick5','1');localStorage.removeItem('if.store3');location.reload();throw Error('Vínculo encerrado.')
   }
   if(response.status>=500)status('offline')
   const e=Error(data.error||'Falha ao salvar.');e.code=response.status;throw e
@@ -1386,9 +1423,9 @@ function setMode(){
  const m=$('loginType').value,master=m==='master',staff=m==='staff'
  $('storeNumber').disabled=master;$('storeNumber').parentElement.hidden=master
  $('bindKey').value='';$('bindKey').type='password'
- $('bindKey').inputMode=staff?'text':'numeric';$('bindKey').maxLength=staff?24:6
- $('keyText').textContent=staff?'Código de vínculo da equipe':master?'PIN do Master':'PIN do gerente'
- $('bindKey').placeholder=staff?'Código da loja para a equipe':'6 dígitos'
+ $('bindLabel').hidden=$('bindKey').disabled=staff;$('bindKey').required=!staff;$('bindKey').inputMode='numeric';$('bindKey').maxLength=6
+ $('keyText').textContent=master?'PIN do Master':'PIN do gerente'
+ $('bindKey').placeholder='6 dígitos'
  $('loginAction').textContent=staff?'Abrir equipe':master?'Entrar no painel regional':'Entrar na loja'
  $('bindError').textContent=''
 }
@@ -1396,9 +1433,7 @@ $('loginType').onchange=setMode
 function changeShop(code,access,login){
  if(busy||batching||syncing)return
  try{
-  sessionStorage.setItem('if.arrive',JSON.stringify({code,token:login?.token,role:login?.role}))
-  const space=code===shopCode&&storeValid&&!baseShop?(activeStore.space||String(activeStore.access).slice(-8)):String(access).slice(-8)
-  localStorage.setItem('if.store3',JSON.stringify({code,access,space}))
+  saveShop5(code,access,login)
   if(authToken)request('POST',{action:'logout'},authToken).catch(()=>{})
   paused=true;cancelAuto();printer?.gatt?.disconnect()
   location.reload()
@@ -1407,20 +1442,19 @@ function changeShop(code,access,login){
 $('back254').onclick=()=>changeShop('0254','')
 $('bindForm').onsubmit=async e=>{
  e.preventDefault()
- const type=$('loginType').value,staff=type==='staff',code=type==='master'?'0254':$('storeNumber').value,key=$('bindKey').value.trim().toLowerCase()
- if(staff&&code==='0254')return changeShop(code,'')
+ const type=$('loginType').value,staff=type==='staff',code=type==='master'?'0254':unitNumber5($('storeNumber').value),key=$('bindKey').value.trim().toLowerCase()
+ if(!code){$('bindError').textContent='Informe o número da loja.';return}
  if(!staff&&!/^\d{6}$/.test(key)){$('bindError').textContent='Digite os seis dígitos do PIN.';return}
  const submit=$('loginAction');submit.disabled=true;$('bindError').textContent='Verificando acesso…'
  try{
   const opts={headers:{'X-Loja':code},cache:'no-store',redirect:'error',signal:AbortSignal.timeout(11000)}
-  if(staff)opts.headers['X-Vinculo']=key
-  else{
+  if(!staff){
    opts.method='POST';opts.headers['Content-Type']='application/json'
    opts.body=JSON.stringify({action:type==='master'?'login':'managerLogin',pin:key})
   }
   const r=await fetch('/api/equipe',opts),info=await r.json()
-  if(!r.ok||(!staff&&!info.token)){$('bindError').textContent=r.status===429?info.error:'Confira a loja e o código informado.';return}
-  if($('shopBox').open)changeShop(code,staff?key:info.device||'',staff?null:info)
+  if(!r.ok||(!staff&&!info.token)){$('bindError').textContent=[404,429].includes(r.status)?info.error:'Confira a loja e o PIN.';return}
+  if($('shopBox').open)changeShop(code,staff?'':info.device||'',staff?null:info)
  }catch{$('bindError').textContent='Confira a conexão e tente novamente.'}
  finally{submit.disabled=false}
 }
@@ -1525,8 +1559,9 @@ async function dashboard(){
    line.append(delta,button('＋ Vendedores · suporte',()=>openRoster(r.code,r.name)))
    if(r.code!=='0254'){
     const actions=document.createElement('div');actions.className='spread'
-    actions.append(button('Novo vínculo',async()=>{
-     if(await ask('Trocar o código da loja '+r.code+'?','Os aparelhos da unidade precisarão do novo código para sincronizar.'))rgSave({action:'rotate',code:r.code})
+    actions.append(button('Copiar link da loja',async()=>{
+     const url='https://imprifast.vercel.app/?loja='+r.code
+     try{await navigator.clipboard.writeText(url);$('rgFeedback').textContent='Link copiado · '+r.code}catch{$('rgFeedback').textContent=url}
     }),button('Redefinir PIN',()=>rgEdit(r)))
     line.append(actions)
    }
@@ -1557,14 +1592,14 @@ async function rgSave(body){
   const d=await request('POST',body)
   if(t!==authToken||!$('regionBox').open)return
   $('rgForm').hidden=true;$('rgPin').value=''
-  $('rgFeedback').textContent=d.secret?'Vínculo gerado.':'PIN atualizado.'
+  $('rgFeedback').textContent=d.secret?'Loja cadastrada.':'PIN atualizado.'
   if(d.secret||d.manager){
    $('rgIssued').textContent='Loja '+body.code+' · Acessos'
-   $('rgInvite').hidden=false;$('rgSecret').value=d.secret||d.manager
-   $('issuedPin').textContent=d.manager?'PIN do gerente · '+d.manager:'Novo vínculo'
-   $('issuedHelp').textContent=d.manager?'Entregue o PIN somente ao gerente. Ele entra com loja e PIN. '+(d.secret?'Abaixo está o código para aparelhos da equipe.':'Copie o PIN agora.'): 'Código para aparelhos da equipe.'
+   $('rgInvite').hidden=false;$('rgSecret').value=d.secret?'https://imprifast.vercel.app/?loja='+body.code:d.manager
+   $('issuedPin').textContent=d.manager?'PIN do gerente · '+d.manager:'Acesso da equipe'
+   $('issuedHelp').textContent=d.manager?'Entregue o PIN somente ao gerente. Ele entra com loja e PIN. '+(d.secret?'Envie apenas o link abaixo para a equipe.':'Copie o PIN agora.'): 'Use o número da loja para abrir a equipe.'
    $('copyManager').hidden=!d.manager||!d.secret;$('copyManager').textContent='Copiar PIN do gerente'
-   $('rgInvite').querySelectorAll('button')[1].textContent=d.secret?'Copiar vínculo da equipe':'Copiar PIN'
+   $('rgInvite').querySelectorAll('button')[1].textContent=d.secret?'Copiar link da equipe':'Copiar PIN'
    $('rgInvite').scrollIntoView({block:'nearest'})
   }
   dashboard()
@@ -1573,7 +1608,7 @@ async function rgSave(body){
 }
 $('rgForm').onsubmit=e=>{
  e.preventDefault()
- rgSave({action:$('rgCode').readOnly?'resetManager':'newShop',code:$('rgCode').value,name:$('rgName').value.trim(),generate:true})
+ rgSave({action:$('rgCode').readOnly?'resetManager':'newShop',code:unitNumber5($('rgCode').value),name:$('rgName').value.trim(),generate:true})
 }
 function storeLabel(){
  $('shopSettings').textContent='Loja '+shopCode+' · '+shopName+'  ›'
@@ -1635,4 +1670,65 @@ const guideBtn=button('',showGuide);guideBtn.id='guideTab'
 guideBtn.innerHTML='<svg viewBox="0 0 24 24"><path d="M12 6Q8 3 2 5v15q6-2 10 1 4-3 10-1V5q-6-2-10 1v15"/></svg>Guia'
 if(!get('guideSeen',false))guideBtn.classList.add('new')
 $('tabs').append(guideBtn)
+</script><script>
+function unitNumber5(raw){return /^[0-9]{1,4}$/.test(raw)&&+raw>0?raw.padStart(4,'0'):''}
+function saveShop5(code,access='',login=null){
+ const old=JSON.parse(localStorage.getItem('if.store3')||'null')
+ const space=code==='0254'?'':(old?.code===code&&(old.space||old.access?.slice(-8)))||localStorage.getItem('if.space.'+code)||'team'
+ if(code!=='0254')localStorage.setItem('if.space.'+code,space)
+ sessionStorage.setItem('if.arrive',JSON.stringify({code,token:login?.token,role:login?.role}))
+ localStorage.setItem('if.store3',JSON.stringify({code,access,space}))
+}
+;(()=>{
+ const box=$('start5'),num=$('number5'),pin=$('pin5'),kind=$('kind5'),btn=$('enter5'),err=$('err5')
+ let old=null,admin=false,checking=false
+ const url=new URL(location.href),asked=url.searchParams.get('loja')
+ function clearLink(){if(asked!==null){url.searchParams.delete('loja');history.replaceState(null,'',url.pathname+url.search+url.hash)}}
+ try{
+ old=JSON.parse(localStorage.getItem('if.store3')||'null')
+ if(!old&&localStorage.getItem('zp8.seed')&&!localStorage.getItem('if.pick5')){
+  old={code:'0254',access:'',space:''};localStorage.setItem('if.store3',JSON.stringify(old))
+ }
+ }catch{}
+ if(old&&unitNumber5(old.code)===old.code&&(asked===null||unitNumber5(asked)===old.code)){
+  clearLink()
+  const app=document.createElement('script');app.textContent=$('runtime5').textContent;document.body.append(app);return
+ }
+ document.body.classList.add('select5');box.hidden=false
+ num.value=unitNumber5(asked||'')
+ if(old?.code){
+  $('keep5').hidden=false;$('keep5').textContent='Continuar na loja '+old.code
+  $('keep5').onclick=()=>{if(!checking){clearLink();location.reload()}}
+ }
+ num.onblur=()=>{if(unitNumber5(num.value))num.value=unitNumber5(num.value)}
+ function mode(){
+  const master=admin&&kind.value==='master'
+  $('unit5').hidden=num.disabled=master
+  $('role5').hidden=$('pinbox5').hidden=!admin
+  pin.value='';pin.required=admin;err.textContent=''
+  btn.textContent=admin?'Entrar na administração':'Acessar minha loja'
+  $('admin5').textContent=admin?'Voltar para a equipe':'Acesso administrativo'
+ }
+ $('admin5').onclick=()=>{if(!checking){admin=!admin;mode()}}
+ kind.onchange=mode
+ $('entry5').onsubmit=async e=>{
+  e.preventDefault();if(checking)return
+  const master=admin&&kind.value==='master',code=master?'0254':unitNumber5(num.value)
+  if(!code){err.textContent='Informe uma loja válida. Exemplo: 0174.';return}
+  if(!master)num.value=code
+  const opts={headers:{'X-Loja':code},cache:'no-store',redirect:'error'}
+  if(admin){opts.method='POST';opts.headers['Content-Type']='application/json';opts.body=JSON.stringify({action:master?'login':'managerLogin',pin:pin.value})}
+  checking=btn.disabled=kind.disabled=true;num.readOnly=pin.readOnly=true
+  const label=btn.textContent;btn.textContent='Verificando loja…';err.textContent=''
+  const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),12000)
+  try{
+   const r=await fetch('/api/equipe',{...opts,signal:ctrl.signal}),data=await r.json()
+   if(!r.ok){err.textContent=r.status===404?'Loja não cadastrada. Confira o número ou fale com a gestão regional.':r.status===401?'Confira o número da loja e o PIN.':data.error||'Não foi possível entrar.';return}
+   if(admin?!data.token:!Array.isArray(data.people))throw Error()
+   try{saveShop5(code,data.device||'',admin?data:null);localStorage.removeItem('if.pick5');clearLink();location.reload()}
+   catch{err.textContent='Não foi possível salvar a loja. Permita o armazenamento neste aparelho.'}
+  }catch{err.textContent='Confira a conexão e tente novamente.'}
+  finally{clearTimeout(timer);checking=btn.disabled=kind.disabled=num.readOnly=pin.readOnly=false;btn.textContent=label;pin.value=''}
+ }
+})()
 </script></html>
