@@ -321,7 +321,7 @@ header:has(+ #home:not([hidden])){margin-bottom:12px}
 <div id="historypage" hidden><h1>Histórico</h1><p class="sub">Envios por Bluetooth. Confira a saída do papel na Zebra. Reimprimir abre a prévia para confirmação.</p><div id="entries"></div><button id="clear">Limpar histórico</button></div>
 <div id="prefs" hidden><h1>Ajustes</h1><button class="red" id="adminShortcut" onclick="isAdmin()?adminHome():showShop('manager')">Administração e lojas</button><button id="shopSettings" onclick="showShop()"></button><div id="hero"><div class="topline"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8V3H18V8M6 17H3V8H21V17H18M6 14H18V21H6ZM17 11H18"/></svg></i><div><h2 id="device"></h2><small id="state"></small></div><b id="powerMini"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6H19V18H2ZM22 10V14M6 10V14M10 10V14M14 10V14"/></svg><span id="charge"></span></b></div><button id="connect"></button></div>
 <h3>Preferências</h3><section class="choices"><button id="theme" role="switch" aria-checked="false"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15A9 9 0 1 1 9 3A9 9 0 0 0 20 15Z"/></svg></i><span>Modo escuro</span></button><button id="reconnect" role="switch" aria-checked="false"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4V10H10M20 20V14H14M4 10A8 8 0 0 1 19 7M20 14A8 8 0 0 1 5 17"/></svg></i><span>Reconexão automática</span></button></section>
-<h3>Aplicativo e suporte</h3><button class="ifTrust" onclick="document.getElementById('appInfo').showModal()"><svg class="ifIco" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2L3 6V11Q3 18 12 22Q21 18 21 11V6ZM8 11L11 14L16 9"/></svg>Baixar aplicativo ›</button><a class="ifWa" href="https://wa.me/5514996493404?text=Preciso%20de%20suporte%20no%20ImpriFast" target="_blank" rel="noopener noreferrer"><svg class="ifIco" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 17A9.5 9.5 0 1 1 8 21L2 22ZM8 7Q7 13 16 17L18 14L14 12L13 13Q10 12 10 10L11 9L9 7Z"/></svg>Suporte pelo WhatsApp</a><h3>Gerenciamento</h3><section class="choices"><button id="tune" ><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2L3 6V11Q3 18 12 22Q21 18 21 11V6ZM8 12L11 15L16 9"/></svg></i><span>Administração<small>Entrar como gerente ou Master</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5L16 12L9 19"/></svg></button><button id="openAbout" ><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12A9 9 0 1 1 3 12A9 9 0 1 1 21 12M12 11V16M12 7V7.3"/></svg></i><span>Sobre o ImpriFast<small>Versão 5.0</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5L16 12L9 19"/></svg></button></section>
+<h3>Aplicativo e suporte</h3><button class="ifTrust" onclick="document.getElementById('appInfo').showModal()"><svg class="ifIco" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2L3 6V11Q3 18 12 22Q21 18 21 11V6ZM8 11L11 14L16 9"/></svg>Baixar aplicativo ›</button><a class="ifWa" href="https://wa.me/5514996493404?text=Preciso%20de%20suporte%20no%20ImpriFast" target="_blank" rel="noopener noreferrer"><svg class="ifIco" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 17A9.5 9.5 0 1 1 8 21L2 22ZM8 7Q7 13 16 17L18 14L14 12L13 13Q10 12 10 10L11 9L9 7Z"/></svg>Suporte pelo WhatsApp</a><h3>Gerenciamento</h3><section class="choices"><button id="tune" ><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2L3 6V11Q3 18 12 22Q21 18 21 11V6ZM8 12L11 15L16 9"/></svg></i><span>Administração<small>Entrar como gerente ou Master</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5L16 12L9 19"/></svg></button><button id="openAbout" ><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12A9 9 0 1 1 3 12A9 9 0 1 1 21 12M12 11V16M12 7V7.3"/></svg></i><span>Sobre o ImpriFast<small>Versão 5.1</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5L16 12L9 19"/></svg></button></section>
 <div hidden><span id="lockinfo"></span><button id="disconnect"></button><p id="msg"></p><p id="battery"></p></div><div id="adminPanel" hidden><div id="adminLead"><b id="scopeTitle"></b><div id="scopeName"></div></div><button id="regionLink" hidden>▥ Painel regional · Gerenciar lojas</button><div class="spread"><span class="lock">Sessão ativa</span><button id="logout">Bloquear agora</button></div><button class="red" onclick="page(2);edit(null)">＋ Novo vendedor</button><button onclick="openRoster()">Colar lista de vendedores</button><button id="manage">Editar equipe</button><button onclick="manageFleet()">Impressoras da loja</button><button id="migrate" hidden>Compartilhar equipe deste aparelho</button><details><summary>Limites, PIN e backup</summary><div class="box"><label>Limite de etiquetas por envio (1 a 20)<input type="number" min="1" max="20" id="cap"></label><button id="setcap">Salvar limite</button><button id="pinchange">Alterar PIN</button><h2>Backup da equipe</h2><p class="sub">Inclui nome, matrícula, avatar, favoritos, status, modelo e preferências. Guarde o arquivo em local privado. A importação substitui a equipe compartilhada. O backup não inclui PIN nem histórico.</p><button id="exporter">Exportar backup</button><button id="importer">Importar backup</button><input hidden type="file" id="archive" accept=".json,application/json"></div></details><details id="settings" hidden><summary>Etiqueta vendedor</summary><div class="prev"><article><canvas id="sample" width="300" height="146"></canvas></article></div>
 <label>Centro horizontal <output id="val">170</output><input type="range" min="150" max="680" step="5" value="170" id="pos" oninput="document.getElementById('val').value=this.value"></label>
 <label>Distância do topo <output id="topval">28</output><input type="range" min="0" max="120" value="28" id="vertical" oninput="document.getElementById('topval').value=this.value"></label><label>Tamanho do nome<output id="nhv">36</output><input id="nh" type="range" min="22" max="48" value="36"></label><label>Tamanho da matrícula<output id="mhv">28</output><input id="mh" type="range" min="18" max="36" value="28"></label><label>Altura das barras<output id="bhv">60</output><input id="bh" type="range" min="32" max="84" value="60"></label><label>Largura das barras<output id="bwv">3</output><input id="bw" type="range" min="2" max="3" value="3"></label><button id="save">Salvar modelo</button><button id="reset">Restaurar padrão</button><button id="test" disabled>Imprimir teste de posição</button></details><p id="saved" role="status"></p>
@@ -332,7 +332,7 @@ header:has(+ #home:not([hidden])){margin-bottom:12px}
 <div id="aliasBox" hidden><label>Apelido da impressora<input id="nickname" maxlength="24" placeholder="Ex. Zebra 2"></label><button id="rename">Salvar apelido</button><p class="sub" id="lastDev"></p></div><div class="spread"><b>Loja 0254 · Impressoras</b><button id="refreshBT">↻ Atualizar</button></div><div id="known"></div><button role="switch" id="autoCenter"></button><p id="guide">Use Conectar para uma Zebra autorizada. Para autorizar ou adicionar, escolha a impressora na janela do celular.</p>
 <p id="btStatus" role="status"></p><button id="scan" class="red">Buscar outra Zebra</button><button id="allBT" class="subtle">Não encontrou? Mostrar todos os dispositivos</button><button id="drop" class="subtle">Desconectar</button><button id="finishBT" hidden onclick="$('bt').close()">Continuar</button></dialog>
 <dialog id="appInfo"><div class="spread"><img src="impri-192.png" alt="" width="44" style="border-radius:12px"><button class="cross" aria-label="Fechar" onclick="this.closest('dialog').close()">×</button></div><h2>ImpriFast Regional</h2><small>4.0 · Escolha como acessar</small>
-<a class="platform" id="getAPK" href="/ImpriFast-Regional-5.0.apk" download="ImpriFast-Regional-5.0.apk"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M3 18a9 9 0 0 1 18 0Z"/><path stroke="currentColor" stroke-width="1.5" stroke-linecap="round" d="M8 11 5 6m11 5 3-5"/><g fill="white"><circle cx="8" cy="14" r="1"/><circle cx="16" cy="14" r="1"/></g></svg>Baixar para Android<span>APK assinado · Android 8 ou superior · Bluetooth</span></a>
+<a class="platform" id="getAPK" href="/ImpriFast-Regional-5.1.apk" download="ImpriFast-Regional-5.1.apk"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M3 18a9 9 0 0 1 18 0Z"/><path stroke="currentColor" stroke-width="1.5" stroke-linecap="round" d="M8 11 5 6m11 5 3-5"/><g fill="white"><circle cx="8" cy="14" r="1"/><circle cx="16" cy="14" r="1"/></g></svg>Baixar para Android<span>APK assinado · Android 8 ou superior · Bluetooth</span></a>
 <button class="platform" id="useIOS" aria-expanded="false" aria-controls="iosHelp"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M16.8 1c.1 2.8-2.1 5.2-4.8 5.3C11.8 4 14 1.3 16.8 1ZM20.9 8.3c-4 2.5-3.3 7.1.6 8.7-1.2 3.1-3.3 6.2-5.2 6-1.5 0-2.1-1-4.1-1s-2.8 1-4.1 1C5.6 23 2 16.7 2 12.4 2 8.8 4.5 6 7.7 6c1.9 0 3.1 1.1 4.4 1.1 1.2 0 2.8-1.2 4.7-1.2 1.8 0 3.2.9 4.1 2.4Z"/></svg>Usar no iPhone<span>Adicionar à Tela de Início pelo Safari</span></button>
 <div id="iosHelp" hidden>Abra este site no Safari. Toque em Compartilhar, depois em Adicionar à Tela de Início e confirme. Se aparecer “Abrir como App da Web”, ative essa opção.<p>Use a equipe, a gestão e o código na tela. O Safari não imprime diretamente na Zebra via Bluetooth. O aplicativo nativo para iPhone ainda está em preparação.</p></div>
 <button class="platform" id="stayWeb" onclick="this.closest('dialog').close()">Continuar no navegador<span>Mesmo cadastro · Impressão em navegadores compatíveis</span></button>
@@ -360,7 +360,7 @@ header:has(+ #home:not([hidden])){margin-bottom:12px}
 <p id="rgFeedback" role="status"></p>
 <div id="rgInvite" hidden><b id="rgIssued"></b><p id="issuedPin"></p><button id="copyManager" type="button" onclick="copyPin31()">Copiar PIN do gerente</button><p id="issuedHelp"></p><input readonly id="rgSecret" aria-label="Acesso da loja" onclick="this.select()"><button onclick="$('rgSecret').select();document.execCommand('copy')">Copiar código</button><button onclick="hideInvite()">Concluir</button></div>
 <h3>Ranking de lojas</h3><input type="search" id="rgSearch" placeholder="Buscar loja ou cidade" oninput="filterRank()"><select id="rankOrder" aria-label="Ordenação" onchange="dashboard()"><option value="labels">Mais etiquetas</option><option value="jobs">Mais envios</option><option value="growth">Maior crescimento em etiquetas</option></select><div id="rgRows"></div></dialog>
-<dialog id="code40"><small>IDENTIFICAÇÃO DO VENDEDOR</small><h2 id="codeName"></h2><canvas id="bigCode"></canvas><strong id="codeID"></strong><p>Confira a matrícula no caixa após a leitura.</p><button onclick="this.closest('dialog').close()">Fechar</button></dialog><dialog id="about"><div class="spread"><img width="52" style="border-radius:15px" src="impri-192.png" alt=""><button class="cross" aria-label="Fechar" onclick="$('about').close()">×</button></div><h1>Sobre o ImpriFast</h1><small>VERSÃO 5.0</small><section class="story41" aria-label="O ImpriFast na loja">
+<dialog id="code40"><small>IDENTIFICAÇÃO DO VENDEDOR</small><h2 id="codeName"></h2><canvas id="bigCode"></canvas><strong id="codeID"></strong><p>Confira a matrícula no caixa após a leitura.</p><button onclick="this.closest('dialog').close()">Fechar</button></dialog><dialog id="about"><div class="spread"><img width="52" style="border-radius:15px" src="impri-192.png" alt=""><button class="cross" aria-label="Fechar" onclick="$('about').close()">×</button></div><h1>Sobre o ImpriFast</h1><small>VERSÃO 5.1</small><section class="story41" aria-label="O ImpriFast na loja">
 <h2>Por que criamos o ImpriFast?</h2>
 <p>Quando o SAP fica lento ou instável, imprimir uma etiqueta de vendedor pode atrasar o atendimento. Criamos o ImpriFast para que a equipe possa gerar a etiqueta sem precisar abrir o SAP.</p>
 <p>Escolha a loja e o vendedor, confira a matrícula e envie a etiqueta para a Zebra em um dispositivo compatível. No caixa, a leitura do código de barras identifica quem atendeu o cliente.</p>
@@ -409,7 +409,7 @@ el40('useIOS').onclick=()=>iosSteps(el40('iosHelp').hidden)
 if(appleMobile){iosSteps(true);el40('iosHelp').after(el40('getAPK'))}
 const installer=document.getElementById('install')
 let installEvent
-function installed(){document.querySelector('#openAbout small').textContent='Versão 5.0 · Instalado';installer.textContent='Instalado';installer.disabled=true}
+function installed(){document.querySelector('#openAbout small').textContent='Versão 5.1 · Instalado';installer.textContent='Instalado';installer.disabled=true}
 if(matchMedia('(display-mode: standalone)').matches||navigator.standalone)installed()
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvent=e})
 window.addEventListener('appinstalled',installed)
@@ -445,18 +445,28 @@ body.select5{background:radial-gradient(ellipse at 50% 0%,#e1e2ff,transparent 58
 #start5 .links5{display:flex;gap:8px;justify-content:center;margin-top:15px}
 #start5 .links5 button{background:#e9eaff;border-radius:12px}
 </style>
+<style>
+#start5 #logo51{padding:0;width:68px;height:68px;display:inline-block;touch-action:manipulation;user-select:none;-webkit-tap-highlight-color:transparent}
+#logo51 img{pointer-events:none;display:block}
+#start5.master51 form{border-color:#d9d7ff;box-shadow:0 16px 48px #29237318}
+#start5.master51 #enter5{background:linear-gradient(105deg,#3830b5,#5c48e9)}
+#start5 #badge51{display:flex;align-items:center;justify-content:center;gap:7px;width:fit-content;margin:20px auto 0;padding:7px 13px;border-radius:40px;color:#3730a3;background:#e6e5ff;font-size:13px;font-weight:700}
+#start5.master51 h1{margin-top:12px}
+#start5.master51 .links5,#start5.master51 form+p{display:none}
+#start5 h1,#start5 label{color:#181e39}
+</style>
 <div id="start5" hidden>
-<img src="impri-192.png" alt="ImpriFast">
+<button type="button" id="logo51" aria-label="ImpriFast"><img src="impri-192.png" alt=""></button>
+<div id="badge51" hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 018 0v3M12 14v3"/></svg> Acesso restrito</div>
 <h1>Qual é a sua loja?</h1>
 <p>Informe o número para abrir a equipe e as etiquetas da sua unidade.</p>
 <form id="entry5">
 <label id="unit5">Número da loja<input id="number5" required inputmode="numeric" autocomplete="off" maxlength="4" placeholder="0000" pattern="[0-9]{1,4}"></label>
-<label id="role5" hidden>Perfil<select id="kind5"><option value="manager">Gerente de loja</option><option value="master">Regional / Master</option></select></label>
-<label id="pinbox5" hidden>PIN administrativo<input id="pin5" type="password" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" autocomplete="off"></label>
+<label id="pinbox5" hidden>PIN de 6 dígitos<input placeholder="••••••" id="pin5" type="password" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" autocomplete="off"></label>
 <div id="err5" role="alert"></div>
 <button id="enter5" type="submit">Acessar minha loja</button>
 <button id="keep5" type="button" hidden></button>
-<button id="admin5" type="button">Acesso administrativo</button>
+<button id="back51" hidden type="button">Voltar à seleção de loja</button>
 </form>
 <p>O ImpriFast vai lembrar a loja neste aparelho. Para trocar, toque no número ao lado de Equipe.</p>
 <div class="links5"><button onclick="platformInfo('getAPK')">Baixar Android</button><button onclick="platformInfo('useIOS')">Usar no iPhone</button></div></div>
@@ -1680,7 +1690,7 @@ function saveShop5(code,access='',login=null){
  localStorage.setItem('if.store3',JSON.stringify({code,access,space}))
 }
 ;(()=>{
- const box=$('start5'),num=$('number5'),pin=$('pin5'),kind=$('kind5'),btn=$('enter5'),err=$('err5')
+ const box=$('start5'),num=$('number5'),pin=$('pin5'),btn=$('enter5'),err=$('err5')
  let old=null,admin=false,checking=false
  const url=new URL(location.href),asked=url.searchParams.get('loja')
  function clearLink(){if(asked!==null){url.searchParams.delete('loja');history.replaceState(null,'',url.pathname+url.search+url.hash)}}
@@ -1701,34 +1711,48 @@ function saveShop5(code,access='',login=null){
   $('keep5').onclick=()=>{if(!checking){clearLink();location.reload()}}
  }
  num.onblur=()=>{if(unitNumber5(num.value))num.value=unitNumber5(num.value)}
- function mode(){
-  const master=admin&&kind.value==='master'
-  $('unit5').hidden=num.disabled=master
-  $('role5').hidden=$('pinbox5').hidden=!admin
-  pin.value='';pin.required=admin;err.textContent=''
-  btn.textContent=admin?'Entrar na administração':'Acessar minha loja'
-  $('admin5').textContent=admin?'Voltar para a equipe':'Acesso administrativo'
+ const title=box.querySelector('h1'),desc=box.querySelector('p'),initial=[title.textContent,desc.textContent]
+ let taps=[]
+ function mode(on){
+  if(checking)return
+  taps=[];admin=on
+  box.classList.toggle('master51',on)
+  title.textContent=on?'Master Regional':initial[0]
+  desc.textContent=on?'Digite seu PIN para gerenciar as lojas e as equipes da regional.':initial[1]
+  $('unit5').hidden=num.disabled=on
+  $('keep5').hidden=on||!old?.code
+  $('badge51').hidden=$('back51').hidden=$('pinbox5').hidden=pin.disabled=!on
+  pin.value='';pin.required=on;err.textContent=''
+  btn.textContent=on?'Entrar no painel':'Acessar minha loja'
+  if(on)pin.focus();else num.focus()
  }
- $('admin5').onclick=()=>{if(!checking){admin=!admin;mode()}}
- kind.onchange=mode
+ pin.disabled=true
+ $('logo51').onclick=()=>{
+  if(admin||checking)return
+  const now=performance.now()
+  taps=taps.filter(t=>now-t<3000);taps.push(now)
+  if(taps.length===5)mode(true)
+ }
+ $('back51').onclick=()=>mode(false)
+ box.addEventListener('keydown',e=>{if(admin&&e.key==='Escape')mode(false)})
  $('entry5').onsubmit=async e=>{
   e.preventDefault();if(checking)return
-  const master=admin&&kind.value==='master',code=master?'0254':unitNumber5(num.value)
+  const master=admin,code=master?'0254':unitNumber5(num.value)
   if(!code){err.textContent='Informe uma loja válida. Exemplo: 0174.';return}
   if(!master)num.value=code
   const opts={headers:{'X-Loja':code},cache:'no-store',redirect:'error'}
-  if(admin){opts.method='POST';opts.headers['Content-Type']='application/json';opts.body=JSON.stringify({action:master?'login':'managerLogin',pin:pin.value})}
-  checking=btn.disabled=kind.disabled=true;num.readOnly=pin.readOnly=true
+  if(admin){opts.method='POST';opts.headers['Content-Type']='application/json';opts.body=JSON.stringify({action:'login',pin:pin.value})}
+  checking=btn.disabled=true;num.readOnly=pin.readOnly=true
   const label=btn.textContent;btn.textContent='Verificando loja…';err.textContent=''
   const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),12000)
   try{
    const r=await fetch('/api/equipe',{...opts,signal:ctrl.signal}),data=await r.json()
-   if(!r.ok){err.textContent=r.status===404?'Loja não cadastrada. Confira o número ou fale com a gestão regional.':r.status===401?'Confira o número da loja e o PIN.':data.error||'Não foi possível entrar.';return}
-   if(admin?!data.token:!Array.isArray(data.people))throw Error()
+   if(!r.ok){err.textContent=r.status===404?'Loja não cadastrada. Confira o número ou fale com a gestão regional.':r.status===401?'Confira o PIN e tente novamente.':data.error||'Não foi possível entrar.';return}
+   if(admin?(!data.token||data.role!=='master'):!Array.isArray(data.people))throw Error()
    try{saveShop5(code,data.device||'',admin?data:null);localStorage.removeItem('if.pick5');clearLink();location.reload()}
    catch{err.textContent='Não foi possível salvar a loja. Permita o armazenamento neste aparelho.'}
   }catch{err.textContent='Confira a conexão e tente novamente.'}
-  finally{clearTimeout(timer);checking=btn.disabled=kind.disabled=num.readOnly=pin.readOnly=false;btn.textContent=label;pin.value=''}
+  finally{clearTimeout(timer);checking=btn.disabled=num.readOnly=pin.readOnly=false;btn.textContent=label;pin.value=''}
  }
 })()
 </script></html>
