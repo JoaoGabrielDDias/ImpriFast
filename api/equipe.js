@@ -161,10 +161,13 @@ module.exports=async(req,res)=>{
    const {devices,rev}=body
    if(!int(rev,0,2147483646)||!Array.isArray(devices)||devices.length<(root?2:1)||devices.length>30)return fail(400,'Revise a lista.')
    const names=new Set(),serials=new Set(),rows=[]
+   const prior=await col.findOne({_id:fleetId,rev},{projection:{devices:1}})
    for(const item of devices){
     const {name,sn,off}=item||{}
     if(typeof name!=='string'||!/^\p{L}[\p{L}\d ._-]{0,23}$/u.test(name)||name!==name.trim()||names.has(name.toUpperCase())||typeof sn!=='string'||(!sn?!root||rows.length!==0:!/^[-A-Z0-9]{4,32}$/.test(sn))||serials.has(sn)||typeof off!=='boolean')return fail(400,'Confira nomes e seriais. Não use duplicados.')
-    names.add(name.toUpperCase());serials.add(sn);rows.push({name,sn,off})
+    names.add(name.toUpperCase());serials.add(sn);const capacity=item.capacity===undefined?(prior?.devices?.find(x=>x.sn===sn)?.capacity||0):item.capacity
+    if(![0,3250,6500].includes(capacity)||(!sn&&capacity))return fail(400,'Confira a capacidade e o serial.')
+    rows.push({name,sn,off,capacity})
    }
    const fleet={rev:rev+1,devices:rows}
    const result=await col.updateOne({_id:fleetId,rev},{$set:fleet},{upsert:rev===0})
